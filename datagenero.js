@@ -8,37 +8,36 @@
 // ====================================================================================
 
 window.ALUMNOS_POR_CLASE = {
-    "Lunes": [
-        "Alba|F", "Andrea|F", "Beatriz|F", "Beatriz O|F", "Elena|F", 
-        "Estela|F", "Lucía|F", "María|F", "Marta|F", 
-        "Patricia|F", "Raquel|F", "Victoria|F", "Yolanda|F"
+   "Lunes": [
+        "Alba|F", "Beatriz G|F", "Beatriz O|F", "Cristina L|F", "Cristina L|F",
+        "Elena|F", "Lucía|F", "María|F", "Marta|F", "Morella|F", "Vic|F"
     ],
     "Martes": [
-        "Ainhoa|F", "AnaG|M", "Cris|F", "Carlos 1|M", "Fuen|F", "Judith|F", 
-        "Carlos 2|M", "Marcos|M", "Marta|F", "Maite|F", "Nerea|F", 
-        "Pablo|M", "Samira|F", "Sofía|F"
+        "Ainhoa|F", "AnaG|M", "Carlos 1|M", "Carlos 2|M", "Cris|F", "Fuen|F",
+        "Judith|F", "Maite|F", "Marcos|M", "Marta|F", "Nerea|F", "Pablo|M",
+        "Samira|F", "Sofía|F"
     ],
     "Miércoles": [
-        "Bea|F", "Chuchi|M", "Elenita|F", "Esther|F", "Isa|F", 
+        "Bea|F", "Chuchi|M", "Elenita|F", "Esther|F", "Isa|F",
         "Isra|M", "Julia|F", "María|F", "Natalia|F", "Paloma|F", "Yesi|F"
     ],
     "Jueves 5": [
-        "Alex|M", "David|M", "Elena|F", "Félix|M",  
-        "Gema|F", "Héctor|M", "Irene|F", "Sara|F", "Óscar|M"
+        "Alex|M", "David|M", "Elena|F", "Félix|M",
+        "Gema|F", "Héctor|M", "Irene|F", "Óscar|M", "Sara|F"
     ],
     "Jueves 7": [
-        "Ángeles|F", "Aroa|F", "Beloki|F", "Elena|F", "Eva|F", "Jesús|M", 
-        "María|F", "Mery|F", "Paula|F", "Pilar|F", "Raúl|M", "Rous|F", "Virgi|F"
+        "Ángeles|F", "Aroa|F", "Beloki|F", "Cristian|M", "Elena|F", "Eva|F", "Fuen|F",
+        "Lucía|F", "Lucía peque|F", "María|F", "Miguel|M", "Raúl|M", "Virgi|F", "Yesi|F"
     ],
     "Viernes": [
-        "Rubén|M", "Lucía|F", "Guillermo|M", "Marina|F", "Álvaro|M", 
-        "Cristina|F", "Jorge|M", "Silvia|F"
+        "Álvaro|M", "Cristina|F", "Guillermo|M", "Jorge|M",
+        "Lucía|F", "Marina|F", "Rubén|M", "Silvia|F"
     ],
-	"ImproLab60": [
-        "Bea|F", "Chuchi|M", "Elenita|F", "Esther|F", "Isa|F", 
-        "Isra|M", "Julia|F", "María|F", "Natalia|F", "Paloma|F", "Yesi|F",        
-		"Ángeles|F", "Aroa|F", "Beloki|F", "Elena|F", "Eva|F", "Jesús|M", 
-        "María|F", "Paula|F", "Pilar|F", "Raúl|M", "Rous|F", "Virgi|F"
+    "ImproLab60": [
+        "Ángeles|F", "Aroa|F", "Bea|F", "Beloki|F", "Chuchi|M", "Elena|F",
+        "Elenita|F", "Esther|F", "Eva|F", "Isa|F", "Isra|M", "Jesús|M",
+        "Julia|F", "María|F", "María|F", "Natalia|F", "Paloma|F", "Paula|F",
+        "Pilar|F", "Raúl|M", "Rous|F", "Virgi|F", "Yesi|F"
     ]
 };
 
