@@ -278,7 +278,7 @@ function generarOffline() {
     mostrarResultado(participantes, lugar, personajeResultado, objeto, objetoRaro, formato, sentimiento, false);
 }
 
-// --- CONEXIÓN AL WORKER: PERSONAJES SECOS SIN COLETILLAS ---
+// --- CONEXIÓN AL WORKER: PERSONAJES SECOS SIN COLETILLAS Y CON ESPACIOS ---
 async function generarOnline() {
     document.getElementById("resultado").innerHTML = '<span class="cargando">Conectando con la IA...</span>';
     
@@ -324,7 +324,8 @@ REGLAS ESTRICTAS PARA LOS PERSONAJES:
              throw new Error("Formato de IA incorrecto.");
         }
         
-        const [lugar, personajeResultado, objeto, objetoRaro, formato, sentimiento] = elementos;
+        const [lugar, personajeRaw, objeto, objetoRaro, formato, sentimiento] = elementos;
+        const personajeResultado = personajeRaw.replace(/\s*,\s*/g, ', ');
 
         mostrarResultado(participantes, lugar, personajeResultado, objeto, objetoRaro, formato, sentimiento, true); 
 
