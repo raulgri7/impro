@@ -4,12 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Tabú Express 🚫</title>
+    <link rel="stylesheet" href="impro-theme.css">
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; touch-action: manipulation; }
         
         body {
-            font-family: system-ui, -apple-system, sans-serif;
-            background-color: #0f172a;
+            font-family: var(--texto);
+            background-color: #1b1f3b;
             color: #ffffff;
             min-height: 100vh;
             min-height: 100svh;
@@ -35,18 +36,18 @@
             font-size: 1.5rem;
             font-weight: 900;
             letter-spacing: 2px;
-            color: #f43f5e;
+            color: #e0457b;
             text-transform: uppercase;
         }
 
         .timer-box {
-            background: #1e293b;
+            background: #242850;
             padding: 8px 18px;
             border-radius: 20px;
             font-size: 1.4rem;
             font-weight: bold;
-            color: #fbbf24;
-            border: 2px solid #334155;
+            color: #ffc933;
+            border: 2px solid #3a3f6b;
         }
 
         /* --- TARJETA DE TABÚ --- */
@@ -62,7 +63,7 @@
 
         .card {
             background: #ffffff;
-            color: #0f172a;
+            color: #1b1f3b;
             border-radius: 24px;
             padding: 25px 20px;
             width: 100%;
@@ -74,11 +75,11 @@
         .palabra-clave {
             font-size: clamp(1.8rem, 5vh, 2.3rem);
             font-weight: 900;
-            color: #2563eb;
+            color: #6c4cf1;
             text-transform: uppercase;
             letter-spacing: 1px;
             padding-bottom: 12px;
-            border-bottom: 4px solid #f1f5f9;
+            border-bottom: 4px solid #f3f2fa;
             margin-bottom: 15px;
             word-break: break-word;
         }
@@ -90,8 +91,8 @@
         }
 
         .prohibida-tag {
-            background: #ffe4e6;
-            color: #e11d48;
+            background: #fde8ef;
+            color: #e0457b;
             font-size: 1.1rem;
             font-weight: 700;
             padding: 8px 12px;
@@ -117,7 +118,7 @@
             letter-spacing: 1px;
             transition: transform 0.1s;
             width: 100%;
-            background: #3b82f6;
+            background: #6c4cf1;
             color: white;
         }
 
@@ -125,13 +126,13 @@
 
         .loading {
             font-size: 1.1rem;
-            color: #94a3b8;
+            color: #b8bbd9;
             text-align: center;
         }
 
         .status-badge {
             font-size: 0.75rem;
-            color: #64748b;
+            color: #8e92bd;
             text-align: center;
             margin-top: 5px;
         }
@@ -429,5 +430,7 @@
             document.getElementById('card').style.display = 'block';
         }
     </script>
+
+    <div class="it-pie" style="padding:20px 0 28px;"><a href="index2.html" style="color:#c9cbe8;border:2px solid #3a3f6b;text-decoration:none;font-weight:700;padding:8px 18px;border-radius:999px;">← Volver al menú</a></div>
 </body>
 </html>

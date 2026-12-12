@@ -4,17 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>La Bomba 💣 - Juego de Palabras</title>
+    <link rel="stylesheet" href="impro-theme.css">
     <style>
-        * { 
-            box-sizing: border-box; 
-            margin: 0; 
-            padding: 0; 
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
             touch-action: manipulation;
         }
 
         body {
-            font-family: system-ui, -apple-system, sans-serif;
-            background-color: #111;
+            font-family: var(--texto);
+            background: var(--noche);
             color: #fff;
             height: 100vh;
             height: 100svh; /* Ajuste exacto al espacio visible del navegador */
@@ -41,7 +42,7 @@
         .bomba-icon {
             font-size: clamp(4rem, 12vh, 7rem);
             transition: transform 0.1s ease;
-            filter: drop-shadow(0 0 20px rgba(255, 68, 68, 0.2));
+            filter: drop-shadow(0 0 20px rgba(224, 69, 123, 0.3));
             line-height: 1;
         }
 
@@ -50,30 +51,32 @@
         }
 
         @keyframes latido {
-            from { transform: scale(1); filter: drop-shadow(0 0 20px rgba(255, 68, 68, 0.4)); }
-            to { transform: scale(1.15); filter: drop-shadow(0 0 50px rgba(255, 0, 0, 0.8)); }
+            from { transform: scale(1); filter: drop-shadow(0 0 20px rgba(224, 69, 123, 0.4)); }
+            to { transform: scale(1.15); filter: drop-shadow(0 0 50px rgba(224, 69, 123, 0.9)); }
         }
 
         .regla-box {
+            font-family: var(--display);
             font-size: clamp(1.1rem, 3.2vh, 1.8rem);
-            font-weight: 700;
-            color: #ffcc00;
+            font-weight: 800;
+            color: var(--luz);
             text-transform: uppercase;
             letter-spacing: 1.5px;
-            background: #222;
+            background: #2a2f58;
             padding: 8px 24px;
             border-radius: 50px;
-            border: 2px solid #333;
+            border: 2px solid #3a3f6b;
             max-width: 90vw;
             word-break: break-word;
         }
 
         .silaba-box {
+            font-family: var(--display);
             font-size: clamp(3.5rem, 13vh, 7.5rem);
-            font-weight: 900;
+            font-weight: 800;
             color: #ffffff;
             letter-spacing: 2px;
-            text-shadow: 0 5px 20px rgba(255,255,255,0.2);
+            text-shadow: 0 5px 20px rgba(108,76,241,.5);
             line-height: 1.1;
             max-width: 95vw;
             word-break: break-word;
@@ -82,19 +85,20 @@
         /* Ajuste de tamaño específico para textos largos al explotar */
         .silaba-box.explosion-texto {
             font-size: clamp(2.2rem, 8vh, 4.5rem);
-            color: #ffeb3b;
+            color: var(--luz);
         }
 
         .btn-bomba {
-            background: #e74c3c;
+            background: var(--rosa);
             color: white;
             border: none;
             padding: 14px 35px;
+            font-family: var(--display);
             font-size: 1.4rem;
-            font-weight: 900;
+            font-weight: 800;
             border-radius: 50px;
             cursor: pointer;
-            box-shadow: 0 6px 20px rgba(231, 76, 60, 0.4);
+            box-shadow: 0 6px 0 #ad2e5c;
             text-transform: uppercase;
             letter-spacing: 1.5px;
             transition: all 0.1s ease;
@@ -105,9 +109,10 @@
         .btn-bomba:active {
             transform: scale(0.95);
         }
+        .btn-bomba:focus-visible { outline: 3px solid var(--luz); outline-offset: 3px; }
 
         .explosion {
-            background-color: #900 !important;
+            background-color: #5a0a2a !important;
             animation: sacudida 0.1s infinite;
         }
 
@@ -119,6 +124,12 @@
             80% { transform: translate(1px, -2px) rotate(1deg); }
             100% { transform: translate(-1px, 2px) rotate(-1deg); }
         }
+
+        .volver {
+            position: absolute; top: 12px; left: 12px; color: #c9cbe8; text-decoration: none;
+            font-weight: 700; font-size: .85rem; padding: 6px 12px; border: 2px solid #3a3f6b; border-radius: 999px;
+        }
+        .volver:hover { background: #3a3f6b; color: white; }
 
         /* RESPONSIVE EN PANTALLA HORIZONTAL (LANDSCAPE) */
         @media (orientation: landscape) {
@@ -156,6 +167,8 @@
     </style>
 </head>
 <body>
+
+    <a class="volver" href="index2.html">← Menú</a>
 
     <div class="tablero">
         <div id="bomba" class="bomba-icon">💣</div>
@@ -282,7 +295,7 @@
             document.body.classList.add('explosion');
 
             document.getElementById('btn').innerText = '¡JUGAR DE NUEVO!';
-            document.getElementById('btn').style.background = '#e74c3c';
+            document.getElementById('btn').style.background = '#e0457b';
             estaActiva = false;
         }
 

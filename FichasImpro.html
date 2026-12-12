@@ -4,187 +4,79 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>✂️ Fichas Troqueladas de Improvisación (Para Imprimir)</title>
+    <link rel="stylesheet" href="impro-theme.css">
     <style>
-        /* ----------------------------------------------------------
-           ESTILOS GENERALES
-           ---------------------------------------------------------- */
-        body { 
-            font-family: 'Georgia', serif; 
-            padding: 20px; 
-            max-width: 900px; 
-            margin: 0 auto; 
-            background-color: #f7f7f7; 
-            color: #333;
-        }
-        h1 { 
-            color: #d84315; 
-            border-bottom: 3px solid #ff7043; 
-            padding-bottom: 15px; 
-            margin-bottom: 30px; 
-            text-align: center;
-            font-size: 2.4em;
-            font-family: 'BlinkMacSystemFont', 'Segoe UI', serif;
-        }
-        p.instruccion { 
-            color: #555; 
-            margin-bottom: 25px; 
-            text-align: center;
-            font-size: 1.1em;
-            border: 1px dashed #ff7043;
-            padding: 15px;
-            background-color: #fff3e0; 
-            border-radius: 5px;
-        }
-        
-        /* Contenedor de Inputs y Botones */
-        .control-container {
-            text-align: center;
-            margin-bottom: 40px;
-            padding: 20px;
-        }
+        .it-main { max-width: 960px; }
 
-        button { 
-            padding: 16px 30px; 
-            background-color: #ff7043; 
-            color: white; 
-            border: none; 
-            border-radius: 10px; 
-            cursor: pointer; 
-            font-size: 1.2em; 
-            font-weight: bold;
-            transition: background-color 0.3s, transform 0.1s; 
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); 
-            text-transform: uppercase;
-            margin: 0 10px;
-        }
-        button:hover:not(:disabled) { background-color: #e65100; }
-        button:active:not(:disabled) { 
-            transform: translateY(2px); 
-            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2); 
-        }
-        button:disabled {
-            background-color: #ffccbc;
-            cursor: not-allowed;
-            box-shadow: none;
-        }
-        
-        /* Contenedor de Resultado */
-        #resultado { 
-            margin-top: 35px; 
-            padding: 10px; 
-            border: none; 
-            background-color: transparent; 
-            min-height: 250px; 
-            font-size: 1.1em; 
-            line-height: 1.6;
-            text-align: justify; 
-        }
-
-        /* Estilos de la Ficha Troquelada (ALTURA FIJA Y TROQUELADO ADYACENTE) */
+        /* Fichas */
+        #resultado { margin-top: 0; }
         .ficha-troquelada {
-            border: 2px dashed #d84315; 
-            padding: 10px; 
-            height: 110mm; /* Aumentada para la visualización en pantalla, ajustada en impresión */
-            margin: 0; 
-            margin-top: -2px; 
+            border: 2px dashed var(--violeta);
+            padding: 14px;
+            height: 110mm;
+            margin: 0;
+            margin-top: -2px;
             margin-left: -2px;
             background-color: #ffffff;
-            border-radius: 0; 
-            display: inline-block; 
-            width: 50%; 
-            vertical-align: top; 
-            box-sizing: border-box; 
-            box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.05);
-            float: left; 
-            overflow: hidden; 
+            display: inline-block;
+            width: 50%;
+            vertical-align: top;
+            box-sizing: border-box;
+            box-shadow: 2px 2px 6px rgba(27,31,59,.06);
+            float: left;
+            overflow: hidden;
         }
-        .ficha-troquelada:nth-child(2n+1) { 
+        .ficha-troquelada:nth-child(2n+1) {
              margin-left: 0;
              clear: left;
         }
-
-        /* Ajustes de texto dentro de la ficha */
         .ficha-troquelada strong {
-            color: #d84315;
-            font-weight: bold;
-            display: block; 
-            margin-top: 5px;
-            margin-bottom: 5px;
-            font-size: 1.2em;
-            border-bottom: 1px solid #ffccbc;
-            padding-bottom: 3px;
-        }
-        .ficha-troquelada ul {
-            list-style: none; 
-            padding-left: 0;
-            margin: 0;
-        }
-        .ficha-troquelada li {
-            margin-bottom: 5px;
-            font-weight: normal;
-            line-height: 1.4;
-        }
-        .ficha-troquelada li strong {
-            display: inline;
-            margin-top: 0;
-            margin-bottom: 0;
-            border-bottom: none;
-            font-size: 1em;
-            padding-bottom: 0;
-        }
-
-        /* Estilos para la carga */
-        .cargando { 
-            color: #d84315; 
-            font-weight: bold; 
-            animation: pulse 1.5s infinite; 
+            color: var(--violeta);
+            font-weight: 800;
+            font-family: var(--display);
             display: block;
-            text-align: center;
+            margin-top: 5px;
+            margin-bottom: 8px;
             font-size: 1.2em;
-            padding: 20px 0;
+            border-bottom: 1px solid var(--linea);
+            padding-bottom: 5px;
         }
-        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
+        .ficha-troquelada ul { list-style: none; padding-left: 0; margin: 0; }
+        .ficha-troquelada li { margin-bottom: 7px; font-weight: normal; line-height: 1.4; }
+        .ficha-troquelada li strong {
+            display: inline; margin-top: 0; margin-bottom: 0; border-bottom: none; font-size: 1em; padding-bottom: 0;
+            font-family: inherit; font-weight: 700;
+        }
 
-        /* ----------------------------------------------------------
-           ESTILOS DE IMPRESIÓN (CLAVE PARA 10 POR PÁGINA)
-           ---------------------------------------------------------- */
+        /* ---------------------------------------------------------- */
+        /* ESTILOS DE IMPRESIÓN (CLAVE PARA 10 POR PÁGINA)              */
+        /* ---------------------------------------------------------- */
+        @page { size: A4; margin: 0; }
         @media print {
-            body { 
-                background-color: white !important;
-                padding: 0;
-                margin: 0;
-            }
-            /* Ocultar elementos de control */
-            .control-container, hr, a, h1, p.instruccion {
+            body { background-color: white !important; padding: 0; margin: 0; }
+            .it-cabecera, .it-panel, .it-pie, hr {
                 display: none !important;
             }
-            #resultado {
-                padding: 0; 
-                box-shadow: none;
-                margin-top: 0;
-                border: none;
-                text-align: justify; 
-            }
-            /* Estilo de la ficha impresa - Altura fija para la impresión */
+            .it-main { max-width: none; padding: 0; margin: 0; }
+            #resultado { padding: 0; box-shadow: none; margin-top: 0; border: none; }
             .ficha-troquelada {
-                border: 1px dashed #333; 
-                background-color: white !important; 
+                border: 1px dashed #333;
+                background-color: white !important;
                 box-shadow: none !important;
-                page-break-inside: avoid; 
-                width: 50%; 
+                page-break-inside: avoid;
+                width: 50%;
                 height: 59.4mm; /* Altura fija: 297mm (A4) / 5 filas = 59.4mm */
-                margin: 0; 
-                float: left; 
-                padding: 3mm 5mm; 
-                box-sizing: border-box; 
-                margin-top: -1px; 
+                margin: 0;
+                float: left;
+                padding: 3mm 5mm;
+                box-sizing: border-box;
+                margin-top: -1px;
                 margin-left: -1px;
-                overflow: hidden; 
+                overflow: hidden;
             }
-             .ficha-troquelada:nth-child(2n+1) { 
+             .ficha-troquelada:nth-child(2n+1) {
                  clear: left;
             }
-            
             /* FORZAR SALTO DE PÁGINA DESPUÉS DE LA FICHA 10 */
             .ficha-troquelada:nth-child(10) {
                  page-break-after: always;
@@ -194,18 +86,21 @@
 </head>
 <body>
 
-    <h1>16 Fichas de Impro Grupal (5 Personas)</h1>
-    
-    
-    <div class="control-container">
-        <button id="generar-btn" onclick="generarFichas()">Generar 16 Fichas de Escenario</button>
-        <button id="imprimir-btn" onclick="imprimirFichas()" style="display: none;">Imprimir Fichas (DIN A4)</button>
-    </div>
-    
-    <div id="resultado">
-        <p style="text-align: center; color: #5f6368;"></p>
+    <div class="it-cabecera">
+        <h1>✂️ 16 Fichas de Impro Grupal</h1>
+        <p class="it-subtitulo">Grupos de 5 personas, listas para recortar e imprimir</p>
     </div>
 
+    <div class="it-panel">
+        <button id="generar-btn" onclick="generarFichas()">Generar 16 fichas de escenario</button>
+        <button id="imprimir-btn" onclick="imprimirFichas()" style="display: none;">Imprimir fichas (DIN A4)</button>
+    </div>
+
+    <div class="it-main">
+        <div id="resultado">
+            <div class="it-vacio">Genera las fichas para empezar.</div>
+        </div>
+    </div>
 
     <script>
 
@@ -237,41 +132,174 @@ Grupo 1
 
 ¿Quiénes son?
 
-Un grupo de exploradores
+Un grupo de piratas
 
 ¿Dónde están?
 
-En una selva misteriosa
+En un barco
 
 ¿Qué situación tienen?
 
-Están buscando un tesoro antiguo
+Buscan un tesoro perdido
 
 ¿Cuál es el problema?
 
-El mapa se ha roto y no recuerdan por dónde seguir
+El mapa se ha mojado y no se lee bien
 
 Integrantes (5 personas):
 Grupo 2
 
 ¿Quiénes son?
 
-Un grupo de científicos locos
+Un grupo de cocineros
 
 ¿Dónde están?
 
-En su laboratorio secreto
+En un restaurante
 
 ¿Qué situación tienen?
 
-Preparan una poción para volverse invisibles
+Preparan la cena para un cliente importante
 
 ¿Cuál es el problema?
 
-La poción les cambia la voz y no se entienden entre ellos
+Se han quedado sin el ingrediente principal
 
 Integrantes (5 personas):
 Grupo 3
+
+¿Quiénes son?
+
+Un grupo de exploradores
+
+¿Dónde están?
+
+En la selva
+
+¿Qué situación tienen?
+
+Buscan una ciudad perdida
+
+¿Cuál es el problema?
+
+Se han quedado sin brújula
+
+Integrantes (5 personas):
+Grupo 4
+
+¿Quiénes son?
+
+Un grupo de detectives
+
+¿Dónde están?
+
+En una mansión
+
+¿Qué situación tienen?
+
+Investigan un robo misterioso
+
+¿Cuál es el problema?
+
+Todas las pistas se contradicen
+
+Integrantes (5 personas):
+Grupo 5
+
+¿Quiénes son?
+
+Un grupo de superhéroes
+
+¿Dónde están?
+
+En la ciudad
+
+¿Qué situación tienen?
+
+Intentan detener a un villano
+
+¿Cuál es el problema?
+
+Han perdido sus superpoderes
+
+Integrantes (5 personas):
+Grupo 6
+
+¿Quiénes son?
+
+Un grupo de granjeros
+
+¿Dónde están?
+
+En el campo
+
+¿Qué situación tienen?
+
+Preparan la cosecha anual
+
+¿Cuál es el problema?
+
+Los animales se han escapado
+
+Integrantes (5 personas):
+Grupo 7
+
+¿Quiénes son?
+
+Un grupo de científicos
+
+¿Dónde están?
+
+En un laboratorio
+
+¿Qué situación tienen?
+
+Prueban un nuevo invento
+
+¿Cuál es el problema?
+
+El invento hace cosas inesperadas
+
+Integrantes (5 personas):
+Grupo 8
+
+¿Quiénes son?
+
+Un grupo de bomberos
+
+¿Dónde están?
+
+En el parque de bomberos
+
+¿Qué situación tienen?
+
+Reciben una llamada de emergencia
+
+¿Cuál es el problema?
+
+El camión no quiere arrancar
+
+Integrantes (5 personas):
+Grupo 9
+
+¿Quiénes son?
+
+Un grupo de bailarines
+
+¿Dónde están?
+
+En un teatro
+
+¿Qué situación tienen?
+
+Ensayan para el estreno
+
+¿Cuál es el problema?
+
+Alguien se ha torcido el tobillo
+
+Integrantes (5 personas):
+Grupo 10
 
 ¿Quiénes son?
 
@@ -283,144 +311,11 @@ En un circo
 
 ¿Qué situación tienen?
 
-Van a empezar su espectáculo
+Preparan el número final
 
 ¿Cuál es el problema?
 
-Han perdido las narices rojas
-
-Integrantes (5 personas):
-Grupo 4
-
-¿Quiénes son?
-
-Un grupo de granjeros
-
-¿Dónde están?
-
-En su granja
-
-¿Qué situación tienen?
-
-Están cuidando a los animales
-
-¿Cuál es el problema?
-
-La vaca se ha escapado y nadie la encuentra
-
-Integrantes (5 personas):
-Grupo 5
-
-¿Quiénes son?
-
-Un grupo de piratas
-
-¿Dónde están?
-
-En su barco
-
-¿Qué situación tienen?
-
-Buscan una isla del tesoro
-
-¿Cuál es el problema?
-
-El capitán tiene miedo al agua
-
-Integrantes (5 personas):
-Grupo 6
-
-¿Quiénes son?
-
-Un grupo de cocineros
-
-¿Dónde están?
-
-En la cocina del cole
-
-¿Qué situación tienen?
-
-Preparan la comida del día
-
-¿Cuál es el problema?
-
-Se les ha acabado la sal y el comedor abre en 10 minutos
-
-Integrantes (5 personas):
-Grupo 7
-
-¿Quiénes son?
-
-Un grupo de robots
-
-¿Dónde están?
-
-En una fábrica
-
-¿Qué situación tienen?
-
-Quieren aprender a bailar
-
-¿Cuál es el problema?
-
-Sus baterías están casi vacías
-
-Integrantes (5 personas):
-Grupo 8
-
-¿Quiénes son?
-
-Un grupo de niños detectives
-
-¿Dónde están?
-
-En el patio del colegio
-
-¿Qué situación tienen?
-
-Intentan resolver un misterio
-
-¿Cuál es el problema?
-
-El culpable es uno de ellos y no lo sabe
-
-Integrantes (5 personas):
-Grupo 9
-
-¿Quiénes son?
-
-Un grupo de superhéroes
-
-¿Dónde están?
-
-En su guarida secreta
-
-¿Qué situación tienen?
-
-Se preparan para salvar el mundo
-
-¿Cuál es el problema?
-
-Han perdido sus trajes y deben improvisar otros
-
-Integrantes (5 personas):
-Grupo 10
-
-¿Quiénes son?
-
-Un grupo de actores
-
-¿Dónde están?
-
-En el escenario
-
-¿Qué situación tienen?
-
-Van a estrenar una obra
-
-¿Cuál es el problema?
-
-Han olvidado el texto justo antes de salir
+Se les ha pinchado el globo gigante
 
 Integrantes (5 personas):
 Grupo 11
@@ -593,12 +488,12 @@ Ahora genera 16 grupos nuevos siguiendo exactamente este formato empezando la nu
             
             boton.disabled = true; // Deshabilita el botón mientras carga
             imprimirBoton.style.display = 'none'; // Oculta el de imprimir durante la carga
-            resultadoDiv.innerHTML = '<span class="cargando">Generando 20 NUEVAS fichas de improvisación...</span>';
+            resultadoDiv.innerHTML = '<div class="it-cargando">Generando 16 nuevas fichas de improvisación</div>';
             
             const prompt = construirPromptFichas();
             
             try {
-                // He cambiado la estructura del body para que sea la est¨¢ndar que esperan los Workers
+                // He cambiado la estructura del body para que sea la estándar que esperan los Workers
                 const response = await fetch('https://generador-impro.raul-grigelmo3.workers.dev', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
@@ -625,7 +520,7 @@ Ahora genera 16 grupos nuevos siguiendo exactamente este formato empezando la nu
                         safetyReason = "Bloqueado por política de seguridad (SAFETY BLOCK).";
                     }
 
-                    resultadoDiv.innerHTML = `<strong style="color: #c53929;">Error: No se pudo generar el contenido útil.</strong><div class="error-detalle"><pre>${safetyReason}</pre></div>`;
+                    resultadoDiv.innerHTML = `<div class="it-error">Error: No se pudo generar el contenido útil.<small>${safetyReason}</small></div>`;
                     boton.disabled = false; // Reactiva el botón
                     boton.style.display = 'inline-block';
                     return; 
@@ -636,7 +531,7 @@ Ahora genera 16 grupos nuevos siguiendo exactamente este formato empezando la nu
                 
             } catch (error) {
                 let posibleCausa = "Clave API incorrecta, expirada o problema de CORS.";
-                resultadoDiv.innerHTML = `<strong style="color: #c53929;">Error crítico de Conexión:</strong> ${error.message}.<br><br><strong>POSIBLES CAUSAS:</strong> ${posibleCausa}`;
+                resultadoDiv.innerHTML = `<div class="it-error">Error crítico de conexión: ${error.message}<small>Posibles causas: ${posibleCausa}</small></div>`;
                 boton.disabled = false; // Reactiva el botón
                 boton.style.display = 'inline-block';
             }
@@ -644,19 +539,8 @@ Ahora genera 16 grupos nuevos siguiendo exactamente este formato empezando la nu
     </script>
 
 
-<hr style="margin-top: 40px; border-color: #ccc;">
-    <div style="text-align: center; margin-top: 20px; padding-bottom: 20px;">
-        <a href="index.html" style="
-            text-decoration: none;
-            color: #5f6368;
-            font-weight: bold;
-            padding: 10px 20px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            transition: background-color 0.3s;
-        ">
-            ← Volver al Menú Principal
-        </a>
+    <div class="it-pie">
+        <a href="index.html">← Volver al menú principal</a>
     </div>
 
 </body>

@@ -3,157 +3,85 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Buscador de Mon&oacute;logos Contempor&aacute;neos</title>
+    <title>Buscador de Monólogos Contemporáneos</title>
+    <link rel="stylesheet" href="impro-theme.css">
     <style>
-        :root {
-            --primary: #2563eb;
-            --secondary: #10b981;
-            --warning: #f59e0b;
-            --danger: #ef4444;
-            --bg: #f1f5f9;
-            --text: #1e293b;
+        .it-main { max-width: 760px; }
+        .it-panel { flex-direction: column; align-items: stretch; max-width: 600px; }
+        .form-group { width: 100%; text-align: left; }
+        .form-group label { display: block; margin-bottom: 6px; font-weight: 700; }
+        .form-group select, .form-group textarea { width: 100%; }
+        #searchButton { width: 100%; }
+
+        #loading {
+            text-align: center; color: var(--violeta); margin: 18px 0 0; font-weight: 700; display: none;
         }
 
-        body { 
-            font-family: 'Segoe UI', Tahoma, sans-serif; 
-            padding: 20px; 
-            background-color: var(--bg); 
-            color: var(--text); 
-            line-height: 1.6;
+        .monologo-card {
+            margin-top: 20px; padding: 24px; border-radius: 14px; background: white;
+            border: 1px solid var(--linea); border-left: 6px solid var(--violeta);
+            box-shadow: 0 8px 24px rgba(27,31,59,.07);
         }
+        .monologo-card h2 { margin-top: 0; color: var(--violeta); font-size: 1rem; text-transform: uppercase; letter-spacing: .03em; }
+        .monologo-card h3 { color: var(--tinta); margin: 10px 0; font-size: 1.3rem; font-family: var(--display); }
+        .monologo-card p { white-space: pre-wrap; color: var(--tinta); text-align: justify; }
 
-        .container { 
-            max-width: 800px; 
-            margin: auto; 
-            background: white; 
-            padding: 30px; 
-            border-radius: 20px; 
-            box-shadow: 0 10px 30px rgba(0,0,0,0.08); 
-        }
-
-        h1 { color: var(--primary); text-align: center; margin-bottom: 25px; font-size: 2rem; }
-
-        .form-group { margin-bottom: 20px; }
-        label { display: block; margin-bottom: 8px; font-weight: 600; color: #475569; }
-
-        select, textarea { 
-            width: 100%; 
-            padding: 12px; 
-            border-radius: 12px; 
-            border: 2px solid #e2e8f0; 
-            font-size: 16px; 
-            box-sizing: border-box;
-            transition: border-color 0.3s;
-        }
-
-        select:focus, textarea:focus { outline: none; border-color: var(--primary); }
-
-        button { 
-            padding: 15px; 
-            background-color: var(--secondary); 
-            color: white; 
-            border: none; 
-            border-radius: 12px; 
-            cursor: pointer; 
-            font-size: 18px; 
-            font-weight: bold; 
-            width: 100%; 
-            transition: transform 0.1s, background-color 0.3s;
-        }
-
-        button:hover { background-color: #059669; }
-        button:active { transform: scale(0.98); }
-        button:disabled { background-color: #94a3b8; cursor: not-allowed; }
-
-        #loading { 
-            text-align: center; 
-            color: var(--warning); 
-            margin: 20px 0; 
-            display: none; 
-            font-weight: bold;
-            animation: pulse 1.5s infinite;
-        }
-
-        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
-
-        .monologo-card { 
-            margin-top: 25px; 
-            padding: 25px; 
-            border-radius: 15px; 
-            background-color: #ffffff; 
-            border-left: 6px solid var(--primary);
-            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
-        }
-
-        .monologo-card h2 { margin-top: 0; color: var(--primary); font-size: 1.2rem; text-transform: uppercase; }
-        .monologo-card h3 { color: #334155; margin: 10px 0; font-size: 1.4rem; }
-        .monologo-card p { white-space: pre-wrap; color: #4b5563; text-align: justify; }
-
-        .reference-box { 
-            margin-top: 15px; 
-            padding: 12px; 
-            background: #fffbeb; 
-            border-radius: 8px; 
-            font-size: 0.9rem; 
-            color: #854d0e; 
-            border: 1px solid #fef3c7;
-        }
-
-        .error-banner { 
-            background-color: #fee2e2; 
-            color: #b91c1c; 
-            padding: 15px; 
-            border-radius: 12px; 
-            margin-top: 20px; 
-            border: 1px solid #fecaca;
+        .reference-box {
+            margin-top: 14px; padding: 10px 14px; background: #fff1bf; border-radius: 8px;
+            font-size: .9rem; color: #7a5600;
         }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <h1>&#127921; Taller de Mon&oacute;logos</h1>
-
-    <div class="form-group">
-        <label for="monologo-selector">Qu&eacute; quieres generar?</label>
-        <select id="monologo-selector">
-            <option value="todos">Pack Completo (4 Estilos)</option>
-            <option value="estandar">Mon&oacute;logo Real (Est&aacute;ndar)</option>
-            <option value="largo">Mon&oacute;logo Real (Largo)</option>
-            <option value="inventado">Mon&oacute;logo Inventado</option>
-            <option value="surrealista">Mon&oacute;logo Surrealista</option>
-        </select>
+    <div class="it-cabecera">
+        <h1>🎭 Taller de Monólogos</h1>
+        <p class="it-subtitulo">Fragmentos reales, inventados o surrealistas para entrenar</p>
     </div>
 
-    <div class="form-group">
-        <label for="prompt-adicional">Notas de estilo o tema (Opcional):</label>
-        <textarea id="prompt-adicional" placeholder="Ej: Tema de la vejez, lenguaje de calle, tono de comedia negra..."></textarea>
+    <div class="it-panel">
+        <div class="form-group">
+            <label for="monologo-selector">¿Qué quieres generar?</label>
+            <select id="monologo-selector">
+                <option value="todos">Pack completo (4 estilos)</option>
+                <option value="estandar">Monólogo real (estándar)</option>
+                <option value="largo">Monólogo real (largo)</option>
+                <option value="inventado">Monólogo inventado</option>
+                <option value="surrealista">Monólogo surrealista</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="prompt-adicional">Notas de estilo o tema (opcional):</label>
+            <textarea id="prompt-adicional" placeholder="Ej: Tema de la vejez, lenguaje de calle, tono de comedia negra..."></textarea>
+        </div>
+
+        <button id="searchButton" onclick="generarMonologos()">Generar contenido</button>
+        <div id="loading">📝 La musa está inspirada, redactando...</div>
     </div>
 
-    <button id="searchButton" onclick="generarMonologos()">Generar Contenido</button>
-    
-    <div id="loading">&#128221; La musa est&aacute; inspirada, redactando...</div>
-    <div id="results"></div>
-</div>
+    <div class="it-main">
+        <div id="results"></div>
+    </div>
 
 <script>
 const WORKER_URL = "https://generador-impro.raul-grigelmo3.workers.dev";
 
-const PROMPT_BASE = `Responde EXCLUSIVAMENTE con un objeto JSON v&aacute;lido. 
-IMPORTANTE: Si el texto es largo, aseg&uacute;rate de cerrar todas las llaves y comillas. 
-No uses markdown ni bloques de c&oacute;digo. 
+const PROMPT_BASE = `Responde EXCLUSIVAMENTE con un objeto JSON válido. 
+IMPORTANTE: Si el texto es largo, asegúrate de cerrar todas las llaves y comillas. 
+No uses markdown ni bloques de código. 
 Estructura: {CLAVES_SOLICITADAS}.
-Contenido: Mon&oacute;logos en prosa, teatro contempor&aacute;neo. {PROMPTS_ADICIONAL} {PROMPTS_ESPECIFICOS}`;
+Contenido: Monólogos en prosa, teatro contemporáneo. {PROMPTS_ADICIONAL} {PROMPTS_ESPECIFICOS}`;
 
 const PROMPT_PARTIALS = {
     monologoRealEstandar: {
         clave: "monologoRealEstandar",
         instruccion: `monologoRealEstandar: Fragmento real de obra (350 palabras). Incluye "titulo", "referencia" y "texto".`,
-        titulo: 'Real Contempor&aacute;neo'
+        titulo: 'Real Contemporáneo'
     },
     monologoInventado: {
         clave: "monologoInventado",
-        instruccion: `monologoInventado: Original e in&eacute;dito (350 palabras). Profundo. Incluye "titulo" y "texto".`,
+        instruccion: `monologoInventado: Original e inédito (350 palabras). Profundo. Incluye "titulo" y "texto".`,
         titulo: 'Original Inventado'
     },
     monologoRealLargo: {
@@ -163,7 +91,7 @@ const PROMPT_PARTIALS = {
     },
     monologoRealSurrealista: {
         clave: "monologoRealSurrealista",
-        instruccion: `monologoRealSurrealista: Fragmento real absurdo/on&iacute;rico. Incluye "titulo", "referencia" y "texto".`,
+        instruccion: `monologoRealSurrealista: Fragmento real absurdo/onírico. Incluye "titulo", "referencia" y "texto".`,
         titulo: 'Real Surrealista'
     }
 };
@@ -183,7 +111,7 @@ async function generarMonologos() {
     
     const finalPrompt = PROMPT_BASE
         .replace('{CLAVES_SOLICITADAS}', keys.map(k => `"${k}"`).join(', '))
-        .replace('{PROMPTS_ADICIONAL}', adicional ? `Tema espec&iacute;fico: ${adicional}.` : '')
+        .replace('{PROMPTS_ADICIONAL}', adicional ? `Tema específico: ${adicional}.` : '')
         .replace('{PROMPTS_ESPECIFICOS}', specificPrompts);
 
     resultsDiv.innerHTML = '';
@@ -200,10 +128,10 @@ async function generarMonologos() {
         const data = await response.json();
         let raw = data.candidates?.[0]?.content?.parts?.[0]?.text || data.text || "";
 
-        // LIMPIEZA Y REPARACI&Oacute;N DE JSON
+        // LIMPIEZA Y REPARACIÓN DE JSON
         raw = raw.replace(/```json\s*|```/g, '').trim();
         
-        // Si el JSON viene cortado, intentamos cerrar la estructura b&aacute;sica
+        // Si el JSON viene cortado, intentamos cerrar la estructura básica
         if (raw.charAt(0) === '{' && raw.charAt(raw.length - 1) !== '}') {
             raw += '"} }'; // Intento de cierre de emergencia
         }
@@ -216,7 +144,7 @@ async function generarMonologos() {
                 resultsDiv.innerHTML += `
                     <div class="monologo-card">
                         <h2>${PROMPT_PARTIALS[k].titulo}</h2>
-                        <h3>${item.titulo || 'Sin T&iacute;tulo'}</h3>
+                        <h3>${item.titulo || 'Sin Título'}</h3>
                         <p>${item.texto || 'Sin contenido generado.'}</p>
                         ${item.referencia ? `<div class="reference-box"><strong>Fuente:</strong> ${item.referencia}</div>` : ''}
                     </div>`;
@@ -225,9 +153,9 @@ async function generarMonologos() {
 
     } catch (e) {
         console.error(e);
-        resultsDiv.innerHTML = `<div class="error-banner">
-            <strong>&iexcl;Vaya! La respuesta ha sido demasiado larga para el JSON.</strong><br>
-            Prueba a seleccionar un mon&oacute;logo individualmente para obtener la m&aacute;xima calidad y longitud.
+        resultsDiv.innerHTML = `<div class="it-error">
+            ¡Vaya! La respuesta ha sido demasiado larga para el JSON.
+            <small>Prueba a seleccionar un monólogo individualmente para obtener la máxima calidad y longitud.</small>
         </div>`;
     } finally {
         loadingDiv.style.display = 'none';
@@ -235,6 +163,10 @@ async function generarMonologos() {
     }
 }
 </script>
+
+    <div class="it-pie">
+        <a href="index.html">← Volver al menú principal</a>
+    </div>
 
 </body>
 </html>

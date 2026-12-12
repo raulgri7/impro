@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Palabrea Express 🎲</title>
+    <link rel="stylesheet" href="impro-theme.css">
     <style>
         * { 
             box-sizing: border-box; 
@@ -13,8 +14,8 @@
         }
         
         body {
-            font-family: system-ui, -apple-system, sans-serif;
-            background-color: #121212;
+            font-family: var(--texto);
+            background-color: #1b1f3b;
             color: #ffffff;
             height: 100vh;
             height: 100svh; /* Se ajusta exactamente al espacio visible sin barras navegadoras */
@@ -53,7 +54,7 @@
             align-items: center;
             justify-content: center;
             gap: 12px;
-            background: #1e1e1e;
+            background: #242850;
             border: 2px solid #333;
             padding: 10px 20px;
             border-radius: 16px;
@@ -85,7 +86,7 @@
         }
 
         .btn-generar {
-            background-color: #ff3366;
+            background-color: #e0457b;
             color: white;
             border: none;
             padding: 14px 30px;
@@ -119,14 +120,14 @@
         .auto-box input[type="checkbox"] {
             width: 18px;
             height: 18px;
-            accent-color: #ff3366;
+            accent-color: #e0457b;
             cursor: pointer;
         }
 
         .progress-container {
             width: 100%;
             height: 5px;
-            background: #222;
+            background: #1b1f3b;
             border-radius: 10px;
             overflow: hidden;
             display: none;
@@ -134,7 +135,7 @@
 
         .progress-bar {
             height: 100%;
-            background: #ff3366;
+            background: #e0457b;
             width: 100%;
             transition: width 0.1s linear;
         }
@@ -322,5 +323,7 @@
         window.onload = siguienteTurno;
     </script>
 
+
+    <div class="it-pie" style="padding:20px 0 28px;"><a href="index2.html" style="color:#c9cbe8;border:2px solid #3a3f6b;text-decoration:none;font-weight:700;padding:8px 18px;border-radius:999px;">← Volver al menú</a></div>
 </body>
 </html>

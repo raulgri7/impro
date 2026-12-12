@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Reel Factory 🎬</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff0050;
+            --secondary: #00f2ea;
+            --palencia: #8b5cf6;
+            --bg: #0b0b0e;
+            --card-bg: #16161a;
+            --active-accent: var(--primary);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: white;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        body.mode-palencia {
+            --active-accent: var(--palencia);
+        }
+
+        .container { max-width: 800px; width: 100%; }
+
+        .header { text-align: center; margin-bottom: 24px; }
+        .header h1 { font-weight: 900; letter-spacing: -1px; margin: 0 0 8px; font-size: 2.2rem; }
+        .header span { color: var(--active-accent); transition: color 0.25s; }
+        .date-badge {
+            display: inline-block;
+            background: #23232a;
+            border: 1px solid #333;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--secondary);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .mode-switch {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: var(--card-bg);
+            border: 1px solid #2a2a2a;
+            border-radius: 14px;
+            padding: 5px;
+            margin-bottom: 20px;
+            gap: 6px;
+        }
+
+        .mode-btn {
+            background: transparent;
+            color: #888;
+            border: none;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .mode-btn.active {
+            background: var(--active-accent);
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .mode-btn:not(.active):hover {
+            color: white;
+            background: #222228;
+        }
+
+        .btn-main {
+            background: white;
+            color: black;
+            border: none;
+            padding: 18px 30px;
+            border-radius: 40px;
+            font-weight: 900;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1.1rem;
+            transition: all 0.2s;
+            margin-bottom: 28px;
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.08);
+        }
+
+        .btn-main:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 242, 234, 0.35);
+        }
+
+        .btn-main:active { transform: translateY(1px); }
+        .btn-main:disabled { opacity: 0.5; cursor: not-allowed; filter: grayscale(1); transform: none; }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 22px;
+            border: 1px solid #2a2a2a;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .card-label {
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: var(--active-accent);
+            color: white;
+            padding: 3px 12px;
+            border-radius: 5px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: background 0.25s;
+        }
+
+        .copy-btn {
+            background: #2a2a2a;
+            border: 1px solid #444;
+            color: #ccc;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 600;
+            float: right;
+            transition: 0.2s;
+        }
+
+        .copy-btn:hover { background: #444; color: white; border-color: var(--secondary); }
+
+        pre {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-family: 'Inter', sans-serif;
+            line-height: 1.65;
+            color: #eaeaea;
+            margin-top: 15px;
+            margin-bottom: 0;
+            font-size: 0.98rem;
+        }
+
+        .noticia-title {
+            color: var(--secondary);
+            font-weight: 800;
+            font-size: 1.3rem;
+            margin-top: 6px;
+            display: block;
+            line-height: 1.35;
+        }
+
+        .news-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid #2a2a2a;
+            font-size: 0.82rem;
+            color: #aaa;
+        }
+
+        .meta-pill {
+            background: #23232a;
+            border: 1px solid #333;
+            padding: 4px 10px;
+            border-radius: 8px;
+            color: #ddd;
+            font-weight: 600;
+        }
+
+        .source-link {
+            margin-left: auto;
+            color: var(--secondary);
+            text-decoration: none;
+            font-weight: 700;
+            border: 1px solid rgba(0, 242, 234, 0.35);
+            padding: 4px 12px;
+            border-radius: 8px;
+            transition: 0.2s;
+        }
+
+        .source-link:hover {
+            background: var(--secondary);
+            color: black;
+        }
+
+        .loader {
+            display: none;
+            text-align: center;
+            margin: 20px 0 30px;
+            font-weight: 700;
+            color: var(--active-accent);
+            animation: pulse 1.4s infinite;
+        }
+
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+        .footer-note {
+            text-align: center;
+            font-size: 0.7rem;
+            color: #555;
+            margin-top: 40px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>REEL<span>FACTORY</span></h1>
+        <div class="date-badge" id="currentDate">CARGANDO FECHA...</div>
+    </div>
+
+    <div class="mode-switch" role="tablist">
+        <button class="mode-btn active" id="btnModeTendencias" onclick="setMode('tendencias')">🌍 Tendencias</button>
+        <button class="mode-btn" id="btnModePalencia" onclick="setMode('palencia')">📍 Palencia (Noticias y Eventos)</button>
+    </div>
+
+    <button class="btn-main" id="generateBtn" onclick="generateViralContent()">
+        BUSCAR TENDENCIA REAL Y GENERAR PROMPT 9:16
+    </button>
+
+    <div id="loader" class="loader">DESCARGANDO NOTICIA REAL Y MONTANDO PROMPT VERTICAL...</div>
+
+    <div id="resultArea" style="display: none;">
+        <div class="card">
+            <span class="card-label" id="newsBadge">NOTICIA VERIFICADA</span>
+            <span id="newsTitle" class="noticia-title"></span>
+            <div class="news-meta">
+                <span class="meta-pill" id="newsSource">Fuente: —</span>
+                <span class="meta-pill" id="newsDate">Fecha: —</span>
+                <a class="source-link" id="newsLink" href="#" target="_blank" rel="noopener noreferrer">Ver noticia original ↗</a>
+            </div>
+        </div>
+
+        <div class="card" style="border-color: var(--secondary);">
+            <span class="card-label" style="background: var(--secondary); color: black;">PROMPT PARA GEMINI / VEO (9:16 · 10s · CON TÍTULO Y FUENTE)</span>
+            <button class="copy-btn" onclick="copyText('promptText', this)">Copiar Prompt</button>
+            <pre id="promptText"></pre>
+        </div>
+    </div>
+
+    <div class="footer-note">Sistema de Generación de Reels Verticales v4.1 · Título + Fuente + Micro-historia</div>
+</div>
+
+<script>
+    const URL_WORKER = 'https://generador-impro.raul-grigelmo3.workers.dev';
+    let currentMode = 'tendencias';
+
+    function getFechaHoy() {
+        return new Date().toLocaleDateString('es-ES', {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+        });
+    }
+
+    function formatearFechaRSS(fechaStr) {
+        if (!fechaStr) return 'Fecha no disponible';
+        const d = new Date(fechaStr);
+        if (isNaN(d.getTime())) return fechaStr;
+        return d.toLocaleString('es-ES', {
+            day: 'numeric',
+            month: 'short',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit'
+        });
+    }
+
+    document.getElementById('currentDate').innerText = getFechaHoy();
+
+    function setMode(mode) {
+        currentMode = mode;
+        const isPalencia = mode === 'palencia';
+
+        document.body.classList.toggle('mode-palencia', isPalencia);
+        document.getElementById('btnModeTendencias').classList.toggle('active', !isPalencia);
+        document.getElementById('btnModePalencia').classList.toggle('active', isPalencia);
+
+        document.getElementById('generateBtn').innerText = isPalencia
+            ? 'BUSCAR NOTICIA O EVENTO DE PALENCIA (9:16)'
+            : 'BUSCAR TENDENCIA REAL Y GENERAR PROMPT 9:16';
+    }
+
+    function buildPrompt() {
+        const tono = currentMode === 'palencia'
+            ? 'cercano, local y reconocible de Palencia (España), apto tanto para actualidad como para anunciar eventos próximos'
+            : 'dinámico, cinematográfico y atractivo para TikTok e Instagram Reels';
+
+        return `Actúa como un director creativo especializado en generar vídeos con Google Veo (Gemini) para TikTok e Instagram Reels.
+
+TAREA:
+Redacta un ÚNICO PROMPT listo para copiar y pegar directamente en Gemini (Veo) para generar un vídeo VERTICAL 9:16 de 10 segundos basado EXCLUSIVAMENTE en la noticia o evento real proporcionado arriba.
+
+REGLAS OBLIGATORIAS PARA EL PROMPT:
+1. ESTILO Y CÁMARA: Estilo ${tono}. Un único plano-secuencia fluido o como máximo 2 planos coherentes (0-5s y 5-10s), describiendo sujeto, acción, movimiento de cámara, iluminación realista y sonido ambiente fieles a la noticia real.
+2. TÍTULO SUPERPUESTO Y FUENTE EN PANTALLA: Indica explícitamente que el vídeo debe incluir en la parte superior un TÍTULO SUPERPUESTO corto, limpio y legible (máximo 4-6 palabras, tipografía sans-serif moderna en blanco con sombra o caja semitransparente oscura) que enganche con el tema, y justo debajo o en una esquina un rótulo pequeño y nítido citando el periódico/medio exacto: "Fuente: [nombre exacto de la fuente proporcionada]". Sin subtítulos de la locución, solo el título y la fuente.
+3. SPEECH NARRATIVO (PROHIBIDO LEER UN TITULAR): Integra una VOZ EN OFF en español de España natural y conversacional de entre 20 y 25 palabras (ritmo ágil para caber en 10 segundos). NO repitas ni recites el titular como un telediario: CUENTA una mini-historia o explica brevemente qué pasa, qué supone o por qué interesa usando el resumen real, y cita de forma natural al medio que lo publica (por ejemplo "según cuenta [Fuente]..." o "lo publica [Fuente]..."). No inventes ningún dato que no esté en la noticia.
+4. FORMATO DE SALIDA: Empieza directamente por "Genera un vídeo vertical 9:16 de 10 segundos..." y devuelve SOLO el prompt final (sin introducciones, sin etiquetas, sin asteriscos ni markdown).`;
+    }
+
+    async function generateViralContent() {
+        const btn = document.getElementById('generateBtn');
+        const loader = document.getElementById('loader');
+        const resultArea = document.getElementById('resultArea');
+
+        btn.disabled = true;
+        loader.innerText = currentMode === 'palencia'
+            ? 'LEYENDO PRENSA Y AGENDA REAL DE PALENCIA (SIN SUCESOS)...'
+            : 'LEYENDO ACTUALIDAD REAL DE HOY Y MONTANDO PROMPT 9:16...';
+        loader.style.display = 'block';
+        resultArea.style.display = 'none';
+
+        try {
+            const response = await fetch(URL_WORKER, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    noticias: currentMode,
+                    contents: [{ parts: [{ text: buildPrompt() }] }]
+                })
+            });
+
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok) {
+                throw new Error(data.error || ('Error HTTP ' + response.status));
+            }
+
+            const promptVideo = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+            const real = data?.noticia_real;
+
+            if (!real) {
+                throw new Error('El worker no devolvió los datos de la noticia verificada. ¿Desplegaste la última versión del Worker?');
+            }
+
+            document.getElementById('newsBadge').innerText = currentMode === 'palencia'
+                ? 'PALENCIA · FUENTE VERIFICADA'
+                : 'TENDENCIA · FUENTE VERIFICADA';
+            document.getElementById('newsTitle').innerText = real.titulo;
+            document.getElementById('newsSource').innerText = '📰 ' + (real.fuente || 'Medio local');
+            document.getElementById('newsDate').innerText = '📅 ' + formatearFechaRSS(real.fecha);
+
+            const linkEl = document.getElementById('newsLink');
+            linkEl.href = real.enlace;
+
+            document.getElementById('promptText').innerText = promptVideo.trim();
+            resultArea.style.display = 'block';
+
+            if (navigator.vibrate) navigator.vibrate([40, 40, 40]);
+
+        } catch (error) {
+            alert('Error: ' + error.message);
+        } finally {
+            btn.disabled = false;
+            loader.style.display = 'none';
+        }
+    }
+
+    function copyText(id, btn) {
+        const text = document.getElementById(id).innerText;
+        navigator.clipboard.writeText(text).then(() => {
+            const originalText = btn.innerText;
+            btn.innerText = '¡COPIADO!';
+            btn.style.borderColor = '#00f2ea';
+            btn.style.color = '#00f2ea';
+            setTimeout(() => {
+                btn.innerText = originalText;
+                btn.style.borderColor = '#444';
+                btn.style.color = '#ccc';
+            }, 2000);
+        });
+    }
+</script>
+
+</body>
+</html>

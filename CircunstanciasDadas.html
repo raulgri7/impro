@@ -1,80 +1,59 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Impro IA - Set de 6 🎭</title>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="impro-theme.css">
     <style>
-        :root { --main: #34495e; --acc: #2ecc71; --hi: #3498db; --bg: #f4f7f6; }
-        * { box-sizing: border-box; }
-        body { font-family: 'Roboto', sans-serif; background: var(--bg); padding: 20px; color: var(--main); }
-        
-        /* Estilos de la cabecera y botones */
-        .no-print { text-align: center; margin-bottom: 20px; }
-        h1 { font-weight: 900; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 20px; }
-        
-        .botones-wrap { display: flex; justify-content: center; gap: 10px; }
-        
-        button { 
-            padding: 15px 25px; font-weight: bold; cursor: pointer; 
-            color: white; border: none; border-radius: 8px; 
-            text-transform: uppercase; transition: all 0.1s;
-        }
-        
-        #btn-generar { background: var(--acc); box-shadow: 0 4px 0 #27ae60; }
-        #btn-imprimir { background: #e74c3c; box-shadow: 0 4px 0 #c0392b; }
-        
-        button:active { transform: translateY(3px); box-shadow: none; }
-        button:disabled { background: #ccc; box-shadow: none; opacity: 0.8; cursor: not-allowed; }
-        
-        /* Estilos del Grid de resultados */
-        #resultado { 
-            display: grid; 
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); 
-            background: white; border: 1px solid #ccc; max-width: 1000px; margin: 0 auto; 
-        }
-        
-        .tarjeta { 
-            padding: 25px; border-right: 1px dashed #ccc; border-bottom: 1px dashed #ccc; 
-            min-height: 280px; background: #fff; 
-        }
-        
-        .t-num { color: var(--hi); font-weight: 900; font-size: 1.1em; border-bottom: 2px solid var(--acc); display: inline-block; margin-bottom: 15px; }
-        
-        .item { margin-bottom: 12px; }
-        .item b { display: block; font-size: 0.75em; color: #95a5a6; text-transform: uppercase; margin-bottom: 2px; }
-        .item span { font-size: 1.05em; font-weight: 500; color: #2c3e50; display: block; line-height: 1.2; }
+        .it-main { max-width: 1160px; }
+        .botones-wrap { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+        #btn-imprimir { display: none; background: var(--luz); color: var(--noche); box-shadow: 0 4px 0 #c99a0c; }
+        #btn-imprimir:hover { background: #ffd65a; }
 
-        /* Configuración de Impresión */
-        @media print { 
-            .no-print { display: none !important; } 
-            body { background: white; padding: 0; }
-            #resultado { 
-                grid-template-columns: repeat(2, 1fr) !important; 
-                border: none !important; 
-                width: 100%;
-            } 
-            .tarjeta { 
-                border: 1px dashed black !important; 
-                break-inside: avoid; 
-                min-height: 300px;
-            } 
+        #resultado {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 18px; margin-top: 24px;
+        }
+        .tarjeta {
+            padding: 22px 24px; background: white; border: 1px solid var(--linea); border-top: 6px solid var(--violeta);
+            border-radius: 14px; box-shadow: 0 8px 24px rgba(27,31,59,.07); min-height: 260px;
+        }
+        .t-num {
+            font-family: var(--display); color: var(--violeta); font-weight: 800; font-size: 1.05rem;
+            border-bottom: 2px solid var(--luz); display: inline-block; margin-bottom: 14px;
+        }
+        .item { margin-bottom: 12px; }
+        .item b { display: block; font-size: .72em; color: var(--suave); text-transform: uppercase; font-weight: 700; margin-bottom: 2px; letter-spacing: .03em; }
+        .item span { font-size: 1.05em; font-weight: 500; color: var(--tinta); display: block; line-height: 1.25; }
+
+        @page { size: A4; margin: 10mm; }
+        @media print {
+            .it-cabecera, .it-panel, .noprint { display: none !important; }
+            .it-main { max-width: none; padding: 0; }
+            #resultado { grid-template-columns: repeat(2, 1fr) !important; gap: 0; }
+            .tarjeta { border: 1px dashed #999 !important; break-inside: avoid; border-radius: 0; box-shadow: none; }
         }
     </style>
 </head>
 <body>
 
-    <div class="no-print">
+    <div class="it-cabecera">
         <h1>Circunstancias Dadas 🎭</h1>
+        <p class="it-subtitulo">Seis tarjetas listas para improvisar, de un vistazo</p>
+    </div>
+
+    <div class="it-panel">
         <div class="botones-wrap">
-            <button id="btn-generar" onclick="generar()">Generar 6 Tarjetas</button>
-            <button id="btn-imprimir" onclick="window.print()" style="display: none;">Imprimir Set</button>
+            <button id="btn-generar" onclick="generar()">Generar 6 tarjetas</button>
+            <button id="btn-imprimir" onclick="window.print()">Imprimir set</button>
         </div>
     </div>
 
-    <div id="resultado">
-        <p style="padding: 60px; text-align: center; grid-column: 1/-1; color: #7f8c8d;">Presiona el botón para generar las 6 escenas.</p>
+    <div class="it-main">
+        <div id="resultado">
+            <div class="it-vacio" style="grid-column: 1/-1;">Presiona el botón para generar las 6 escenas.</div>
+        </div>
     </div>
 
     <script>
@@ -87,7 +66,7 @@
             
             btnGen.disabled = true;
             btnImp.style.display = 'none';
-            resDiv.innerHTML = '<p style="grid-column:1/-1; text-align:center; padding:60px;">Generando 6 escenas rápidas...</p>';
+            resDiv.innerHTML = '<div class="it-cargando" style="grid-column:1/-1;">Generando 6 escenas rápidas</div>';
 
             try {
                 const response = await fetch(URL_WORKER, {
@@ -129,26 +108,15 @@
                 btnImp.style.display = 'inline-block'; // Mostramos el botón tras generar con éxito
 
             } catch (e) {
-                resDiv.innerHTML = `<p style="grid-column:1/-1; text-align:center; padding:60px; color:red;">Error: ${e.message}. Reintenta.</p>`;
+                resDiv.innerHTML = `<div class="it-error" style="grid-column:1/-1;">Error: ${e.message}. Reintenta.</div>`;
             } finally {
                 btnGen.disabled = false;
             }
         }
     </script>
-	
-<hr class="noprint" style="margin-top: 40px; border-color: #ccc;">
-    <div class="noprint" style="text-align: center; margin-top: 20px; padding-bottom: 20px;">
-        <a href="index.html" style="
-            text-decoration: none;
-            color: #5f6368;
-            font-weight: bold;
-            padding: 10px 20px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            transition: background-color 0.3s;
-        ">
-            Volver al Menú Principal
-        </a>
+
+    <div class="it-pie noprint">
+        <a href="index.html">Volver al menú principal</a>
     </div>
 </body>
 </html>

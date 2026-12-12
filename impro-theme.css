@@ -1,0 +1,177 @@
+/* ======================================================================
+   IMPRO TOOLS — Tema visual común
+   Edificio de noche: fondo violeta-noche con ventanas encendidas,
+   acento amarillo "luz", tarjetas blancas, tipografía Bricolage/DM Sans.
+   No tocar: cualquier selector por #id u onclick que use script.js
+   sigue funcionando igual; este fichero solo aporta estética.
+   ====================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500;700&display=swap');
+
+:root {
+    --noche: #1b1f3b;
+    --noche-2: #2a2f58;
+    --violeta: #6c4cf1;
+    --luz: #ffc933;
+    --menta: #1fb89a;
+    --rosa: #e0457b;
+    --papel: #f3f2fa;
+    --tinta: #1d2040;
+    --suave: #6b6e8f;
+    --linea: #d9d8ea;
+    --display: 'Bricolage Grotesque', 'Trebuchet MS', sans-serif;
+    --texto: 'DM Sans', system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body {
+    font-family: var(--texto); background: var(--papel); color: var(--tinta);
+    margin: 0; line-height: 1.55;
+}
+
+/* ---------- CABECERA: fachada de edificio de noche ---------- */
+.it-cabecera {
+    position: relative; text-align: center; padding: 48px 16px 40px; color: white; overflow: hidden;
+    background: linear-gradient(180deg, var(--noche) 0%, var(--noche-2) 100%);
+    border-bottom: 6px solid var(--luz);
+}
+.it-cabecera::before {
+    content: ""; position: absolute; inset: 0; opacity: .5;
+    background-image:
+        repeating-linear-gradient(90deg, transparent 0 38px, rgba(255,201,51,.16) 38px 52px),
+        repeating-linear-gradient(0deg, transparent 0 34px, var(--noche) 34px 52px);
+    animation: it-encender 1.6s ease-out both;
+}
+@keyframes it-encender { from { opacity: 0; } to { opacity: .5; } }
+.it-cabecera > * { position: relative; }
+.it-cabecera h1 {
+    font-family: var(--display); font-weight: 800; font-size: clamp(1.8rem, 6vw, 3.2rem);
+    line-height: 1; letter-spacing: -.02em; margin: 0 0 8px; color: white;
+}
+.it-subtitulo { color: #c9cbe8; margin: 0; font-size: 1rem; }
+
+/* ---------- Tipografía general de títulos ---------- */
+h1, h2, h3 { font-family: var(--display); font-weight: 800; }
+
+/* ---------- PANEL DE CONTROL flotante ---------- */
+.it-panel {
+    max-width: 720px; margin: -28px auto 0; position: relative; z-index: 2;
+    background: white; border-radius: 18px; border-top: 6px solid var(--violeta);
+    box-shadow: 0 18px 50px rgba(27,31,59,.18); padding: 22px 24px;
+    display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; justify-content: center;
+}
+.it-panel-label { font-weight: 700; margin-bottom: 8px; display: block; }
+
+/* ---------- Botones ---------- */
+.it-btn, button {
+    font-family: var(--texto); padding: 13px 24px; font-weight: 700; font-size: .95rem; cursor: pointer;
+    border: none; border-radius: 999px; background: var(--violeta); color: white;
+    box-shadow: 0 4px 0 #4a30c4; transition: transform .15s, box-shadow .15s, background .2s;
+}
+.it-btn:hover, button:hover:not(:disabled) { background: #7e61f5; }
+.it-btn:active, button:active:not(:disabled) { transform: translateY(2px); }
+.it-btn:focus-visible, button:focus-visible, select:focus-visible, textarea:focus-visible, input:focus-visible {
+    outline: 3px solid var(--luz); outline-offset: 2px;
+}
+button:disabled { background: #b9b7d6; box-shadow: 0 4px 0 #9a98bb; cursor: wait; }
+
+.it-btn-secundario {
+    background: transparent; color: var(--noche); box-shadow: inset 0 0 0 2px var(--linea);
+}
+.it-btn-secundario:hover { box-shadow: inset 0 0 0 2px var(--rosa); color: var(--rosa); background: transparent; }
+
+.it-btn-acento { background: var(--luz); color: var(--noche); box-shadow: 0 4px 0 #c99a0c; }
+.it-btn-acento:hover { background: #ffd65a; }
+
+/* ---------- Inputs ---------- */
+select, textarea, input[type="text"], input[type="number"] {
+    font-family: var(--texto); padding: 11px 12px; font-size: 1em; border-radius: 10px;
+    border: 2px solid var(--linea); background: #fff; color: var(--tinta);
+}
+select:focus, textarea:focus, input:focus { border-color: var(--violeta); outline: none; }
+textarea { resize: vertical; min-height: 70px; }
+
+/* ---------- Chips (selección múltiple tipo alumnos) ---------- */
+.it-chip {
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 14px; border-radius: 999px; border: 2px solid var(--linea);
+    background: #fff; font-weight: 500; font-size: .9rem; transition: all .15s;
+}
+.it-chip input { accent-color: var(--violeta); margin: 0; }
+.it-chip:has(input:checked) { background: #ebe7ff; border-color: var(--violeta); color: var(--noche); font-weight: 700; }
+
+/* ---------- Tarjetas ---------- */
+.it-tarjeta {
+    background: white; border: 1px solid var(--linea); border-top: 6px solid var(--violeta);
+    border-radius: 14px; padding: 22px 24px; box-shadow: 0 8px 24px rgba(27,31,59,.07);
+}
+.it-tarjeta.acento-luz { border-top-color: var(--luz); }
+.it-tarjeta.acento-rosa { border-top-color: var(--rosa); }
+.it-tarjeta.acento-menta { border-top-color: var(--menta); }
+.it-tarjeta.oscura { background: var(--noche); color: white; border: none; border-top: 6px solid var(--rosa); }
+
+.it-etiqueta { font-size: .82rem; font-weight: 700; padding: 4px 12px; border-radius: 999px; display: inline-block; }
+.it-etiqueta.violeta { background: #ebe7ff; color: var(--violeta); }
+.it-etiqueta.luz { background: #fff1bf; color: #7a5600; }
+.it-etiqueta.menta { background: #d8f5ee; color: #0d6b58; }
+
+.it-aviso { background: #fff4d6; border-left: 5px solid var(--luz); border-radius: 8px; padding: 10px 14px; }
+.it-aviso b { display: block; font-size: .75rem; color: #8a6200; margin-bottom: 1px; }
+
+/* ---------- Modal ---------- */
+.it-overlay {
+    display: none; position: fixed; inset: 0; background: rgba(20,22,50,.65);
+    backdrop-filter: blur(3px); z-index: 90;
+}
+.it-modal {
+    display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    background: white; padding: 26px 24px 24px; border-radius: 20px;
+    box-shadow: 0 30px 80px rgba(20,22,50,.45); z-index: 100; border-top: 8px solid var(--violeta);
+    width: 94%; max-width: 480px; max-height: 90vh; overflow-y: auto;
+}
+.it-modal h2, .it-modal h3 { margin: 0 0 18px; font-size: 1.4rem; }
+
+/* ---------- Switch on/off ---------- */
+.it-switch { position: relative; display: inline-block; width: 50px; height: 26px; flex-shrink: 0; }
+.it-switch input { opacity: 0; width: 0; height: 0; }
+.it-switch .it-slider {
+    position: absolute; cursor: pointer; inset: 0; background: var(--linea); transition: .3s; border-radius: 999px;
+}
+.it-switch .it-slider::before {
+    position: absolute; content: ""; height: 20px; width: 20px; left: 3px; bottom: 3px;
+    background: white; border-radius: 50%; transition: .3s; box-shadow: 0 1px 3px rgba(0,0,0,.25);
+}
+.it-switch input:checked + .it-slider { background: var(--violeta); }
+.it-switch input:checked + .it-slider::before { transform: translateX(24px); }
+
+/* ---------- Plano de edificio (vecinos y similares) ---------- */
+.it-plano { padding: 28px 14px 32px; background: var(--noche); border-radius: 16px; overflow-x: auto; border-top: 6px solid var(--luz); }
+.it-plano-titulo { text-align: center; font-weight: 800; font-size: 1.3rem; margin-bottom: 22px; color: white; }
+
+/* ---------- Mensajes de estado ---------- */
+.it-vacio, .it-cargando, .it-error {
+    background: white; border: 2px dashed var(--linea); border-radius: 16px; padding: 56px 24px;
+    text-align: center; color: var(--suave);
+}
+.it-cargando { border-style: solid; border-color: var(--violeta); color: var(--violeta); font-weight: 700; }
+.it-error { border: 2px solid var(--rosa); color: var(--rosa); font-weight: 700; }
+.it-error small { display: block; margin-top: 8px; color: var(--suave); font-weight: 400; }
+
+/* ---------- Contenedor general ---------- */
+.it-main { max-width: 860px; margin: 0 auto; padding: 32px 16px 56px; }
+
+/* ---------- Pie de página ---------- */
+.it-pie { text-align: center; padding: 36px 0 32px; }
+.it-pie a {
+    text-decoration: none; color: var(--noche); font-weight: 700; padding: 10px 22px;
+    border: 2px solid var(--noche); border-radius: 999px; transition: background .2s, color .2s;
+}
+.it-pie a:hover { background: var(--noche); color: white; }
+
+@media (prefers-reduced-motion: reduce) {
+    .it-cabecera::before { animation: none; }
+    .it-btn, button, .it-chip, .it-slider, .it-slider::before { transition: none; }
+}
+
+@media (max-width: 600px) {
+    .it-panel { margin-left: 12px; margin-right: 12px; }
+}

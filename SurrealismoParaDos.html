@@ -4,108 +4,39 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Surrealismo para Dos</title>
+    <link rel="stylesheet" href="impro-theme.css">
     <style>
-        :root {
-            --azul: #4285f4;
-            --azul-oscuro: #3367d6;
-            --bg: #f8f9fa;
-            --texto: #202124;
-        }
-
-        body { 
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; 
-            padding: 20px; 
-            max-width: 700px; 
-            margin: 0 auto; 
-            background-color: var(--bg); 
-            color: var(--texto);
-            line-height: 1.6;
-        }
-
-        h1 { 
-            color: var(--azul); 
-            text-align: center;
-            border-bottom: 2px solid var(--azul); 
-            padding-bottom: 15px; 
-            margin-bottom: 40px;
-            font-size: 2.2rem;
-        }
-
-        .container { text-align: center; }
-
-        button { 
-            padding: 16px 32px; 
-            background-color: var(--azul); 
-            color: white; 
-            border: none; 
-            border-radius: 50px; 
-            cursor: pointer; 
-            font-size: 1.1rem; 
-            font-weight: bold;
-            transition: all 0.3s ease; 
-            box-shadow: 0 4px 12px rgba(66, 133, 244, 0.3); 
-        }
-
-        button:hover { 
-            background-color: var(--azul-oscuro); 
-            box-shadow: 0 6px 16px rgba(66, 133, 244, 0.4);
-            transform: translateY(-2px);
-        }
-
-        #resultado { 
-            margin-top: 40px; 
-            padding: 30px; 
-            background-color: white; 
-            border-radius: 16px; 
-            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
-            min-height: 120px;
-            border-left: 8px solid var(--azul);
-            text-align: left;
-        }
-
-        .idea-texto {
-            font-size: 1.3rem;
-            font-weight: 500;
-            color: var(--texto);
-            margin-bottom: 20px;
-            display: block;
-        }
-
+        .it-main { max-width: 640px; }
+        .idea-texto { font-family: var(--display); font-size: 1.35rem; font-weight: 800; color: var(--tinta); margin-bottom: 14px; display: block; line-height: 1.25; }
         .emociones-texto {
-            font-size: 1.1rem;
-            color: #5f6368;
-            font-style: italic;
-            border-top: 1px solid #eee;
-            padding-top: 15px;
-            display: block;
+            font-size: 1.02rem; color: var(--suave); font-style: italic;
+            border-top: 1px dashed var(--linea); padding-top: 12px; display: block;
         }
-
-        .cargando { color: var(--azul); font-weight: bold; animation: pulse 1.5s infinite; display: block; text-align: center; }
-        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
-
-        .error-card { color: #d93025; background-color: #fce8e6; padding: 15px; border-radius: 8px; }
-        .footer { margin-top: 50px; text-align: center; border-top: 1px solid #ddd; padding-top: 20px; }
-        .btn-volver { text-decoration: none; color: #5f6368; font-weight: bold; font-size: 0.9rem; }
     </style>
 </head>
 <body>
 
-    <h1>Surrealismo para dos &#127921;</h1>
-    
-    <div class="container">
-        <button id="btn-main" onclick="generarImpro()">&#161; Dame una Idea !</button>
+    <div class="it-cabecera">
+        <h1>Surrealismo para dos üé≠</h1>
+        <p class="it-subtitulo">Una escena cotidiana con un elemento imposible</p>
     </div>
-    
-    <div id="resultado">
-        <p style="text-align: center; color: #999;">Pulsa el bot&oacute;n para empezar la escena...</p>
+
+    <div class="it-panel">
+        <button id="btn-main" onclick="generarImpro()">¬° Dame una idea !</button>
+    </div>
+
+    <div class="it-main">
+        <div id="resultado">
+            <div class="it-vacio">Pulsa el bot√≥n para empezar la escena...</div>
+        </div>
     </div>
 
     <script>
         function limpiarBasura(texto) {
             return texto
                 .replace(/\*\*/g, '')
-                .replace(/^L&iacute;nea\s\d+:?/gi, '')
-                .replace(/^Situaci&oacute;n:?/gi, '')
+                .replace(/^L√≠nea\s\d+:?/gi, '')
+                .replace(/^Situaci√≥n:?/gi, '')
                 .replace(/^\d+[\.\s]*/, '')
                 .trim();
         }
@@ -115,22 +46,22 @@
             const btn = document.getElementById('btn-main');
             
             btn.disabled = true;
-            resultadoDiv.innerHTML = '<span class="cargando">Invocando el surrealismo...</span>';
+            resultadoDiv.innerHTML = '<div class="it-cargando">Invocando el surrealismo</div>';
             
-            const promptSurrealista = `Act®≤a como un dramaturgo de vanguardia. Genera una propuesta de escena teatral corta.
+            const promptSurrealista = `Act√∫a como un dramaturgo de vanguardia. Genera una propuesta de escena teatral corta.
             ESTRUCTURA:
-            1. Una situaci®Æn cotidiana entre dos personajes que se enfrentan a un UN ELEMENTO ABSURDO o SURREALISTA como si fuera normal.
-            2. Tres emociones espec®™ficas para los actores.
+            1. Una situaci√≥n cotidiana entre dos personajes que se enfrentan a un UN ELEMENTO ABSURDO o SURREALISTA como si fuera normal.
+            2. Tres emociones espec√≠ficas para los actores.
 
             EJEMPLO: 
-            Escena: Una pareja discute en el sal®Æn porque el beb®¶ drag®Æn que han adoptado ha quemado las cortinas otra vez.
+            Escena: Una pareja discute en el sal√≥n porque el beb√© drag√≥n que han adoptado ha quemado las cortinas otra vez.
             Emociones: Ternura, Agobio, Miedo.
 
             REGLAS:
             - No escribas introducciones.
-            - S®¶ breve (m®¢ximo 25 palabras para la escena).
+            - S√© breve (m√°ximo 25 palabras para la escena).
             - Formato exacto:
-            Escena: [Descripci®Æn]
+            Escena: [Descripci√≥n]
             Emociones: [E1, E2, E3]`;
 
             try {
@@ -149,34 +80,34 @@
                 let situacion = "";
                 let emociones = "";
 
-                // Separaci®Æn inteligente
+                // Separaci√≥n inteligente
                 const lineas = textoRaw.split('\n').filter(l => l.trim() !== "");
                 
-                // Buscar l®™nea de escena
+                // Buscar l√≠nea de escena
                 const lineaEscena = lineas.find(l => l.toLowerCase().includes('escena:')) || lineas[0];
-                // Buscar l®™nea de emociones
+                // Buscar l√≠nea de emociones
                 const lineaEmociones = lineas.find(l => l.toLowerCase().includes('emociones:')) || lineas[1];
 
                 situacion = limpiarBasura(lineaEscena.replace(/Escena:/i, ''));
-                emociones = lineaEmociones ? limpiarBasura(lineaEmociones) : "Emociones: Sorpresa, Calma, Tensi®Æn.";
+                emociones = lineaEmociones ? limpiarBasura(lineaEmociones) : "Emociones: Sorpresa, Calma, Tensi√≥n.";
 
                 resultadoDiv.innerHTML = `
-                    <span class="idea-texto">${situacion}</span>
-                    <span class="emociones-texto">${emociones}</span>
+                    <div class="it-tarjeta">
+                        <span class="idea-texto">${situacion}</span>
+                        <span class="emociones-texto">${emociones}</span>
+                    </div>
                 `;
 
             } catch (error) {
-                resultadoDiv.innerHTML = `<div class="error-card">Error: No se pudo conectar con el inconsciente.</div>`;
+                resultadoDiv.innerHTML = `<div class="it-error">No se pudo conectar con el inconsciente.</div>`;
             } finally {
                 btn.disabled = false;
             }
         }
     </script>
 
-    <div class="footer">
-        <a href="index.html" class="btn-volver">
-            &larr; Volver al Men&uacute; Principal
-        </a>
+    <div class="it-pie">
+        <a href="index.html">‚Üê Volver al men√∫ principal</a>
     </div>
 
 </body>

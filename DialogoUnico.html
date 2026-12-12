@@ -3,191 +3,85 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Maestro de Improvisaci&oacute;n IA 🎭</title>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap" rel="stylesheet">
+    <title>Diálogo Único 🎭</title>
+    <link rel="stylesheet" href="impro-theme.css">
     <style>
-        :root {
-            --color-main: #2c3e50;
-            --color-accent: #27ae60;
-            --color-highlight: #2980b9;
-            --color-bg: #f4f7f6;
-            --color-card-bg: #ffffff;
-            --shadow-hover: 0 8px 15px rgba(0, 0, 0, 0.1); 
-            --shadow-button: 0 4px 0 #1e8449;
-            --color-print-button: #d35400;
+        .it-main { max-width: 1160px; }
+
+        .botones-container { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+        #boton-imprimir { display: none; background: var(--luz); color: var(--noche); box-shadow: 0 4px 0 #c99a0c; }
+        #boton-imprimir:hover { background: #ffd65a; }
+
+        #log-status { text-align: center; font-size: .9rem; margin-top: 14px; color: var(--suave); }
+
+        #resultado {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 18px; margin-top: 24px;
         }
 
-        * { box-sizing: border-box; }
-
-        body { 
-            font-family: 'Roboto', sans-serif; 
-            padding: 20px; 
-            max-width: 1200px;
-            margin: 0 auto; 
-            background-color: var(--color-bg); 
-            color: var(--color-main);
-            line-height: 1.5;
-        }
-
-        h1 { 
-            color: var(--color-main); 
-            margin-bottom: 10px; 
-            text-align: center;
-            font-size: 2.5em;
-            font-weight: 900;
-            text-transform: uppercase;
-            letter-spacing: -1px;
-        }
-
-        .instruccion-central {
-            text-align: center;
-            max-width: 800px;
-            margin: 0 auto 30px auto;
-            color: #7f8c8d;
-            font-style: italic;
-        }
-
-        .botones-container {
-            display: flex;
-            justify-content: center; 
-            gap: 15px;
-            margin-bottom: 40px;
-        }
-
-        button { 
-            padding: 18px 35px; 
-            background-color: var(--color-accent); 
-            color: white; 
-            border: none; 
-            border-radius: 12px; 
-            cursor: pointer; 
-            font-size: 1rem;
-            font-weight: 700;
-            transition: all 0.2s ease; 
-            box-shadow: var(--shadow-button); 
-            text-transform: uppercase;
-        }
-
-        button:hover:not(:disabled) { background-color: #2ecc71; transform: translateY(-2px); }
-        button:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 0 0 transparent; }
-        button:disabled { background-color: #bdc3c7; box-shadow: 0 4px 0 #95a5a6; cursor: not-allowed; }
-        
-        #boton-imprimir {
-            background-color: var(--color-print-button);
-            box-shadow: 0 4px 0 #a04000;
-        }
-
-        /* Cuadr&iacute;cula de Resultados */
-        #resultado { 
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); 
-            gap: 0; 
-            border: 2px solid #bdc3c7;
-            background-color: white;
-        }
-
-        /* Estilo Tarjeta Troquelada */
         .tarjeta-impro {
-            padding: 30px;
-            background-color: var(--color-card-bg);
-            border-right: 2px dashed #bdc3c7; 
-            border-bottom: 2px dashed #bdc3c7; 
-            position: relative;
-            min-height: 450px;
+            background: white; border: 1px solid var(--linea); border-top: 6px solid var(--violeta);
+            border-radius: 14px; padding: 24px; box-shadow: 0 8px 24px rgba(27,31,59,.07); min-height: 420px;
         }
 
-        .tarjeta-titulo { 
-            font-weight: 900;
-            font-size: 1.5em;
-            color: var(--color-highlight);
-            margin-bottom: 15px;
-            text-align: center;
-            border-bottom: 3px double #eee;
-            padding-bottom: 10px;
+        .tarjeta-titulo {
+            font-family: var(--display); font-weight: 800; font-size: 1.3rem; color: var(--violeta);
+            margin-bottom: 16px; text-align: center; border-bottom: 2px solid var(--linea); padding-bottom: 10px;
         }
 
-        .tarjeta-item { margin-bottom: 20px; }
-        .tarjeta-item strong { 
-            display: block;
-            text-transform: uppercase;
-            font-size: 0.8em;
-            color: #95a5a6;
-            margin-bottom: 5px;
-            letter-spacing: 1px;
+        .tarjeta-item { margin-bottom: 18px; }
+        .tarjeta-item strong {
+            display: block; text-transform: uppercase; font-size: .72rem; color: var(--suave);
+            margin-bottom: 5px; letter-spacing: .04em; font-weight: 700;
         }
 
-        .dialogo-bloque { 
-            background-color: #f9f9f9; 
-            padding: 15px; 
-            border-left: 4px solid var(--color-highlight);
-            font-style: italic;
-            font-size: 1.05em;
-            color: #34495e;
-            line-height: 1.6;
+        .dialogo-bloque {
+            background: var(--papel); padding: 14px 16px; border-left: 4px solid var(--violeta);
+            border-radius: 8px; font-style: italic; font-size: 1.02em; color: var(--tinta); line-height: 1.6;
         }
-
         .dialogo-bloque span { display: block; margin-bottom: 5px; }
 
-        .pautas-lista { 
-            margin: 0;
-            padding-left: 18px;
-            color: #555;
-        }
-
+        .pautas-lista { margin: 0; padding-left: 18px; color: var(--suave); }
         .pautas-lista li { margin-bottom: 6px; }
 
         .extension-bloque {
-            font-size: 0.9em;
-            color: #7f8c8d;
-            background: #eee;
-            padding: 10px;
-            border-radius: 6px;
+            font-size: .92rem; color: var(--suave); background: var(--papel);
+            padding: 10px 12px; border-radius: 8px;
         }
 
-        #log-status {
-            text-align: center;
-            font-family: monospace;
-            font-size: 0.9em;
-            margin-top: 10px;
-            color: #e67e22;
-        }
-
-        /* IMPRESI&Oacute;N */
+        @page { size: A4; margin: 10mm; }
         @media print {
-            body { background: white; padding: 0; margin: 0; }
-            .noprint, button, h1, .instruccion-central, #log-status { display: none !important; }
-            #resultado { 
-                grid-template-columns: 1fr 1fr; 
-                border: none;
+            .it-cabecera, .it-panel, .it-pie, #log-status { display: none !important; }
+            .it-main { max-width: none; padding: 0; }
+            #resultado { grid-template-columns: 1fr 1fr; gap: 0; border: none; }
+            .tarjeta-impro {
+                border: 1px dashed #999 !important; border-top: 4px solid var(--violeta) !important;
+                break-inside: avoid; border-radius: 0; box-shadow: none; min-height: 0;
             }
-            .tarjeta-impro { 
-                border: 1px dashed #000 !important; 
-                break-inside: avoid;
-                min-height: 18cm / 5; /* Aproximado para que quepan 10 en una hoja */
-            }
-        }
-
-        @media (max-width: 800px) {
-            #resultado { grid-template-columns: 1fr; }
-            .tarjeta-impro { border-right: none; }
         }
     </style>
 </head>
 <body>
 
-    <h1>Di&aacute;logo &Uacute;nico</h1>
-    <p class="instruccion-central">Generador inteligente de escenarios para entrenamiento actoral e improvisaci&oacute;n.</p>
-    
-    <div class="botones-container">
-        <button id="boton-generar" onclick="generarContenido()">Generar 6 Escenarios</button>
-        <button id="boton-imprimir" style="display: none;" onclick="window.print()">Imprimir Tarjetas</button>
+    <div class="it-cabecera">
+        <h1>Diálogo Único</h1>
+        <p class="it-subtitulo">Generador inteligente de escenarios para entrenamiento actoral e improvisación</p>
     </div>
 
-    <div id="log-status"></div>
-    
-    <div id="resultado">
-        <div style="grid-column: 1/-1; padding: 50px; text-align: center; color: #95a5a6;">
-            Haz clic en el bot&oacute;n superior para iniciar la conexi&oacute;n con la IA.
+    <div class="it-panel">
+        <div class="botones-container">
+            <button id="boton-generar" onclick="generarContenido()">Generar 6 escenarios</button>
+            <button id="boton-imprimir" onclick="window.print()">Imprimir tarjetas</button>
+        </div>
+    </div>
+
+    <div class="it-main">
+        <div id="log-status"></div>
+
+        <div id="resultado">
+            <div class="it-vacio" style="grid-column: 1/-1;">
+                Haz clic en el botón superior para iniciar la conexión con la IA.
+            </div>
         </div>
     </div>
 
@@ -202,7 +96,7 @@
 
             btnGen.disabled = true;
             status.innerText = "Conectando con el Worker...";
-            resDiv.innerHTML = '<div style="grid-column:1/-1; padding:50px; text-align:center;">Generando contenido... Por favor, espera.</div>';
+            resDiv.innerHTML = '<div class="it-cargando" style="grid-column:1/-1;">Generando contenido, por favor espera</div>';
 
 		const prompt = `Actúa como un Maestro de Improvisación teatral. Genera 6 ejercicios de entrenamiento actoral. 
 					
@@ -238,14 +132,14 @@
 
                 const data = await response.json();
                 const texto = data.candidates[0].content.parts[0].text;
-                
+
                 status.innerText = "Procesando tarjetas...";
                 renderizarTarjetas(texto);
-                
+
                 btnImp.style.display = 'inline-block';
             } catch (error) {
                 status.innerText = "Error: " + error.message;
-                resDiv.innerHTML = '<div style="grid-column:1/-1; padding:50px; text-align:center; color:red;">No se pudo conectar con la IA. Revisa el Worker.</div>';
+                resDiv.innerHTML = '<div class="it-error" style="grid-column:1/-1;">No se pudo conectar con la IA. Revisa el Worker.</div>';
             } finally {
                 btnGen.disabled = false;
             }
@@ -254,14 +148,14 @@
 function renderizarTarjetas(texto) {
             const resDiv = document.getElementById('resultado');
             resDiv.innerHTML = '';
-            
-            // CORRECCIÓN: Filtramos para eliminar bloques vacíos o muy cortos
+
+            // Filtramos para eliminar bloques vacíos o muy cortos
             // y usamos una expresión regular para que no importe si hay espacios antes del primer ###
             const bloques = texto.split(/### EJERCICIO/).filter(b => b.trim().length > 20);
 
             bloques.forEach((bloque, index) => {
                 const lineas = bloque.split('\n').map(l => l.trim()).filter(l => l !== '');
-                
+
                 let titulo = "Ejercicio " + (index + 1);
                 let dialogo = [];
                 let objetivo = "No especificado";
@@ -272,7 +166,7 @@ function renderizarTarjetas(texto) {
                 lineas.forEach(l => {
                     // Normalizamos a minúsculas para comparar mejor pero mantenemos el valor
                     const lowerL = l.toLowerCase();
-                    
+
                     if(lowerL.startsWith('título:') || lowerL.startsWith('titulo:')) {
                         titulo = l.split(':')[1].trim();
                     } else if(lowerL.startsWith('texto base:')) {
@@ -325,11 +219,8 @@ function renderizarTarjetas(texto) {
         }
     </script>
 
-    <div class="noprint" style="text-align: center; margin-top: 40px; padding-bottom: 40px;">
-        <hr style="border: 0; border-top: 1px solid #ccc; margin-bottom: 20px;">
-        <a href="index.html" style="text-decoration:none; color:#7f8c8d; font-weight:bold; border:1px solid #ccc; padding:10px 20px; border-radius:8px;">
-            ← Volver al Men&uacute; Principal
-        </a>
+    <div class="it-pie">
+        <a href="index.html">← Volver al menú principal</a>
     </div>
 
 </body>

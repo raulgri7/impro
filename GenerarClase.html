@@ -2,54 +2,70 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Impro Master Plan ⚡</title>
+    <link rel="stylesheet" href="impro-theme.css">
     <style>
-        :root { --accent: #ff4757; --bg: #ffffff; --text: #2f3542; }
-        body { font-family: 'Helvetica Neue', Arial, sans-serif; background: var(--bg); color: var(--text); margin: 0; padding: 20px; }
-        .wrapper { max-width: 1000px; margin: 0 auto; }
-        
-        header { border-bottom: 4px solid #000; padding: 20px 0; display: flex; justify-content: space-between; align-items: center; }
-        h1 { margin: 0; font-size: 2rem; letter-spacing: -1px; }
-        
-        .main-btn { background: #000; color: #fff; border: none; padding: 15px 30px; cursor: pointer; font-weight: bold; border-radius: 4px; }
-        .main-btn:hover { background: var(--accent); }
+        .it-main { max-width: 860px; }
+        .sesion-header {
+            display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 12px;
+        }
+        h2 {
+            font-size: 1.25rem; margin: 34px 0 14px; color: var(--violeta);
+            display: flex; align-items: center; gap: 12px;
+        }
+        h2::after { content: ""; flex: 1; height: 2px; background: var(--linea); }
 
-        h2 { font-size: 1.5rem; margin-top: 40px; color: var(--accent); border-bottom: 2px solid #eee; padding-bottom: 10px; }
-        
-        .game-item { padding: 25px 0; border-bottom: 1px solid #eee; position: relative; }
-        .game-item:last-child { border-bottom: none; }
-        
-        .game-title { font-size: 1.4rem; font-weight: 800; display: block; margin-bottom: 10px; color: #000; text-transform: uppercase; }
-        .game-desc { font-size: 1.1rem; line-height: 1.6; color: #444; margin-bottom: 15px; }
-        
-        .refresh-single { background: #f1f2f6; border: none; padding: 8px 15px; cursor: pointer; font-size: 0.8rem; border-radius: 4px; transition: 0.2s; }
-        .refresh-single:hover { background: #dfe4ea; color: #000; }
+        .game-item {
+            background: white; border: 1px solid var(--linea); border-left: 5px solid var(--violeta);
+            border-radius: 14px; padding: 20px 22px; margin-bottom: 14px; position: relative;
+            box-shadow: 0 6px 18px rgba(27,31,59,.06); transition: opacity .2s, filter .2s;
+        }
+        .game-title {
+            font-family: var(--display); font-size: 1.2rem; font-weight: 800; display: block;
+            margin-bottom: 8px; color: var(--tinta); text-transform: uppercase; letter-spacing: .02em;
+        }
+        .game-desc { font-size: 1.02rem; line-height: 1.6; color: #3a3d5c; margin: 0 0 14px; white-space: pre-wrap; }
 
-        .loading { opacity: 0.3; pointer-events: none; filter: blur(2px); }
-        .status-bar { font-size: 0.8rem; color: #aaa; text-align: center; margin-top: 10px; }
+        .refresh-single {
+            background: var(--papel); color: var(--violeta); border: none; padding: 8px 16px; cursor: pointer;
+            font-size: .85rem; font-weight: 700; border-radius: 999px; transition: background .2s, color .2s;
+        }
+        .refresh-single:hover { background: var(--violeta); color: white; }
+        .refresh-single:focus-visible { outline: 3px solid var(--luz); outline-offset: 2px; }
+
+        #session-content { transition: opacity .2s, filter .2s; }
+        #session-content.loading, .game-item.loading { opacity: .35; pointer-events: none; filter: blur(2px); }
+        .status-bar { font-size: .8rem; color: var(--suave); text-align: center; margin-top: 10px; }
     </style>
 </head>
 <body>
 
-<div class="wrapper">
-    <header>
-        <h1>CONTROL DE SESIÓN</h1>
-        <button class="main-btn" onclick="generarTodo()">GENERAR 11 JUEGOS NUEVOS</button>
-    </header>
+<div class="it-cabecera">
+    <h1>⚡ Control de sesión</h1>
+    <p class="it-subtitulo">Once juegos listos para tu clase: colectivos, tríos y parejas</p>
+</div>
 
+<div class="it-panel">
+    <div class="sesion-header">
+        <button class="it-btn" onclick="generarTodo()">Generar 11 juegos nuevos</button>
+    </div>
+</div>
+
+<div class="it-main">
     <div id="session-content">
         <section>
-            <h2>BLOQUE 1: COLECTIVOS (10-13 PERSONAS)</h2>
+            <h2>Bloque 1: colectivos (10-13 personas)</h2>
             <div id="grupo-colectivo"></div>
         </section>
 
         <section>
-            <h2>BLOQUE 2: TRÍOS</h2>
+            <h2>Bloque 2: tríos</h2>
             <div id="grupo-trio"></div>
         </section>
 
         <section>
-            <h2>BLOQUE 3: PAREJAS</h2>
+            <h2>Bloque 3: parejas</h2>
             <div id="grupo-duo"></div>
         </section>
     </div>
@@ -72,7 +88,7 @@
                     <div class="game-item" id="${s.id}-${i}">
                         <span class="game-title" id="t-${s.id}-${i}">---</span>
                         <p class="game-desc" id="d-${s.id}-${i}">Esperando contenido...</p>
-                        <button class="refresh-single" onclick="refreshIndividual('${s.id}', ${i})">🔄 CAMBIAR ESTE JUEGO</button>
+                        <button class="refresh-single" onclick="refreshIndividual('${s.id}', ${i})">🔄 Cambiar este juego</button>
                     </div>`;
             }
         });
@@ -149,5 +165,9 @@
 
     init();
 </script>
+
+<div class="it-pie">
+    <a href="index.html">← Volver al menú principal</a>
+</div>
 </body>
 </html>

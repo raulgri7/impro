@@ -4,41 +4,52 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Impro Flow - El Director 🎬</title>
+    <link rel="stylesheet" href="impro-theme.css">
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Special+Elite&display=swap" rel="stylesheet">
     <style>
-        :root { --bg: #0a0a0a; --accent: #ff3e3e; --text: #eee; }
-        body { 
-            background: var(--bg); color: var(--text); font-family: 'Special Elite', cursive;
-            margin: 0; height: 100vh; display: flex; flex-direction: column; overflow: hidden;
+        :root { --accent: #e0457b; }
+        body {
+            background: var(--noche); color: #eee; margin: 0; height: 100vh;
+            display: flex; flex-direction: column; overflow: hidden;
         }
 
-        /* Pantalla de Proyección */
+        /* Pantalla de proyección */
         #pantalla {
             flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
-            padding: 40px; text-align: center; border-bottom: 2px solid #333;
-            background: radial-gradient(circle, #1a1a1a 0%, #0a0a0a 100%);
+            padding: 40px 20px; text-align: center; border-bottom: 3px solid var(--violeta);
+            background: radial-gradient(circle at center, #2a2f58 0%, var(--noche) 100%);
+            transition: background-color .2s;
         }
 
-        #escena-actual { font-size: 1.5rem; color: #888; margin-bottom: 20px; max-width: 800px; }
-        #orden-texto { 
-            font-family: 'Bebas Neue', sans-serif; font-size: 5rem; 
+        #escena-actual { font-family: 'Special Elite', cursive; font-size: 1.4rem; color: #b8bbd9; margin-bottom: 22px; max-width: 800px; }
+        #orden-texto {
+            font-family: 'Bebas Neue', sans-serif; font-size: clamp(3.2rem, 12vw, 5rem);
             color: var(--accent); text-transform: uppercase; line-height: 1;
-            text-shadow: 0 0 20px rgba(255, 62, 62, 0.5);
+            text-shadow: 0 0 22px rgba(224, 69, 123, .55);
             transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
 
-        /* Controles (Abajo) */
-        #controles { background: #151515; padding: 20px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
-        
-        button {
-            padding: 15px; border: none; border-radius: 5px; cursor: pointer;
-            font-family: 'Bebas Neue', sans-serif; font-size: 1.2rem; transition: 0.2s;
+        /* Controles (abajo) */
+        #controles {
+            background: #0f1128; padding: 18px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
         }
 
-        .btn-main { background: var(--accent); color: white; grid-column: span 3; font-size: 1.8rem; }
-        .btn-sub { background: #333; color: #ccc; }
-        .btn-sub:hover { background: #444; color: white; }
-        button:active { transform: scale(0.95); }
+        button {
+            padding: 14px; border: none; border-radius: 12px; cursor: pointer;
+            font-family: 'Bebas Neue', sans-serif; font-size: 1.2rem; letter-spacing: .03em;
+            transition: transform .15s, background .2s; color: white;
+        }
+        button:focus-visible { outline: 3px solid var(--luz); outline-offset: 2px; }
+        .btn-main { background: var(--accent); grid-column: span 3; font-size: 1.8rem; box-shadow: 0 4px 0 #ad2e5c; }
+        .btn-main:hover { background: #ea6790; }
+        .btn-sub { background: #2a2f58; color: #d7d9f2; box-shadow: inset 0 0 0 2px #3a3f6b; }
+        .btn-sub:hover { background: var(--violeta); color: white; box-shadow: none; }
+        button:active { transform: scale(0.96); }
+
+        @media (max-width: 480px) {
+            #controles { grid-template-columns: 1fr 1fr; }
+            .btn-main { grid-column: span 2; }
+        }
 
         /* Animación de entrada */
         .flash { animation: flash-anim 0.5s ease-out; }
@@ -51,15 +62,15 @@
 <body>
 
     <div id="pantalla">
-        <div id="escena-actual">Pulsa "NUEVA ESCENA" para empezar...</div>
+        <div id="escena-actual">Pulsa "Nueva escena" para empezar...</div>
         <div id="orden-texto">ESPERANDO ACCIÓN</div>
     </div>
 
     <div id="controles">
-        <button class="btn-main" onclick="nuevaEscena()">🎭 NUEVA ESCENA (IA)</button>
-        <button class="btn-sub" onclick="lanzarOrden('EMOCIÓN')">😊 CAMBIO EMOCIONAL</button>
-        <button class="btn-sub" onclick="lanzarOrden('ESTILO')">🎥 CAMBIO DE ESTILO</button>
-        <button class="btn-sub" onclick="lanzarOrden('ACCIÓN')">⚡ ACCIÓN FÍSICA</button>
+        <button class="btn-main" onclick="nuevaEscena()">🎭 Nueva escena (IA)</button>
+        <button class="btn-sub" onclick="lanzarOrden('EMOCIÓN')">😊 Cambio emocional</button>
+        <button class="btn-sub" onclick="lanzarOrden('ESTILO')">🎥 Cambio de estilo</button>
+        <button class="btn-sub" onclick="lanzarOrden('ACCIÓN')">⚡ Acción física</button>
     </div>
 
     <script>
@@ -108,7 +119,7 @@
                 txtOrden.style.transform = "scale(1.1)";
                 
                 // Efecto visual
-                pantalla.style.backgroundColor = "#220000";
+                pantalla.style.backgroundColor = "#3a1030";
                 setTimeout(() => pantalla.style.backgroundColor = "transparent", 200);
             } catch(e) {
                 txtOrden.innerText = "¡MÁS ENERGÍA!";

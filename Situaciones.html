@@ -4,123 +4,54 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Situaciones al Vuelo - Maestro de Improvisación IA</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="impro-theme.css">
 <style>
-:root {
-    --color-principal: #6a1b9a;
-    --color-secundario: #00bcd4;
-    --color-fondo: #212121;
-    --color-claro: #f3e5f5;
-    --color-texto: #e0e0e0;
-}
-body {
-    font-family: 'Poppins', sans-serif;
-    padding: 20px;
-    max-width: 800px;
-    margin: 0 auto;
-    background: linear-gradient(135deg, #121212 0%, #212121 100%);
-    color: var(--color-texto);
-    min-height: 100vh;
-}
+    .it-main { max-width: 640px; }
 
-#resultado {
-    margin-top: 35px;
-    padding: 30px;
-    border: 3px solid var(--color-secundario);
-    background-color: #313131;
-    border-radius: 15px;
-    min-height: 200px;
-    position: relative;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-    transition: all 0.5s ease;
-}
+    .categoria-titulo {
+        font-family: var(--display); font-weight: 800; color: var(--violeta); font-size: 1.4rem;
+        margin-bottom: 6px; text-align: center; text-transform: uppercase; letter-spacing: .02em;
+    }
+    .frase-intro-ia {
+        display: block; color: var(--suave); font-size: .95rem; margin: 10px 0 18px;
+        text-align: center; font-style: italic;
+    }
 
-/* --- SECCIÓN DE TÍTULO --- */
-.categoria-titulo {
-    color: var(--color-secundario);
-    font-size: 1.6em;
-    margin-bottom: 10px;
-    border-bottom: 2px dashed var(--color-principal);
-    padding-bottom: 10px;
-    font-weight: 900;
-    text-align: center;
-    text-transform: uppercase;
-}
+    .lista-situaciones { list-style: none; padding: 0; margin: 0; text-align: left; }
+    .lista-situaciones li {
+        background: var(--papel); padding: 14px 18px; margin-bottom: 10px; border-radius: 10px;
+        border-left: 5px solid var(--violeta); transition: transform .15s;
+    }
+    .lista-situaciones li:hover { transform: translateX(4px); }
+    .lista-situaciones li strong { color: var(--violeta); }
 
-/* --- FRASE INTRODUCTORIA (CSS SEPARADO) --- */
-.frase-intro-ia {
-    display: block;
-    color: var(--color-claro);
-    font-size: 1rem;
-    margin-bottom: 20px;
-    text-align: center;
-    font-style: italic;
-    background: rgba(106, 27, 154, 0.2);
-    padding: 10px;
-    border-radius: 8px;
-}
+    .modo-tag {
+        text-align: right; margin-top: 14px; font-size: .8rem; color: var(--suave); font-weight: 700;
+    }
 
-/* --- LISTA DE SITUACIONES --- */
-.lista-situaciones {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    text-align: left;
-}
-.lista-situaciones li {
-    background-color: #424242;
-    padding: 15px 20px;
-    margin-bottom: 12px;
-    border-radius: 8px;
-    border-left: 5px solid var(--color-secundario);
-    transition: transform 0.2s;
-}
-.lista-situaciones li:hover { transform: translateX(5px); }
-
-/* --- BOTONES Y OTROS --- */
-.botones-container { display: flex; justify-content: center; margin-bottom: 40px; }
-button {
-    padding: 16px 30px;
-    background-color: var(--color-principal);
-    color: white;
-    border: none;
-    border-radius: 12px;
-    cursor: pointer;
-    font-size: 20px;
-    font-weight: 700;
-    box-shadow: 0 8px 15px rgba(0,0,0,0.4);
-}
-button:disabled { background-color: #424242; }
-
-.modo-tag {
-    position: absolute;
-    bottom: -15px;
-    right: 20px;
-    font-size: 0.8em;
-    background-color: var(--color-principal);
-    padding: 4px 10px;
-    border-radius: 5px;
-}
-
-.windmill {
-    width: 60px; height: 60px;
-    border: 6px solid var(--color-secundario);
-    border-radius: 50%;
-    border-top-color: transparent;
-    animation: spin 1s linear infinite;
-}
-@keyframes spin { 100% { transform: rotate(360deg); } }
+    .windmill {
+        width: 44px; height: 44px; border: 5px solid var(--luz); border-radius: 50%;
+        border-top-color: transparent; animation: spin 1s linear infinite; margin: 0 auto;
+    }
+    @keyframes spin { 100% { transform: rotate(360deg); } }
 </style>
 </head>
 <body>
 
-<div class="botones-container">
-    <button onclick="generarContenido()">Generar 10 Situaciones</button>
-</div>
+    <div class="it-cabecera">
+        <h1>Situaciones al Vuelo 📍</h1>
+        <p class="it-subtitulo">Diez arranques de escena para improvisar en solitario</p>
+    </div>
 
-<div id="resultado">
-    <p style="text-align:center;">Pulsa el botón para comenzar.</p>
-</div>
+    <div class="it-panel">
+        <button onclick="generarContenido()">Generar 10 situaciones</button>
+    </div>
+
+    <div class="it-main">
+        <div class="it-tarjeta" id="resultado">
+            <p style="text-align:center; margin: 0; color: var(--suave);">Pulsa el botón para comenzar.</p>
+        </div>
+    </div>
 
 <script>
 const TITULO_SITUACIONES = 'SITUACIONES AL VUELO';
@@ -152,7 +83,7 @@ async function generarContenido() {
     const boton = document.querySelector('button');
     boton.disabled = true;
 
-    resultadoDiv.innerHTML = '<div style="display:flex; justify-content:center; padding:40px;"><div class="windmill"></div></div>';
+    resultadoDiv.innerHTML = '<div style="display:flex; justify-content:center; padding:30px;"><div class="windmill"></div></div>';
 
     let textoGenerado;
     let modo = 'IA';
@@ -195,10 +126,9 @@ async function generarContenido() {
 }
 </script>
 
-<hr style="margin-top: 40px; border-color: #424242;">
-<div style="text-align:center; padding-bottom:20px;">
-    <a href="index.html" style="text-decoration:none; color:#e0e0e0; font-weight:bold;">← Volver al Menú Principal</a>
-</div>
+    <div class="it-pie">
+        <a href="index.html">← Volver al menú principal</a>
+    </div>
 
 </body>
 </html>

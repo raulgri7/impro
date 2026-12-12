@@ -3,144 +3,182 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>20Q Clásico 🧠</title>
+    <title>20Q Clásico IA</title>
+    <link rel="stylesheet" href="impro-theme.css">
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        
-        body {
-            font-family: system-ui, -apple-system, sans-serif;
-            background-color: #0f172a;
-            color: #ffffff;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-            user-select: none;
+        /* Estilos propios de este juego: la estética general viene de impro-theme.css */
+        .juego-20q {
+            width: 100%;
+            max-width: 650px;
+            margin: 0 auto;
         }
 
-        .container {
-            width: 100%;
-            max-width: 550px;
-            background: #1e293b;
-            border-radius: 24px;
-            padding: 30px;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
-            border: 2px solid #334155;
+        .juego-20q .it-panel {
+            display: block;
             text-align: center;
         }
 
-        .header {
+        .juego-20q-cabecera {
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            margin-bottom: 25px;
-            padding-bottom: 15px;
-            border-bottom: 2px solid #334155;
+            justify-content: space-between;
+            gap: 16px;
+            padding-bottom: 16px;
+            margin-bottom: 22px;
+            border-bottom: 1px solid var(--linea);
         }
 
-        .titulo {
-            font-size: 1.4rem;
-            font-weight: 900;
-            color: #38bdf8;
-            letter-spacing: 1px;
+        .juego-20q-titulo {
+            color: var(--violeta);
+            font-family: var(--display);
+            font-size: clamp(1.15rem, 4vw, 1.55rem);
+            font-weight: 800;
+            letter-spacing: .02em;
+            text-align: left;
         }
 
         .contador {
-            background: #0f172a;
-            color: #fbbf24;
-            padding: 6px 16px;
-            border-radius: 20px;
-            font-size: 1.1rem;
-            font-weight: bold;
-            border: 1px solid #334155;
-        }
-
-        .pantalla-pregunta {
-            min-height: 140px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.35rem;
-            font-weight: 600;
-            line-height: 1.4;
-            color: #f8fafc;
-            margin-bottom: 25px;
+            flex: 0 0 auto;
+            padding: 7px 13px;
+            border-radius: 999px;
+            background: var(--noche);
+            color: var(--luz);
+            font-size: .9rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
         }
 
         .intentos-badge {
             display: inline-block;
-            background: #e11d48;
-            color: white;
-            font-size: 0.85rem;
-            font-weight: bold;
-            padding: 4px 12px;
-            border-radius: 12px;
-            text-transform: uppercase;
-            margin-bottom: 15px;
+            margin: 0 auto 16px;
+            padding: 5px 13px;
+            border-radius: 999px;
+            background: #fff1bf;
+            color: #7a5600;
+            font-size: .76rem;
+            font-weight: 800;
+            letter-spacing: .04em;
+        }
+
+        .pantalla-pregunta {
+            min-height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 12px;
+            margin-bottom: 20px;
+            color: var(--tinta);
+            font-family: var(--display);
+            font-size: clamp(1.25rem, 4vw, 1.8rem);
+            font-weight: 700;
+            line-height: 1.35;
+            text-align: center;
         }
 
         .grid-respuestas {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 12px;
         }
 
-        .btn {
-            border: none;
-            padding: 16px;
-            font-size: 1.05rem;
-            font-weight: 700;
-            border-radius: 14px;
-            cursor: pointer;
-            transition: all 0.15s ease;
-            text-transform: uppercase;
+        .grid-respuestas button {
+            width: 100%;
+            min-height: 52px;
+            padding: 13px 16px;
+            border-radius: 12px;
+            font-size: .95rem;
         }
 
-        .btn:active { transform: scale(0.96); }
-
-        .btn-si { background: #22c55e; color: white; }
-        .btn-no { background: #ef4444; color: white; }
-        .btn-aveces { background: #f59e0b; color: white; }
-        .btn-nose { background: #64748b; color: white; }
-
-        .btn-reiniciar {
-            background: #38bdf8;
-            color: #0f172a;
-            grid-column: span 2;
-            margin-top: 10px;
-            font-size: 1.1rem;
+        .grid-respuestas .respuesta-si {
+            background: var(--menta);
+            color: white;
+            box-shadow: 0 4px 0 #148a72;
         }
+        .grid-respuestas .respuesta-si:hover:not(:disabled) { background: #2ac9a9; }
+
+        .grid-respuestas .respuesta-no {
+            background: var(--rosa);
+            color: white;
+            box-shadow: 0 4px 0 #b52e60;
+        }
+        .grid-respuestas .respuesta-no:hover:not(:disabled) { background: #eb5a8b; }
+
+        .grid-respuestas .respuesta-depende {
+            background: var(--luz);
+            color: var(--noche);
+            box-shadow: 0 4px 0 #c99a0c;
+        }
+        .grid-respuestas .respuesta-depende:hover:not(:disabled) { background: #ffd65a; }
+
+        .grid-respuestas .respuesta-nose {
+            background: var(--noche-2);
+            color: white;
+            box-shadow: 0 4px 0 var(--noche);
+        }
+        .grid-respuestas .respuesta-nose:hover:not(:disabled) { background: #3b4275; }
+
+        .grid-respuestas .btn-reiniciar {
+            grid-column: 1 / -1;
+            margin-top: 5px;
+            background: var(--violeta);
+            color: white;
+            box-shadow: 0 4px 0 #4a30c4;
+        }
+
+        .grid-respuestas .btn-reiniciar:hover:not(:disabled) { background: #7e61f5; }
 
         .loading {
-            color: #94a3b8;
+            grid-column: 1 / -1;
+            padding: 18px 12px;
+            color: var(--violeta);
+            font-weight: 700;
             font-style: italic;
+        }
+
+        .it-pie { padding-top: 12px; }
+
+        @media (max-width: 480px) {
+            .juego-20q .it-panel { padding: 18px 16px; }
+            .juego-20q-cabecera { align-items: flex-start; }
+            .grid-respuestas { gap: 10px; }
+            .grid-respuestas button { padding: 12px 9px; font-size: .88rem; }
+            .pantalla-pregunta { min-height: 135px; }
         }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <div class="header">
-            <div class="titulo">20Q CLÁSICO IA</div>
-            <div id="contador" class="contador">Pregunta 1/20</div>
-        </div>
+    <header class="it-cabecera">
+        <h1>20Q Clásico IA</h1>
+        <p class="it-subtitulo">Piensa en algo. La máquina intentará descubrirlo en 20 preguntas.</p>
+    </header>
 
-        <div id="badge-intento" style="display: none;"></div>
+    <main class="it-main juego-20q">
+        <section class="it-panel" aria-label="Juego 20Q">
+            <div class="juego-20q-cabecera">
+                <div class="juego-20q-titulo">20Q CLÁSICO</div>
+                <div id="contador" class="contador" aria-live="polite">Pregunta 1/20</div>
+            </div>
 
-        <div id="pantalla" class="pantalla-pregunta">
-            Piensa en cualquier objeto, ser vivo o concepto... ¡y pulsa "Empezar" cuando lo tengas en mente!
-        </div>
+            <div id="badge-intento" class="intentos-badge" style="display: none;"></div>
 
-        <div id="controles" class="grid-respuestas">
-            <button id="btn-main" class="btn btn-reiniciar" onclick="iniciarJuego()">¡Empezar a jugar!</button>
-        </div>
-    </div>
+            <div id="pantalla" class="pantalla-pregunta" aria-live="polite">
+                Piensa en cualquier objeto, ser vivo o concepto... ¡y pulsa «Empezar» cuando lo tengas en mente!
+            </div>
+
+            <div id="controles" class="grid-respuestas">
+                <button id="btn-main" class="btn-reiniciar" onclick="iniciarJuego()">¡Empezar a jugar!</button>
+            </div>
+        </section>
+
+        <footer class="it-pie">
+            <a href="index.html">← Volver al menú principal</a>
+        </footer>
+    </main>
 
     <script>
         const URL_WORKER = 'https://generador-impro.raul-grigelmo3.workers.dev';
-        
+
         let numPregunta = 0;
         let historial = [];
         let modoAdivinar = false;
@@ -151,10 +189,10 @@
             historial = [];
             modoAdivinar = false;
             primerIntentoFallado = false;
-            
+
             document.getElementById('badge-intento').style.display = 'none';
-            document.getElementById('contador').innerText = `Pregunta 1/20`;
-            
+            document.getElementById('contador').innerText = 'Pregunta 1/20';
+
             siguientePaso();
         }
 
@@ -176,15 +214,17 @@
                     body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
                 });
 
+                if (!response.ok) throw new Error('Error en el servidor');
+
                 const data = await response.json();
                 let rawText = data.candidates[0].content.parts[0].text;
                 rawText = rawText.replace(/```json/g, '').replace(/```/g, '').trim();
-                
+
                 const resultado = JSON.parse(rawText);
                 renderizarPaso(resultado);
 
             } catch (e) {
-                document.getElementById('pantalla').innerText = 'Error al conectar con la IA. Reintentando...';
+                document.getElementById('pantalla').innerText = 'No he podido conectar con la IA. Puedes volver a intentarlo.';
                 mostrarBotonReiniciar();
             }
         }
@@ -206,7 +246,7 @@
             } else {
                 return `Actúas EXACTAMENTE como el algoritmo del juego clásico de bolsillo "20Q" (20 Questions).
                 Vas por la pregunta número ${numPregunta} de ${primerIntentoFallado ? '25' : '20'}.
-                
+
                 HISTORIAL DE PREGUNTAS Y RESPUESTAS:
                 ${contextoHistorial}
 
@@ -238,21 +278,21 @@
                 const badge = document.getElementById('badge-intento');
                 badge.style.display = 'inline-block';
                 badge.innerText = primerIntentoFallado ? 'SEGUNDO INTENTO FINAL (P25)' : 'PRIMER INTENTO (P20)';
-                
+
                 contador.innerText = primerIntentoFallado ? 'Pregunta 25/25' : 'Pregunta 20/20';
 
                 controles.innerHTML = `
-                    <button class="btn btn-si" onclick="resolverPrediccion(true)">¡SÍ! ¡HAS ACERTADO! 🎉</button>
-                    <button class="btn btn-no" onclick="resolverPrediccion(false)">NO, HAS FALLADO ❌</button>
+                    <button class="respuesta-si" onclick="resolverPrediccion(true)">¡Sí! ¡Has acertado!</button>
+                    <button class="respuesta-no" onclick="resolverPrediccion(false)">No, has fallado</button>
                 `;
             } else {
                 contador.innerText = `Pregunta ${numPregunta}/${primerIntentoFallado ? '25' : '20'}`;
-                
+
                 controles.innerHTML = `
-                    <button class="btn btn-si" onclick="responder('Sí')">Sí</button>
-                    <button class="btn btn-no" onclick="responder('No')">No</button>
-                    <button class="btn btn-aveces" onclick="responder('A veces / Depende')">A veces</button>
-                    <button class="btn btn-nose" onclick="responder('No lo sé')">No lo sé</button>
+                    <button class="respuesta-si" onclick="responder('Sí')">Sí</button>
+                    <button class="respuesta-no" onclick="responder('No')">No</button>
+                    <button class="respuesta-depende" onclick="responder('A veces / Depende')">A veces</button>
+                    <button class="respuesta-nose" onclick="responder('No lo sé')">No lo sé</button>
                 `;
             }
         }
@@ -260,41 +300,41 @@
         function responder(respuesta) {
             const textoPregunta = document.getElementById('pantalla').innerText;
             historial.push({ pregunta: textoPregunta, respuesta: respuesta });
-            
+
             numPregunta++;
             siguientePaso();
         }
 
         function resolverPrediccion(acertado) {
             const pantalla = document.getElementById('pantalla');
-            
+
             if (acertado) {
-                pantalla.innerText = `¡LA MÁQUINA GANA! 🧠✨ He analizado tus respuestas y adivinado tu pensamiento en la pregunta ${numPregunta}.`;
+                pantalla.innerText = `¡LA MÁQUINA GANA! He analizado tus respuestas y adivinado tu pensamiento en la pregunta ${numPregunta}.`;
                 mostrarBotonReiniciar();
             } else {
                 if (!primerIntentoFallado) {
                     primerIntentoFallado = true;
-                    historial.push({ pregunta: pantalla.innerText, respuesta: "Predicción incorrecta en P20" });
-                    
-                    alert("¡He fallado en el primer intento! Voy a recopilar 5 atributos más hasta la pregunta 25.");
+                    historial.push({ pregunta: pantalla.innerText, respuesta: 'Predicción incorrecta en P20' });
+
+                    alert('¡He fallado en el primer intento! Voy a recopilar 5 atributos más hasta la pregunta 25.');
                     numPregunta = 21;
                     siguientePaso();
                 } else {
-                    pantalla.innerText = "¡ENHORABUENA, HAS VENCIDO A LA MÁQUINA! 🎉🤖 No he logrado deducir tu concepto tras 25 preguntas de atributos.";
+                    pantalla.innerText = '¡ENHORABUENA, HAS VENCIDO A LA MÁQUINA! No he logrado deducir tu concepto tras 25 preguntas de atributos.';
                     mostrarBotonReiniciar();
                 }
             }
         }
 
         function mostrarCargando() {
-            document.getElementById('pantalla').innerText = 'Analizando atributos... 🧠';
-            document.getElementById('controles').innerHTML = `<div class="loading" style="grid-column: span 2;">Procesando patrón del concepto...</div>`;
+            document.getElementById('pantalla').innerText = 'Analizando atributos...';
+            document.getElementById('controles').innerHTML = '<div class="loading">Procesando el patrón de tu concepto...</div>';
         }
 
         function mostrarBotonReiniciar() {
             document.getElementById('badge-intento').style.display = 'none';
             document.getElementById('controles').innerHTML = `
-                <button class="btn btn-reiniciar" onclick="iniciarJuego()">Volver a jugar</button>
+                <button class="btn-reiniciar" onclick="iniciarJuego()">Volver a jugar</button>
             `;
         }
     </script>

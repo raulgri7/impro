@@ -4,24 +4,25 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>🎬 Experto en Cine: Recomendador Avanzado</title>
+    <link rel="stylesheet" href="impro-theme.css">
     <style>
         /* ----------------------------------------------------------
            ESTILOS MEJORADOS - LOOK & FEEL CINEMATOGR&Aacute;FICO
            ---------------------------------------------------------- */
         :root {
-            --color-primario: #d81b60;
-            --color-primario-oscuro: #880e4f;
-            --color-fondo: #1a1a1a;
+            --color-primario: #6c4cf1;
+            --color-primario-oscuro: #4a30c4;
+            --color-fondo: #1b1f3b;
             --color-tarjeta: #ffffff;
             --color-texto: #333;
         }
 
         body {
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            font-family: var(--texto);
             padding: 20px;
             max-width: 1100px;
             margin: 0 auto;
-            background-color: #fce4ec; 
+            background-color: #f3f2fa; 
             color: var(--color-texto);
             line-height: 1.6;
         }
@@ -51,7 +52,7 @@
             border-radius: 15px;
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
             margin-bottom: 30px;
-            border: 1px solid #f06292;
+            border: 1px solid #8f7bff;
         }
 
         h2 {
@@ -113,7 +114,7 @@
         }
 
         #plataformas-checkboxes {
-            background: #fff5f8;
+            background: #f3f2fa;
             padding: 20px;
             border-radius: 10px;
             margin-top: 15px;
@@ -159,7 +160,7 @@
         button:active:not(:disabled) { transform: translateY(1px); }
 
         button:disabled {
-            background-color: #f8bbd0;
+            background-color: #b9b7d6;
             cursor: not-allowed;
             box-shadow: none;
         }
@@ -210,7 +211,7 @@
             font-size: 0.85em;
         }
 
-        tr:hover { background-color: #fff9fb; }
+        tr:hover { background-color: #f3f2fa; }
 
         .puntuacion {
             font-weight: bold;
@@ -239,9 +240,22 @@
             font-family: monospace;
             font-size: 0.85em;
         }
+    
+        /* ---- Ajustes de tema ---- */
+        .it-main-wrap > h1:first-of-type, .it-main-wrap > h1 { display: none; }
+        body { background: var(--papel) !important; color: var(--tinta); }
+        h2 { font-family: var(--display); }
+        button { font-family: var(--display); }
+        .it-main-wrap { max-width: 1000px; margin: 0 auto; padding: 0 16px 40px; }
+        .it-pie { margin-top: 28px; text-align:center; }
+        .it-pie a { color:var(--noche); border:2px solid var(--noche); text-decoration:none; font-weight:700; padding:9px 20px; border-radius:999px; }
+        .it-pie a:hover { background:var(--noche); color:white; }
+    
     </style>
 </head>
 <body>
+<div class="it-cabecera"><h1>🎬 Experto en Cine</h1><p class="it-subtitulo">Herramienta de impro</p></div>
+<div class="it-main-wrap">
 
     <h1>🎬 Experto en Cine</h1>
     <p class="instruccion">Configure sus preferencias para recibir una cartelera personalizada de 10 pel&iacute;culas.</p>
@@ -421,5 +435,7 @@
             return html;
         }
     </script>
+</div>
+<div class="it-pie"><a href="index2.html">← Volver al menú</a></div>
 </body>
 </html>

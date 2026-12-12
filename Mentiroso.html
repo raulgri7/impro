@@ -4,12 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>El Mentiroso 🤥</title>
+    <link rel="stylesheet" href="impro-theme.css">
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         
         body {
-            font-family: system-ui, -apple-system, sans-serif;
-            background-color: #0f172a;
+            font-family: var(--texto);
+            background-color: #1b1f3b;
             color: #ffffff;
             min-height: 100vh;
             display: flex;
@@ -23,11 +24,11 @@
         .container {
             width: 100%;
             max-width: 600px;
-            background: #1e293b;
+            background: #242850;
             border-radius: 24px;
             padding: 30px;
             box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
-            border: 2px solid #334155;
+            border: 2px solid #3a3f6b;
             text-align: center;
         }
 
@@ -37,32 +38,32 @@
             align-items: center;
             margin-bottom: 20px;
             padding-bottom: 15px;
-            border-bottom: 2px solid #334155;
+            border-bottom: 2px solid #3a3f6b;
         }
 
         .titulo {
             font-size: 1.4rem;
             font-weight: 900;
-            color: #a855f7;
+            color: #6c4cf1;
             letter-spacing: 1px;
             text-transform: uppercase;
         }
 
         .categoria-badge {
-            background: #0f172a;
-            color: #38bdf8;
+            background: #1b1f3b;
+            color: #8f7bff;
             padding: 6px 14px;
             border-radius: 20px;
             font-size: 0.9rem;
             font-weight: bold;
-            border: 1px solid #334155;
+            border: 1px solid #3a3f6b;
         }
 
         .pregunta-box {
             font-size: 1.35rem;
             font-weight: 700;
             line-height: 1.5;
-            color: #f8fafc;
+            color: #f3f2fa;
             margin-bottom: 25px;
             min-height: 90px;
             display: flex;
@@ -71,7 +72,7 @@
         }
 
         .hueco {
-            color: #a855f7;
+            color: #6c4cf1;
             text-decoration: underline;
             font-weight: 900;
         }
@@ -84,9 +85,9 @@
         }
 
         .btn-opcion {
-            background: #334155;
+            background: #3a3f6b;
             color: white;
-            border: 2px solid #475569;
+            border: 2px solid #4f5580;
             padding: 16px;
             font-size: 1.05rem;
             font-weight: 700;
@@ -97,8 +98,8 @@
         }
 
         .btn-opcion:hover:not(:disabled) {
-            background: #475569;
-            border-color: #a855f7;
+            background: #4f5580;
+            border-color: #6c4cf1;
         }
 
         .btn-opcion.correcta {
@@ -115,20 +116,20 @@
         }
 
         .explicacion-box {
-            background: #0f172a;
-            border: 2px solid #a855f7;
+            background: #1b1f3b;
+            border: 2px solid #6c4cf1;
             border-radius: 16px;
             padding: 18px;
             margin-top: 15px;
             text-align: left;
             font-size: 1rem;
             line-height: 1.5;
-            color: #e2e8f0;
+            color: #e2e4f5;
             display: none;
         }
 
         .btn-siguiente {
-            background: #a855f7;
+            background: #6c4cf1;
             color: white;
             border: none;
             width: 100%;
@@ -145,7 +146,7 @@
         .btn-siguiente:active { transform: scale(0.97); }
 
         .loading {
-            color: #94a3b8;
+            color: #b8bbd9;
             font-style: italic;
         }
     </style>
@@ -282,5 +283,7 @@
             elBtnAccion.style.display = 'block';
         }
     </script>
+
+    <div class="it-pie" style="padding:20px 0 28px;"><a href="index2.html" style="color:#c9cbe8;border:2px solid #3a3f6b;text-decoration:none;font-weight:700;padding:8px 18px;border-radius:999px;">← Volver al menú</a></div>
 </body>
 </html>

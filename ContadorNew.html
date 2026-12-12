@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contador Táctil</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=DM+Sans:wght@400;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         /* Aplicamos estilos para que la aplicación ocupe la pantalla */
@@ -12,8 +15,10 @@
             margin: 0;
             user-select: none; /* Evita que se seleccione el texto al tocar */
             -webkit-tap-highlight-color: transparent; /* Elimina el resaltado de toque en móviles */
-            font-family: 'Inter', sans-serif;
+            font-family: 'DM Sans', sans-serif;
         }
+
+        #counter-display { font-family: 'Bricolage Grotesque', sans-serif; }
 
         /* Estilo para el área de conteo (ajustado para dejar espacio al botón) */
         #tap-area {
@@ -23,7 +28,7 @@
         }
 
         #tap-area:active {
-            background-color: #2c5282; 
+            background-color: #2a2f58;
         }
     </style>
     <script>
@@ -31,8 +36,9 @@
             theme: {
                 extend: {
                     colors: {
-                        'dark-bg': '#1a202c',
-                        'light-text': '#f7fafc',
+                        'dark-bg': '#1b1f3b',
+                        'light-text': '#f3f2fa',
+                        'luz': '#ffc933',
                     }
                 }
             }
@@ -70,9 +76,9 @@
             updateDisplay();
             // Efecto de color momentáneo
             display.classList.remove('text-light-text');
-            display.classList.add('text-yellow-300');
+            display.classList.add('text-luz');
             setTimeout(() => {
-                display.classList.remove('text-yellow-300');
+                display.classList.remove('text-luz');
                 display.classList.add('text-light-text');
             }, 100);
         };

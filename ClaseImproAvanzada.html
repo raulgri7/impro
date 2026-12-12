@@ -4,175 +4,50 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Planificador de Clase de Improvisación</title>
+    <link rel="stylesheet" href="impro-theme.css">
     <style>
-        :root {
-            --primary: #4285f4;
-            --primary-dark: #1a73e8;
-            --secondary: #4CAF50;
-            --bg: #f4f7f6;
-            --card-bg: #ffffff;
-            --text: #333;
-            --border: #e0e0e0;
-        }
+        .it-main { max-width: 800px; }
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--bg);
-            color: var(--text);
-            margin: 0;
-            padding: 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
-        }
-
-        .container {
-            background-color: var(--card-bg);
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-            width: 100%;
-            max-width: 800px;
-            margin-bottom: 20px;
-        }
-
-        h1 {
-            color: var(--primary);
-            font-size: 2em;
-            margin-bottom: 10px;
-            border-bottom: 2px solid var(--primary);
-            padding-bottom: 10px;
-            text-align: center;
-        }
-
-        p.instruccion {
-            color: #666;
-            text-align: center;
-            margin-bottom: 25px;
-        }
-
-        /* Grid de Asistencia */
         .asistencia-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-            gap: 12px;
-            margin-bottom: 25px;
-            padding: 15px;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            background: #fafafa;
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 10px; margin-bottom: 20px; padding: 14px; border: 1px solid var(--linea);
+            border-radius: 10px; background: var(--papel);
         }
-
         .checkbox-item {
-            display: flex;
-            align-items: center;
-            cursor: pointer;
-            padding: 8px;
-            border-radius: 6px;
-            background: white;
-            border: 1px solid #eee;
-            transition: all 0.2s;
-            font-size: 0.9em;
+            display: flex; align-items: center; cursor: pointer; padding: 8px 10px; border-radius: 8px;
+            background: white; border: 1px solid var(--linea); transition: all .15s; font-size: .9em;
+        }
+        .checkbox-item:hover { background: #fdf0f4; border-color: var(--rosa); }
+        .checkbox-item input[type="checkbox"] { margin-right: 10px; accent-color: var(--rosa); }
+
+        label.seccion-label { display: block; margin-bottom: 8px; font-weight: 700; color: var(--violeta); margin-top: 20px; }
+        label.seccion-label:first-of-type { margin-top: 0; }
+
+        #alumnosPresentesCount {
+            width: 80px; text-align: center; border: none; background: transparent;
+            font-size: 1.2em; font-weight: 700; color: var(--menta); padding: 0;
         }
 
-        .checkbox-item:hover {
-            background-color: #f0f7ff;
-            border-color: var(--primary);
-        }
+        #btnGenerar { display: block; width: 100%; }
 
-        .checkbox-item input[type="checkbox"] {
-            margin-right: 10px;
-            accent-color: #d93025; /* Color rojo para marcar ausencia */
-        }
+        .result-subtitle { color: var(--violeta); border-bottom: 1px solid var(--linea); padding-bottom: 5px; margin-top: 22px; }
 
-        label.seccion-label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: bold;
-            color: var(--primary-dark);
-            margin-top: 20px;
-        }
-
-        select, textarea {
-            width: 100%;
-            padding: 12px;
-            margin-bottom: 20px;
-            border: 1px solid #ccc;
-            border-radius: 8px;
-            font-size: 1em;
-            font-family: inherit;
-        }
-
-        textarea {
-            min-height: 100px;
-            resize: vertical;
-        }
-
-        button {
-            display: block;
-            width: 100%;
-            padding: 16px;
-            background-color: var(--secondary);
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-size: 1.2em;
-            font-weight: bold;
-            cursor: pointer;
-            transition: filter 0.2s, transform 0.1s;
-        }
-
-        button:hover { filter: brightness(1.1); }
-        button:active { transform: scale(0.98); }
-        button:disabled { background-color: #ccc; cursor: not-allowed; }
-
-        /* Resultados */
-        #resultado {
-            margin-top: 30px;
-            padding: 30px;
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            background-color: #fff;
-            text-align: left;
-            min-height: 200px;
-            line-height: 1.7;
-        }
-
-        .result-subtitle { color: var(--primary-dark); border-bottom: 1px solid #eee; padding-bottom: 5px; margin-top: 25px; }
-        .loading { text-align: center; color: var(--primary); font-weight: bold; animation: pulse 1.5s infinite; }
-        
-        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
-
-        .btn-volver {
-            text-decoration: none;
-            color: #5f6368;
-            font-weight: bold;
-            padding: 10px 20px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            transition: background 0.3s;
-            display: inline-block;
-            margin-top: 20px;
-        }
-        .btn-volver:hover { background-color: #eee; }
-
-        @media (max-width: 600px) {
-            .asistencia-grid { grid-template-columns: 1fr 1fr; }
-        }
+        @media (max-width: 600px) { .asistencia-grid { grid-template-columns: 1fr 1fr; } }
     </style>
 </head>
 <body>
 
-    <div class="container">
+    <div class="it-cabecera">
         <h1>🧠 Plan de Clase Personalizado</h1>
-        <p class="instruccion">Marca a los alumnos que están <strong>AUSENTES</strong>. El plan se adaptará a los presentes.</p>
+        <p class="it-subtitulo">Marca a los alumnos ausentes: el plan se adapta a los presentes</p>
+    </div>
 
+    <div class="it-panel" style="flex-direction: column; align-items: stretch; max-width: 800px;">
         <form id="claseForm">
-            <label class="seccion-label">❌ Marcar Ausentes:</label>
+            <label class="seccion-label">❌ Marcar ausentes:</label>
             <div id="listaAlumnosPresentes" class="asistencia-grid"></div>
 
-            <label class="seccion-label" for="tipoClase">Tipo de Clase / Bloque:</label>
+            <label class="seccion-label" for="tipoClase">Tipo de clase / bloque:</label>
             <select id="tipoClase" required>
                 <option value="Bloque 1: Calentamiento primer día">Bloque 1: Calentamiento Día 1</option>
                 <option value="Bloque 2: Foco y Grupo (Círculo)">Bloque 2: Foco y Grupo (Círculo)</option>
@@ -182,22 +57,26 @@
                 <option value="Bloque 8: Grupo entero">Bloque 8: Juegos de Impro (Grupo Entero)</option>
                 <option value="Clase completa (120 min) con Hilo Conductor" selected>Clase Completa (120 min) con Hilo Conductor</option>
             </select>
-            
-            <label class="seccion-label">Conteo de alumnos PRESENTES:</label>
-            <input type="number" id="alumnosPresentesCount" value="0" readonly style="width: 80px; text-align: center; margin-bottom: 20px; border: none; background: transparent; font-size: 1.2em; font-weight: bold; color: var(--secondary);">
 
-            <label class="seccion-label" for="instruccionesAdicionales">➕ Instrucciones Adicionales (Opcional):</label>
+            <label class="seccion-label">Conteo de alumnos presentes:</label>
+            <input type="number" id="alumnosPresentesCount" value="0" readonly>
+
+            <label class="seccion-label" for="instruccionesAdicionales">➕ Instrucciones adicionales (opcional):</label>
             <textarea id="instruccionesAdicionales" placeholder="Ej: 'Foco en escucha activa', 'Evitar contacto físico', 'Mucha energía'."></textarea>
 
-            <button type="submit" id="btnGenerar">Generar Plan de Clase con IA</button>
+            <button type="submit" id="btnGenerar">Generar plan de clase con IA</button>
         </form>
+    </div>
 
-        <div id="resultado">
-            <p style="text-align: center; color: #999;">El plan aparecerá aquí después de analizar los perfiles de los asistentes.</p>
+    <div class="it-main">
+        <div class="it-tarjeta" id="resultado">
+            <p style="text-align: center; color: var(--suave); margin: 0;">El plan aparecerá aquí después de analizar los perfiles de los asistentes.</p>
         </div>
     </div>
 
-    <a href="index.html" class="btn-volver">← Volver al Menú Principal</a>
+    <div class="it-pie">
+        <a href="index.html">← Volver al menú principal</a>
+    </div>
 
     <script>
         const ALUMNOS_LUNES = [
@@ -239,7 +118,7 @@
         function markdownToHtml(text) {
             return text
                 .replace(/^## (.*$)/gim, '<h2 class="result-subtitle">$1</h2>')
-                .replace(/^### (.*$)/gim, '<h3 style="color:#4285f4; margin-top:15px;">$1</h3>')
+                .replace(/^### (.*$)/gim, '<h3 style="color:var(--violeta); margin-top:15px;">$1</h3>')
                 .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
                 .replace(/^- (.*$)/gim, '<li>$1</li>')
                 .replace(/\n/g, '<br>');
@@ -261,7 +140,7 @@
             const extras = document.getElementById('instruccionesAdicionales').value;
 
             btnGenerar.disabled = true;
-            resultadoDiv.innerHTML = '<div class="loading">🧠 Analizando perfiles y diseñando ejercicios adaptados...</div>';
+            resultadoDiv.innerHTML = '<div class="it-cargando">Analizando perfiles y diseñando ejercicios adaptados</div>';
 
             const promptFinal = `Actúa como un Impro Coach experto. Diseña un plan de clase de improvisación.
             
@@ -289,7 +168,7 @@
                 
                 resultadoDiv.innerHTML = markdownToHtml(contenido);
             } catch (error) {
-                resultadoDiv.innerHTML = "<p style='color:red;'>Error al conectar con el Worker. Inténtalo de nuevo.</p>";
+                resultadoDiv.innerHTML = "<div class='it-error'>Error al conectar con el Worker. Inténtalo de nuevo.</div>";
             } finally {
                 btnGenerar.disabled = false;
             }

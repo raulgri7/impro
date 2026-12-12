@@ -2,28 +2,60 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Impro Dice - Mazo Definitivo</title>
+    <link rel="stylesheet" href="impro-theme.css">
     <style>
-        body { background: #1a1a2e; color: #fff; font-family: 'Segoe UI', sans-serif; display: flex; flex-direction: column; align-items: center; min-height: 100vh; margin: 0; padding: 20px; }
-        h1 { margin-bottom: 10px; color: #e94560; }
-        .info { font-size: 0.9rem; color: #888; margin-bottom: 20px; }
-        .contenedor-dados { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 30px; }
-        .dado { 
-            background: #fff; color: #000; width: 90px; height: 90px; 
-            display: flex; justify-content: center; align-items: center; 
-            font-size: 3rem; border-radius: 15px; box-shadow: 0 8px 0 #333; 
+        body { background: var(--noche); color: #fff; min-height: 100vh; display: flex; flex-direction: column; align-items: center; margin: 0; }
+
+        .it-cabecera { width: 100%; }
+        .info { font-size: .92rem; color: #b8bbd9; margin: 18px 0 22px; text-align: center; }
+
+        .contenedor-dados {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 0 0 30px;
+            padding: 20px; background: #242850; border-radius: 22px; border: 2px solid #3a3f6b;
+        }
+        .dado {
+            background: #fff; color: #000; width: 90px; height: 90px;
+            display: flex; justify-content: center; align-items: center;
+            font-size: 3rem; border-radius: 18px; box-shadow: 0 8px 0 #0f1128;
             font-family: "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", sans-serif;
         }
-        button { padding: 15px 40px; font-size: 1.5rem; cursor: pointer; border-radius: 50px; border: none; font-weight: bold; background: #e94560; color: white; box-shadow: 0 5px 0 #951c30; }
-        button:disabled { background: #444; box-shadow: none; cursor: not-allowed; }
+
+        #btn-lanzar {
+            padding: 16px 44px; font-size: 1.3rem; cursor: pointer; border-radius: 999px; border: none;
+            font-weight: 800; background: var(--luz); color: var(--noche); box-shadow: 0 5px 0 #c99a0c;
+            font-family: var(--display); transition: transform .15s, background .2s;
+        }
+        #btn-lanzar:hover:not(:disabled) { background: #ffd65a; }
+        #btn-lanzar:active:not(:disabled) { transform: translateY(2px); }
+        #btn-lanzar:disabled { background: #4a4d78; color: #b8bbd9; box-shadow: none; cursor: not-allowed; }
+        #btn-lanzar:focus-visible { outline: 3px solid var(--luz); outline-offset: 3px; }
+
+        .it-pie { width: 100%; }
+        .it-pie a { color: #c9cbe8; border-color: #3a3f6b; }
+        .it-pie a:hover { background: #3a3f6b; color: white; }
+
+        @media (max-width: 420px) {
+            .dado { width: 74px; height: 74px; font-size: 2.4rem; }
+            .contenedor-dados { gap: 10px; padding: 14px; }
+        }
     </style>
 </head>
 <body>
 
-    <h1>Story Cubes (Definitivo)</h1>
+    <div class="it-cabecera">
+        <h1>🎲 Story Cubes Definitivo</h1>
+        <p class="it-subtitulo">Lanza los dados y construye una historia con lo que salga</p>
+    </div>
+
     <div class="info" id="status-info">Colección: cargando...</div>
     <div class="contenedor-dados" id="grid-dados"></div>
-    <button id="btn-lanzar" onclick="lanzarDados()">🎲 LANZAR DADOS</button>
+    <button id="btn-lanzar" onclick="lanzarDados()">🎲 Lanzar dados</button>
+
+    <div class="it-pie">
+        <a href="index.html">← Volver al menú principal</a>
+    </div>
 
     <script>
         // Tu lista intacta

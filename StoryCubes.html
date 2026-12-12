@@ -3,9 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <title>Impro Dice - Story Cubes 🎲</title>
+    <link rel="stylesheet" href="impro-theme.css">
     <style>
         body { 
-            background: #1a1a2e; color: #e94560; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: #1b1f3b; color: #e0457b; font-family: var(--texto); 
             display: flex; flex-direction: column; height: 100vh; margin: 0; text-align: center;
         }
         #display { 
@@ -37,17 +38,17 @@
             text-transform: uppercase;
             margin-top: 5px;
         }
-        h1 { font-size: 1.5rem; color: #0f3460; background: #e94560; padding: 10px 20px; border-radius: 50px; margin-bottom: 30px; color: white; }
+        h1 { font-size: 1.5rem; color: #0f3460; background: #e0457b; padding: 10px 20px; border-radius: 50px; margin-bottom: 30px; color: white; }
         
-        #controles { background: #16213e; padding: 30px; border-top: 4px solid #e94560; }
+        #controles { background: #242850; padding: 30px; border-top: 4px solid #e0457b; }
         button {
-            background: #e94560; color: #fff; border: none; padding: 20px 50px;
+            background: #e0457b; color: #fff; border: none; padding: 20px 50px;
             font-size: 1.8rem; font-weight: bold; cursor: pointer; border-radius: 50px;
-            box-shadow: 0 5px 0 #951c30; transition: 0.2s;
+            box-shadow: 0 5px 0 #ad2e5c; transition: 0.2s;
         }
-        button:active { transform: translateY(4px); box-shadow: 0 1px 0 #951c30; }
+        button:active { transform: translateY(4px); box-shadow: 0 1px 0 #ad2e5c; }
         button:disabled { background: #444; box-shadow: none; cursor: not-allowed; }
-        .error { color: #ff4444; font-size: 0.8rem; margin-top: 15px; }
+        .error { color: #ff6b8a; font-size: 0.8rem; margin-top: 15px; }
     </style>
 </head>
 <body>
@@ -139,5 +140,7 @@
             }
         }
     </script>
+
+    <div class="it-pie" style="padding:20px 0 28px;"><a href="index2.html" style="color:#5f6368;border:2px solid #d9d8ea;text-decoration:none;font-weight:700;padding:8px 18px;border-radius:999px;">← Volver al menú</a></div>
 </body>
 </html>

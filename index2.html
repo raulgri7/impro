@@ -3,199 +3,81 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Impro Tools - Menú Principal</title>
+    <title>Impro Tools - Otras cosas</title>
+    <link rel="stylesheet" href="impro-theme.css">
     <style>
-        * { box-sizing: border-box; }
-
-        :root {
-            --primary: #1a73e8;
-            --primary-dark: #1557b0;
-            --bg-light: #eaf3ff;
-            --text-main: #202124;
-            --text-sub: #5f6368;
-            --white: #ffffff;
-        }
-
-        body {
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            background-color: #f0f2f5;
-            color: var(--text-main);
-            margin: 0;
-            padding: 20px;
-            display: flex;
-            justify-content: center;
-            align-items: flex-start;
-            min-height: 100vh;
-        }
-
-        .container {
-            background-color: var(--white);
-            padding: 30px;
-            border-radius: 16px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-            width: 100%;
-            max-width: 650px;
-        }
-
-        header {
-            text-align: center;
-            margin-bottom: 30px;
-        }
-
-        h1 {
-            color: var(--primary);
-            font-size: 1.8rem;
-            margin: 0 0 10px 0;
-        }
-
-        .subtitle {
-            color: var(--text-sub);
-            font-size: 1rem;
-        }
-
-        /* SECCIONES */
-        .section-title {
-            display: flex;
-            align-items: center;
-            font-size: 0.9rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--text-sub);
-            margin: 25px 0 15px 5px;
-        }
-
-        .section-title::after {
-            content: "";
-            flex: 1;
-            height: 1px;
-            background: #eee;
-            margin-left: 15px;
-        }
-
-        .menu-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-
-        .menu-list li {
-            margin-bottom: 12px;
-        }
-
-        /* ENLACES */
+        .menu-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
         .menu-list a {
-            display: flex;
-            align-items: center;
-            padding: 16px 20px;
-            background-color: var(--bg-light);
-            color: var(--primary);
-            text-decoration: none;
-            border-radius: 12px;
-            font-size: 1.1rem;
+            display: flex; align-items: center; gap: 15px; padding: 15px 18px;
+            background: white; color: var(--tinta); text-decoration: none; border-radius: 12px;
+            border: 1px solid var(--linea); border-left: 5px solid var(--violeta);
+            box-shadow: 0 2px 8px rgba(27,31,59,.04); transition: transform .15s, box-shadow .15s, border-color .15s;
             font-weight: 600;
-            border: 1px solid rgba(26, 115, 232, 0.2);
-            transition: all 0.2s ease;
         }
+        .menu-list a:hover { transform: translateX(3px); border-left-color: var(--luz); box-shadow: 0 8px 20px rgba(27,31,59,.1); }
+        .menu-list a:focus-visible { outline: 3px solid var(--luz); outline-offset: 2px; }
 
-        .menu-list a:hover {
-            background-color: var(--primary);
-            color: var(--white);
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(26, 115, 232, 0.2);
-        }
+        .emoji { font-style: normal; font-size: 1.25rem; min-width: 26px; text-align: center; flex-shrink: 0; }
 
-        /* DESTACADO */
-        .btn-featured a {
-            background-color: var(--primary);
-            color: var(--white);
-            border: 2px solid var(--primary-dark);
-            font-size: 1.3rem;
-            justify-content: center;
-            padding: 20px;
+        .section-title {
+            display: flex; align-items: center; gap: 14px; font-family: var(--display); font-weight: 800;
+            font-size: 1.1rem; color: var(--noche); margin: 38px 0 16px;
         }
+        .section-title::after { content: ""; flex: 1; height: 2px; background: var(--linea); }
+        .section-title:first-of-type { margin-top: 0; }
 
-        .btn-featured a:hover {
-            background-color: var(--primary-dark);
+        .destacado {
+            display: flex; align-items: center; gap: 18px; text-decoration: none; margin-top: 36px;
+            background: var(--violeta); color: white; border-radius: 16px; padding: 22px 24px;
+            box-shadow: 0 10px 28px rgba(108,76,241,.3); transition: transform .15s, background .2s; font-weight: 700;
         }
+        .destacado:hover { background: #7e61f5; transform: translateY(-2px); }
+        .destacado:focus-visible { outline: 3px solid var(--luz); outline-offset: 3px; }
+        .destacado .emoji { font-size: 1.6rem; background: rgba(255,255,255,.18); width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; }
 
-        /* GRUPO COMPACTO (EMOCIONES/ESTRÉS) */
-        .compact-group {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            margin-top: 5px;
-        }
-
-        .compact-group a {
-            font-size: 0.9rem !important;
-            padding: 12px 5px;
-            justify-content: center;
-            text-align: center;
-        }
-
-        /* RESPONSIVE */
-        @media (max-width: 480px) {
-            h1 { font-size: 1.5rem; }
-            .compact-group {
-                grid-template-columns: 1fr; /* Se apilan en móvil para no fallar el clic */
-            }
-            .menu-list a {
-                font-size: 1rem;
-                padding: 14px 16px;
-            }
-        }
-
-        .emoji {
-            margin-right: 12px;
-            font-style: normal;
-        }
+        @media (max-width: 480px) { .destacado { padding: 18px; } }
     </style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>🛠️ Otras cosas que no son de impro</h1>
-            <p class="subtitle"></p>
-        </header>
 
-        <ul class="menu-list">
-
-            <div class="section-title">Otras Cosas</div>
-            <li><a href="BETACine.html"><i class="emoji">🎈</i>Recomendador De Pelis</a></li>
-			<li><a href="BETATuCaraMeSuena.html"><i class="emoji">🎭</i>Tu Cara Me Suena</a></li>
-            <li><a href="BETAPersonajePequenosIlustrados.html"><i class="emoji">🎬</i>Personaje Pequeños Ilustrados</a></li>
-			<li><a href="ForReel.html"><i class="emoji">👣</i>Para crear reels</a></li>
-
-            <div class="section-title">Probando Probando</div>
-            <li><a href="BETAObraCompleta.html"><i class="emoji">📚</i>Crear Una Obra Completa</a></li>
-			<li><a href="GenerarClase.html"><i class="emoji">📚</i>Generar una clase de Impro (una más)</a></li>
-			<li><a href="EstadoDeLaRealidad.html"><i class="emoji">📚</i>Cambios de la Realidad para un grupo moviéndose por el espacio</a></li>
-			<li><a href="ElGuionistaImprevisto.html"><i class="emoji">📚</i>Frases disrruptivas para una impro</a></li>
-			<li><a href="ElInfiltrado.html"><i class="emoji">📚</i>Aún no sé para que usarla. Afinar</a></li>
-			<li><a href="ElDirector.html"><i class="emoji">📚</i>Disrruptor. Cambiar acciones, físico o emoción de escena</a></li>
-			<li><a href="Sorpresa.html"><i class="emoji">📚</i>estímulo externo para impro</a></li>
-			<li><a href="SlotMachine.html"><i class="emoji">📚</i>Quienes son? Dónde Están? Qué ocurre?</a></li>
-			<li><a href="Multiescena.html"><i class="emoji">📚</i>Multiescena. Tarjetas</a></li>
-			<li><a href="Cluedo.html"><i class="emoji">📚</i>Cluedo. Tarjetas</a></li>
-			<li><a href="StoryCubes.html"><i class="emoji">📚</i>Story Cubes 4. Dos personas, un lugar, un objeto</a></li>
-			<li><a href="StoryCubes9.html"><i class="emoji">📚</i>Story Cubes 9</a></li>
-			<li><a href="Inspectores.html"><i class="emoji">📚</i>Creador de Escenas de la obra Los Inspectores</a></li>
-			<li><a href="LaBallena60Reservas.html"><i class="emoji">📚</i>Sistema de Reservas de Laballena60</a></li>
-			
-            
-            <li class="btn-featured">
-                <a href="index.html"><i class="emoji">🚀</i>Volver a Cosas de Impro</a>
-            </li>
-			
-			<div id="repo-iconos" style="display: none;">
-				🔬 🗺️ 🎞️ ✂️ 🤸 🖨️ 🎲 🃏 🌀 ⚡ 👺 💔 🕵️ 👽 🔊 ⏲️ 💡 🧱 🔮 ✨ 💀 
-				🎭 🎬 🚀 📍 💬 📝 📚 🏃 🔮 🌈 🧘 🧊 🔥 ⏱️ 🌍 📎 🎴 🎓 🏫 🧪 
-				📰 👤 📖 🔡 🔢 🧬 🌪️ 🏹 🚪 🕯️ 👣 🗝️ 📣 🎭 🎪 🎬 🛸 🧪 🧬 🌑 
-				🌋 🧩 🧱 💣 🎈 🧬 🧿
-			</div>
-			
-			
-        </ul>
+    <div class="it-cabecera">
+        <h1>🛠️ Otras cosas que no son de impro</h1>
+        <p class="it-subtitulo">Herramientas y pruebas fuera del mundo de la impro</p>
     </div>
+
+    <main class="it-main">
+
+        <div class="section-title">Otras cosas</div>
+        <ul class="menu-list">
+            <li><a href="BETACine.html"><i class="emoji">🎈</i>Recomendador de pelis</a></li>
+            <li><a href="BETATuCaraMeSuena.html"><i class="emoji">🎭</i>Tu cara me suena</a></li>
+            <li><a href="BETAPersonajePequenosIlustrados.html"><i class="emoji">🎬</i>Personaje pequeños ilustrados</a></li>
+            <li><a href="ForReel.html"><i class="emoji">👣</i>Para crear reels</a></li>
+        </ul>
+
+        <div class="section-title">Probando probando</div>
+        <ul class="menu-list">
+            <li><a href="BETAObraCompleta.html"><i class="emoji">📚</i>Crear una obra completa</a></li>
+            <li><a href="GenerarClase.html"><i class="emoji">📚</i>Generar una clase de impro (una más)</a></li>
+            <li><a href="EstadoDeLaRealidad.html"><i class="emoji">📚</i>Cambios de la realidad para un grupo moviéndose por el espacio</a></li>
+            <li><a href="ElGuionistaImprevisto.html"><i class="emoji">📚</i>Frases disruptivas para una impro</a></li>
+            <li><a href="ElInfiltrado.html"><i class="emoji">📚</i>Aún no sé para qué usarla. Afinar</a></li>
+            <li><a href="ElDirector.html"><i class="emoji">📚</i>Disruptor. Cambiar acciones, físico o emoción de escena</a></li>
+            <li><a href="Sorpresa.html"><i class="emoji">📚</i>Estímulo externo para impro</a></li>
+            <li><a href="SlotMachine.html"><i class="emoji">📚</i>¿Quiénes son? ¿Dónde están? ¿Qué ocurre?</a></li>
+            <li><a href="Multiescena.html"><i class="emoji">📚</i>Multiescena. Tarjetas</a></li>
+            <li><a href="Cluedo.html"><i class="emoji">📚</i>Cluedo. Tarjetas</a></li>
+            <li><a href="StoryCubes.html"><i class="emoji">📚</i>Story Cubes 4. Dos personas, un lugar, un objeto</a></li>
+            <li><a href="StoryCubes9.html"><i class="emoji">📚</i>Story Cubes 9</a></li>
+            <li><a href="Inspectores.html"><i class="emoji">📚</i>Creador de escenas de la obra Los Inspectores</a></li>
+            <li><a href="LaBallena60Reservas.html"><i class="emoji">📚</i>Sistema de reservas de La Ballena 60</a></li>
+        </ul>
+
+        <a class="destacado" href="index.html">
+            <i class="emoji">🚀</i>
+            <span>Volver a Cosas de Impro</span>
+        </a>
+    </main>
+
 </body>
 </html>

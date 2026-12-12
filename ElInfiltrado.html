@@ -2,40 +2,45 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Impro Worker - Objeto Maldito 🔮</title>
+    <link rel="stylesheet" href="impro-theme.css">
     <style>
-        body { 
-            background: #12002f; color: #b9ffff; font-family: 'Courier New', Courier, monospace; 
-            display: flex; flex-direction: column; height: 100vh; margin: 0; text-align: center;
+        body {
+            background: var(--noche); color: #e6e4ff; height: 100vh; margin: 0;
+            display: flex; flex-direction: column; text-align: center;
         }
-        #display { 
+        #display {
             flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px;
         }
         .pantalla {
-            border: 4px double #00d4ff; background: rgba(0, 212, 255, 0.1);
-            padding: 40px; border-radius: 20px; box-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
-            max-width: 80%;
+            border: 3px solid var(--violeta); background: rgba(108,76,241,.12);
+            padding: 36px 32px; border-radius: 22px; box-shadow: 0 0 40px rgba(108,76,241,.35);
+            max-width: 560px; width: 100%;
         }
-        h1 { font-size: 1.2rem; text-transform: uppercase; letter-spacing: 3px; color: #00d4ff; }
-        #objeto { font-size: 3rem; margin: 20px 0; color: #fff; text-shadow: 0 0 10px #fff; }
-        #maldicion { font-size: 1.5rem; color: #ff00ff; min-height: 60px; font-style: italic; }
-        
-        #controles { background: #000; padding: 30px; border-top: 2px solid #00d4ff; }
+        h1 { font-size: 1rem; text-transform: uppercase; letter-spacing: 3px; color: #c9b8ff; margin: 0 0 6px; font-family: var(--texto); font-weight: 700; }
+        #objeto { font-family: var(--display); font-size: clamp(2.2rem, 8vw, 3.2rem); font-weight: 800; margin: 18px 0; color: var(--luz); line-height: 1.1; }
+        #maldicion { font-size: 1.35rem; color: #ffffff; min-height: 60px; font-style: italic; line-height: 1.5; }
+
+        #controles { background: #0f1128; padding: 26px 20px 30px; border-top: 3px solid var(--violeta); }
         button {
-            background: #00d4ff; color: #000; border: none; padding: 20px 40px;
-            font-size: 1.5rem; font-weight: bold; cursor: pointer; border-radius: 10px;
-            transition: 0.3s;
+            background: var(--violeta); color: white; border: none; padding: 18px 36px;
+            font-size: 1.2rem; font-weight: 800; cursor: pointer; border-radius: 999px;
+            font-family: var(--display); box-shadow: 0 4px 0 #4a30c4; transition: transform .15s, background .2s;
+            max-width: 100%;
         }
-        button:hover { background: #fff; transform: scale(1.05); }
-        button:disabled { background: #444; cursor: not-allowed; }
-        .error { color: #ff4444; font-size: 0.8rem; margin-top: 10px; }
+        button:hover:not(:disabled) { background: #7e61f5; }
+        button:active:not(:disabled) { transform: translateY(2px); }
+        button:disabled { background: #4a4d78; box-shadow: none; cursor: wait; }
+        button:focus-visible { outline: 3px solid var(--luz); outline-offset: 3px; }
+        .error { color: var(--rosa); font-size: .9rem; margin-top: 12px; }
     </style>
 </head>
 <body>
 
     <div id="display">
         <div class="pantalla">
-            <h1>Objeto Detectado:</h1>
+            <h1>Objeto detectado</h1>
             <div id="objeto">...</div>
             <div id="maldicion">Pulsa el botón para iniciar la escena</div>
         </div>
@@ -43,7 +48,7 @@
     </div>
 
     <div id="controles">
-        <button id="btn-fetch" onclick="invocarIA()">¡PASAR OBJETO / CAMBIAR!</button>
+        <button id="btn-fetch" onclick="invocarIA()">¡Pasar objeto / cambiar!</button>
     </div>
 
     <script>

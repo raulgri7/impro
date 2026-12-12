@@ -2,43 +2,53 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>IMPRO RETORCIDA - EL COLISIONADOR 🧬</title>
+    <link rel="stylesheet" href="impro-theme.css">
     <style>
-        body { 
-            background: #000; margin: 0; overflow: hidden; 
-            color: #00ff41; font-family: 'Courier New', monospace;
-        }
+        body { background: var(--noche); margin: 0; overflow: hidden; color: #ffffff; }
+
         #canvas-container {
             position: relative; width: 100vw; height: 100vh;
             display: flex; flex-direction: column; align-items: center; justify-content: center;
         }
         #grid {
             position: absolute; width: 100%; height: 100%;
-            background-image: radial-gradient(#113311 1px, transparent 1px);
-            background-size: 40px 40px; opacity: 0.3;
+            background-image: radial-gradient(rgba(108,76,241,.55) 1px, transparent 1px);
+            background-size: 40px 40px; opacity: 0.5;
         }
         #anomalia-display {
-            z-index: 10; text-align: center; pointer-events: none;
+            z-index: 10; text-align: center; pointer-events: none; padding: 0 20px;
             transition: all 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
         }
-        #titulo { font-size: 0.8rem; letter-spacing: 10px; opacity: 0.5; margin-bottom: 20px; }
-        #codigo { font-size: 5rem; font-weight: 900; text-transform: uppercase; line-height: 1; }
-        #efecto { font-size: 1.5rem; color: #fff; margin-top: 20px; max-width: 600px; }
+        #titulo {
+            font-family: var(--texto); font-size: .85rem; letter-spacing: 8px; opacity: .6;
+            margin-bottom: 18px; text-transform: uppercase; color: #c9cbe8;
+        }
+        #codigo {
+            font-family: var(--display); font-size: clamp(3rem, 12vw, 5.5rem); font-weight: 800;
+            text-transform: uppercase; line-height: 1; color: var(--luz);
+        }
+        #efecto { font-size: 1.4rem; color: #ffffff; margin-top: 20px; max-width: 600px; font-weight: 500; }
 
         #controles {
-            position: fixed; bottom: 40px; width: 100%; display: flex; 
-            justify-content: center; gap: 20px; z-index: 20;
+            position: fixed; bottom: 40px; width: 100%; display: flex;
+            justify-content: center; gap: 20px; z-index: 20; padding: 0 16px;
         }
         button {
-            background: transparent; border: 1px solid #00ff41; color: #00ff41;
-            padding: 20px 40px; cursor: pointer; font-family: 'Courier New', monospace;
-            text-transform: uppercase; font-size: 1rem; overflow: hidden;
-            transition: 0.3s;
+            background: var(--violeta); border: none; color: white; border-radius: 999px;
+            padding: 18px 36px; cursor: pointer; font-family: var(--display); font-weight: 800;
+            text-transform: uppercase; font-size: 1rem; letter-spacing: .04em;
+            box-shadow: 0 4px 0 #4a30c4; transition: transform .15s, background .2s, box-shadow .2s;
         }
-        button:hover { background: #00ff41; color: #000; box-shadow: 0 0 20px #00ff41; }
-        
+        button:hover { background: #7e61f5; box-shadow: 0 0 24px rgba(108,76,241,.7); }
+        button:active { transform: translateY(2px); }
+        button:focus-visible { outline: 3px solid var(--luz); outline-offset: 3px; }
+
         .vibrar { animation: v 0.1s infinite; }
         @keyframes v { 0% { transform: translate(1px, 1px); } 50% { transform: translate(-1px, -2px); } 100% { transform: translate(1px, 2px); } }
+
+        @media (prefers-reduced-motion: reduce) { .vibrar { animation: none; } }
     </style>
 </head>
 <body>
@@ -46,14 +56,14 @@
     <div id="canvas-container">
         <div id="grid"></div>
         <div id="anomalia-display">
-            <div id="titulo">ESTADO DE LA REALIDAD</div>
+            <div id="titulo">Estado de la realidad</div>
             <div id="codigo">ESTABLE</div>
             <div id="efecto">Mantened el contacto visual mínimo.</div>
         </div>
     </div>
 
     <div id="controles">
-        <button onclick="colisionar()">ALTERAR CONSTANTE</button>
+        <button onclick="colisionar()">Alterar constante</button>
     </div>
 
     <script>
@@ -83,9 +93,8 @@
                 codigo.innerText = cod.replace('CODIGO:', '').trim();
                 efecto.innerText = ef.replace('EFECTO:', '').trim();
 
-                // Cambio de color aleatorio para "retorcer" la vista
-                const colores = ['#ff0041', '#00ff41', '#ffff00', '#00ffff'];
-                document.documentElement.style.setProperty('--main', colores[Math.floor(Math.random()*colores.length)]);
+                // Cambio de color aleatorio para "retorcer" la vista (paleta del tema)
+                const colores = ['#ff3b6b', '#1fb89a', '#ffc933', '#8f7bff'];
                 codigo.style.color = colores[Math.floor(Math.random()*colores.length)];
 
             } catch (err) {

@@ -4,7 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Impro al Fresco 🎭</title>
-    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght=300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -12,24 +14,26 @@
                 extend: {
                     colors: {
                         brand: {
-                            bg: '#f8fafc',
-                            text: '#0f172a',
-                            primary: '#6366f1',
-                            hover: '#4f46e5',
-                            accent: '#f43f5e',
+                            bg: '#f3f2fa',
+                            text: '#1d2040',
+                            primary: '#6c4cf1',
+                            hover: '#7e61f5',
+                            accent: '#e0457b',
                             card: '#ffffff',
-                            border: '#e2e8f0',
-                            indigoDark: '#1e1b4b'
+                            border: '#d9d8ea',
+                            indigoDark: '#1b1f3b'
                         }
                     },
                     fontFamily: {
-                        sans: ['Lexend', 'sans-serif'],
+                        sans: ['DM Sans', 'sans-serif'],
+                        display: ['Bricolage Grotesque', 'sans-serif'],
                     }
                 }
             }
         }
     </script>
     <style>
+        h1, h3, .propuesta-lugar { font-family: 'Bricolage Grotesque', sans-serif; }
         .asistencia-card {
             transition: all 0.2s ease;
         }
@@ -50,18 +54,21 @@
         .badge-ausente { background: #fee2e2; color: #991b1b; }
     </style>
 </head>
-<body class="bg-brand-bg text-brand-text p-5 md:p-10 flex flex-col items-center">
+<body class="bg-brand-bg text-brand-text flex flex-col items-center">
 
-<div class="max-w-[900px] w-full flex flex-col gap-6">
-    <header class="text-center my-6">
-        <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight text-brand-indigoDark mb-2">Impro al Fresco 🎭</h1>
-        <p class="text-slate-500 text-lg"></p>
-    </header>
+<header class="w-full text-center py-10 px-5 mb-2" style="background: linear-gradient(180deg, #1b1f3b 0%, #2a2f58 100%); border-bottom: 6px solid #ffc933;">
+    <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight text-white mb-2">Impro al Fresco 🎭</h1>
+    <p class="text-[#c9cbe8] text-lg">Sorteo de actrices y propuestas de escena</p>
+</header>
+
+<div class="max-w-[900px] w-full flex flex-col gap-6 p-5 md:p-10 -mt-6">
+    <div class="bg-brand-card border-t-4 border-brand-primary rounded-2xl shadow-[0_18px_50px_rgba(27,31,59,0.18)] p-5">
 
     <!-- Botón de Sorteo Principal -->
     <button id="btn-sortear" class="w-full bg-brand-primary hover:bg-brand-hover text-white text-xl font-bold py-5 px-6 rounded-2xl shadow-lg hover:shadow-indigo-500/30 transition-all duration-200 transform hover:-translate-y-0.5 disabled:bg-slate-300 disabled:cursor-not-allowed disabled:shadow-none uppercase tracking-wide" onclick="sortearElenco()">
         Sorteo
     </button>
+    </div>
 
     <div id="status-log" class="text-center text-lg text-brand-accent font-semibold min-h-[28px]"></div>
 

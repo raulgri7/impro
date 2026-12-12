@@ -3,101 +3,43 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Generador de Situaciones de Improvisaci&oacute;n</title>
-    
+    <title>Generador de Situaciones de Improvisación</title>
+    <link rel="stylesheet" href="impro-theme.css">
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            line-height: 1.6;
-            margin: 20px;
-            background-color: #f4f4f4;
-            color: #333;
-        }
-        .container {
-            max-width: 800px;
-            margin: auto;
-            background: #fff;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
-        }
-        h1 {
-            color: #0056b3;
-            text-align: center;
-            border-bottom: 2px solid #0056b3;
-            padding-bottom: 10px;
-            margin-bottom: 30px;
-        }
-        #generarBtn {
-            display: block;
-            width: 100%;
-            padding: 15px;
-            font-size: 1.2em;
-            color: #fff;
-            background-color: #28a745;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            transition: background-color 0.3s;
-            margin-bottom: 20px;
-            font-weight: bold;
-            text-transform: uppercase;
-        }
-        #generarBtn:hover {
-            background-color: #218838;
-        }
-        #generarBtn:disabled {
-            background-color: #ccc;
-            cursor: not-allowed;
-        }
-        .loading {
-            text-align: center;
-            font-style: italic;
-            color: #6c757d;
-            margin-top: 20px;
-            animation: pulse 1.5s infinite;
-        }
-        @keyframes pulse { 50% { opacity: 0.5; } }
+        .it-main { max-width: 760px; }
+        #generarBtn { display: block; width: 100%; }
 
         .situacion {
-            border: 1px solid #ccc;
-            padding: 15px;
-            margin-bottom: 15px;
-            border-radius: 5px;
-            background-color: #e9e9e9;
-            border-left: 5px solid #0056b3;
+            background: white; border: 1px solid var(--linea); border-left: 5px solid var(--violeta);
+            border-radius: 12px; padding: 18px 20px; margin-bottom: 14px; box-shadow: 0 6px 18px rgba(27,31,59,.06);
         }
         .situacion h2 {
-            margin-top: 0;
-            color: #333;
-            font-size: 1.1em;
-            border-bottom: 1px solid #ddd;
-            padding-bottom: 5px;
+            margin: 0 0 10px; font-size: 1rem; font-weight: 800; color: var(--suave);
+            border-bottom: 1px solid var(--linea); padding-bottom: 8px;
         }
-        .quienes, .donde, .locura {
-            display: block;
-            margin-top: 8px;
-        }
-        .quienes { font-weight: bold; color: #007bff; }
-        .donde { font-weight: bold; color: #6c757d; }
-        .locura { 
-            font-style: italic; 
-            color: #dc3545; 
-            border-top: 1px dashed #ccc; 
-            padding-top: 8px; 
-            margin-top: 10px;
+        .quienes, .donde, .locura { display: block; margin-top: 8px; }
+        .quienes { font-weight: 700; color: var(--violeta); }
+        .donde { font-weight: 700; color: var(--suave); }
+        .locura {
+            font-style: italic; color: var(--rosa); border-top: 1px dashed var(--linea);
+            padding-top: 8px; margin-top: 10px;
         }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <h1>Generador de Ideas de Improvisaci&oacute;n</h1>
+    <div class="it-cabecera">
+        <h1>Generador de Ideas de Improvisación</h1>
+        <p class="it-subtitulo">Cinco situaciones nuevas para dos personas</p>
+    </div>
 
-        <button id="generarBtn" onclick="generarSituaciones()">Generar 5 Situaciones con la IA</button>
+    <div class="it-panel">
+        <button id="generarBtn" onclick="generarSituaciones()" style="width: 100%; max-width: 420px;">Generar 5 situaciones con la IA</button>
+    </div>
 
+    <div class="it-main">
         <div id="resultados">
-            <p style="text-align: center; color: #6c757d;">Pulsa el bot&oacute;n para generar las situaciones.</p>
+            <div class="it-vacio">Pulsa el botón para generar las situaciones.</div>
         </div>
     </div>
 
@@ -108,7 +50,7 @@
             const resultadosDiv = document.getElementById('resultados');
             const generarBtn = document.getElementById('generarBtn');
 
-            resultadosDiv.innerHTML = '<div class="loading">Contactando con la IA y redactando ideas...</div>';
+            resultadosDiv.innerHTML = '<div class="it-cargando">Contactando con la IA y redactando ideas</div>';
             generarBtn.disabled = true;
 
             const promptTexto = "Genera 5 situaciones de improvisacion para dos personas. " +
@@ -133,7 +75,7 @@
                 mostrarResultados(textoIA);
 
             } catch (error) {
-                resultadosDiv.innerHTML = '<p style="color:red; text-align:center;">Error al conectar. Intentalo de nuevo.</p>';
+                resultadosDiv.innerHTML = '<div class="it-error">Error al conectar. Inténtalo de nuevo.</div>';
             } finally {
                 generarBtn.disabled = false;
             }
@@ -142,7 +84,7 @@
         function mostrarResultados(texto) {
             const resultadosDiv = document.getElementById('resultados');
             const bloques = texto.split('&&&').filter(b => b.trim().length > 10);
-            
+
             let html = '';
             bloques.forEach((bloque, index) => {
                 const lineas = bloque.trim().split('\n');
@@ -152,8 +94,8 @@
 
                 lineas.forEach(l => {
                     // Limpiamos posibles caracteres de formato Markdown como * o -
-                    let limpia = l.replace(/^[\s*-]+/, ''); 
-                    
+                    let limpia = l.replace(/^[\s*-]+/, '');
+
                     if (limpia.toUpperCase().startsWith('QUIENES:')) quienes = limpia.split(':')[1] || quienes;
                     if (limpia.toUpperCase().startsWith('DONDE:')) donde = limpia.split(':')[1] || donde;
                     if (limpia.toUpperCase().startsWith('LOCURA:')) locura = limpia.split(':')[1] || locura;
@@ -161,22 +103,20 @@
 
                 html += `
                     <div class="situacion">
-                        <h2>Situaci&oacute;n #${index + 1}</h2>
-                        <span class="quienes">&#127917; ${quienes.trim()}</span>
-                        <span class="donde">&#128205; ${donde.trim()}</span>
-                        <p class="locura">Nivel de Locura: ${locura.trim()}</p>
+                        <h2>Situación #${index + 1}</h2>
+                        <span class="quienes">🎭 ${quienes.trim()}</span>
+                        <span class="donde">📍 ${donde.trim()}</span>
+                        <p class="locura">Nivel de locura: ${locura.trim()}</p>
                     </div>
                 `;
             });
 
-            resultadosDiv.innerHTML = html || '<p>Error en el formato de respuesta. Prueba otra vez.</p>';
+            resultadosDiv.innerHTML = html || '<div class="it-error">Error en el formato de respuesta. Prueba otra vez.</div>';
         }
     </script>
 
-    <div style="text-align: center; margin-top: 20px; padding-bottom: 20px;">
-        <a href="index.html" style="text-decoration: none; color: #5f6368; font-weight: bold; padding: 10px 20px; border: 1px solid #ccc; border-radius: 5px;">
-            &larr; Volver al Men&uacute; Principal
-        </a>
+    <div class="it-pie">
+        <a href="index.html">← Volver al menú principal</a>
     </div>
 
 </body>

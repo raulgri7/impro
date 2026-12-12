@@ -4,12 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mayor o Menor 📊</title>
+    <link rel="stylesheet" href="impro-theme.css">
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
         
         body {
-            font-family: system-ui, -apple-system, sans-serif;
-            background-color: #0f172a;
+            font-family: var(--texto);
+            background-color: #1b1f3b;
             color: #ffffff;
             min-height: 100vh;
             display: flex;
@@ -23,11 +24,11 @@
         .container {
             width: 100%;
             max-width: 650px;
-            background: #1e293b;
+            background: #242850;
             border-radius: 24px;
             padding: 25px;
             box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
-            border: 2px solid #334155;
+            border: 2px solid #3a3f6b;
             text-align: center;
         }
 
@@ -37,37 +38,37 @@
             align-items: center;
             margin-bottom: 20px;
             padding-bottom: 15px;
-            border-bottom: 2px solid #334155;
+            border-bottom: 2px solid #3a3f6b;
         }
 
         .titulo {
             font-size: 1.3rem;
             font-weight: 900;
-            color: #38bdf8;
+            color: #8f7bff;
             letter-spacing: 1px;
             text-transform: uppercase;
         }
 
         .racha-box {
-            background: #0f172a;
-            color: #fbbf24;
+            background: #1b1f3b;
+            color: #ffc933;
             padding: 6px 16px;
             border-radius: 20px;
             font-size: 1.1rem;
             font-weight: bold;
-            border: 1px solid #334155;
+            border: 1px solid #3a3f6b;
         }
 
         .metrica-tag {
-            background: #0f172a;
-            color: #94a3b8;
+            background: #1b1f3b;
+            color: #b8bbd9;
             padding: 8px 16px;
             border-radius: 12px;
             font-size: 0.95rem;
             font-weight: 600;
             margin-bottom: 20px;
             display: inline-block;
-            border: 1px solid #334155;
+            border: 1px solid #3a3f6b;
         }
 
         .cards-grid {
@@ -82,8 +83,8 @@
         }
 
         .card {
-            background: #0f172a;
-            border: 2px solid #334155;
+            background: #1b1f3b;
+            border: 2px solid #3a3f6b;
             border-radius: 18px;
             padding: 20px;
             display: flex;
@@ -104,13 +105,13 @@
         .card-value {
             font-size: 1.8rem;
             font-weight: 900;
-            color: #38bdf8;
+            color: #8f7bff;
             margin-top: 5px;
         }
 
         .card-unit {
             font-size: 0.85rem;
-            color: #94a3b8;
+            color: #b8bbd9;
             margin-top: 2px;
         }
 
@@ -119,7 +120,7 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            background: #e11d48;
+            background: #e0457b;
             color: white;
             font-weight: 900;
             width: 36px;
@@ -128,7 +129,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            border: 3px solid #1e293b;
+            border: 3px solid #242850;
             z-index: 5;
         }
 
@@ -153,10 +154,10 @@
 
         .btn-mayor { background: #22c55e; color: white; }
         .btn-menor { background: #ef4444; color: white; }
-        .btn-reiniciar { background: #38bdf8; color: #0f172a; width: 100%; grid-column: span 2; }
+        .btn-reiniciar { background: #8f7bff; color: #1b1f3b; width: 100%; grid-column: span 2; }
 
         .loading-text {
-            color: #94a3b8;
+            color: #b8bbd9;
             font-style: italic;
             padding: 40px 0;
         }
@@ -345,5 +346,7 @@
             }, 1200);
         }
     </script>
+
+    <div class="it-pie" style="padding:20px 0 28px;"><a href="index2.html" style="color:#c9cbe8;border:2px solid #3a3f6b;text-decoration:none;font-weight:700;padding:8px 18px;border-radius:999px;">← Volver al menú</a></div>
 </body>
 </html>

@@ -1,288 +1,187 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Impro Tools - Menú Principal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="impro-theme.css">
     <style>
-        * { box-sizing: border-box; }
+    :root {
+        --noche: #1b1f3b;
+        --noche-2: #2a2f58;
+        --violeta: #6c4cf1;
+        --luz: #ffc933;
+        --menta: #1fb89a;
+        --rosa: #e0457b;
+        --papel: #f3f2fa;
+        --tinta: #1d2040;
+        --suave: #6b6e8f;
+        --linea: #d9d8ea;
+        --display: 'Bricolage Grotesque', 'Trebuchet MS', sans-serif;
+        --texto: 'DM Sans', system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { font-family: var(--texto); background: var(--papel); color: var(--tinta); margin: 0; line-height: 1.5; }
 
-        :root {
-            --primary: #1a73e8;
-            --primary-dark: #1557b0;
-            --bg-light: #eaf3ff;
-            --text-main: #202124;
-            --text-sub: #5f6368;
-            --white: #ffffff;
-            --desc-text: #5f6368;
-        }
+    /* ---------- CABECERA ---------- */
+    .cabecera {
+        position: relative; text-align: center; padding: 48px 16px 40px; color: white; overflow: hidden;
+        background: linear-gradient(180deg, var(--noche) 0%, var(--noche-2) 100%);
+        border-bottom: 6px solid var(--luz);
+    }
+    .cabecera::before {
+        content: ""; position: absolute; inset: 0; opacity: .5;
+        background-image:
+            repeating-linear-gradient(90deg, transparent 0 38px, rgba(255,201,51,.16) 38px 52px),
+            repeating-linear-gradient(0deg, transparent 0 34px, var(--noche) 34px 52px);
+        animation: encender 1.6s ease-out both;
+    }
+    @keyframes encender { from { opacity: 0; } to { opacity: .5; } }
+    .cabecera > * { position: relative; }
+    h1 {
+        font-family: var(--display); font-weight: 800; font-size: clamp(2rem, 6vw, 3.6rem);
+        line-height: 1; letter-spacing: -.02em; margin: 0 0 8px;
+    }
+    .subtitulo { color: #c9cbe8; margin: 0; }
 
-        body {
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            background-color: #f0f2f5;
-            color: var(--text-main);
-            margin: 0;
-            padding: 20px;
-            display: flex;
-            justify-content: center;
-            align-items: flex-start;
-            min-height: 100vh;
-        }
+    /* ---------- CONTENEDOR ---------- */
+    main { max-width: 860px; margin: 0 auto; padding: 32px 16px 56px; }
 
-        .container {
-            background-color: var(--white);
-            padding: 30px;
-            border-radius: 16px;
-            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-            width: 100%;
-            max-width: 650px;
-        }
+    .destacado {
+        display: flex; align-items: center; gap: 18px; text-decoration: none;
+        background: var(--violeta); color: white; border-radius: 16px; padding: 22px 24px;
+        box-shadow: 0 10px 28px rgba(108,76,241,.3); margin-bottom: 36px; transition: transform .15s, background .2s;
+    }
+    .destacado:hover { background: #7e61f5; transform: translateY(-2px); }
+    .destacado:focus-visible { outline: 3px solid var(--luz); outline-offset: 3px; }
+    .destacado .emoji { font-size: 1.8rem; background: rgba(255,255,255,.18); width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .destacado .link-title { font-family: var(--display); font-weight: 800; font-size: 1.3rem; }
+    .destacado .link-desc { color: #e4ddff; font-size: .92rem; margin-top: 2px; }
 
-        header {
-            text-align: center;
-            margin-bottom: 30px;
-        }
+    .section-title {
+        display: flex; align-items: center; gap: 14px; font-family: var(--display); font-weight: 800;
+        font-size: 1.1rem; color: var(--noche); margin: 38px 0 16px;
+    }
+    .section-title::after { content: ""; flex: 1; height: 2px; background: var(--linea); }
+    main > .section-title:first-of-type { margin-top: 0; }
 
-        h1 {
-            color: var(--primary);
-            font-size: 1.8rem;
-            margin: 0 0 10px 0;
-        }
+    .menu-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
 
-        .subtitle {
-            color: var(--text-sub);
-            font-size: 1rem;
-        }
+    .menu-list a {
+        display: flex; align-items: center; gap: 15px; padding: 15px 18px;
+        background: white; color: var(--tinta); text-decoration: none; border-radius: 12px;
+        border: 1px solid var(--linea); border-left: 5px solid var(--violeta);
+        box-shadow: 0 2px 8px rgba(27,31,59,.04); transition: transform .15s, box-shadow .15s, border-color .15s;
+    }
+    .menu-list a:hover {
+        transform: translateX(3px); border-left-color: var(--luz);
+        box-shadow: 0 8px 20px rgba(27,31,59,.1);
+    }
+    .menu-list a:focus-visible { outline: 3px solid var(--luz); outline-offset: 2px; }
 
-        .section-title {
-            display: flex;
-            align-items: center;
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--text-sub);
-            margin: 30px 0 15px 5px;
-            font-weight: bold;
-        }
+    .emoji { font-style: normal; font-size: 1.25rem; min-width: 26px; text-align: center; flex-shrink: 0; }
+    .link-content { display: flex; flex-direction: column; min-width: 0; }
+    .link-title { font-weight: 700; font-size: 1rem; }
+    .link-desc { font-size: .85rem; color: var(--suave); margin-top: 1px; }
 
-        .section-title::after {
-            content: "";
-            flex: 1;
-            height: 1px;
-            background: #eee;
-            margin-left: 15px;
-        }
+    /* GRUPO COMPACTO */
+    .compact-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .compact-group a { justify-content: center; text-align: center; padding: 14px 8px; font-weight: 700; border-left-width: 1px; border-top: 4px solid var(--violeta); }
+    .compact-group a:hover { border-top-color: var(--luz); }
 
-        .menu-list {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
+    @media (max-width: 480px) {
+        .compact-group { grid-template-columns: 1fr; }
+        .destacado { padding: 18px; gap: 14px; }
+    }
 
-        .menu-list li {
-            margin-bottom: 12px;
-        }
-
-        /* ENLACES CON DESCRIPCIÓN */
-        .menu-list a {
-            display: flex;
-            align-items: center;
-            padding: 16px 20px;
-            background-color: var(--bg-light);
-            color: var(--primary);
-            text-decoration: none;
-            border-radius: 12px;
-            border: 1px solid rgba(26, 115, 232, 0.15);
-            transition: all 0.2s ease;
-        }
-
-        .link-content {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .link-title {
-            font-size: 1.05rem;
-            font-weight: 700;
-        }
-
-        .link-desc {
-            font-size: 0.85rem;
-            font-weight: 400;
-            color: var(--desc-text);
-            margin-top: 2px;
-        }
-
-        .menu-list a:hover {
-            background-color: var(--primary);
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(26, 115, 232, 0.2);
-        }
-
-        .menu-list a:hover .link-title,
-        .menu-list a:hover .link-desc,
-        .menu-list a:hover .emoji {
-            color: var(--white);
-        }
-
-        /* DESTACADO */
-        .btn-featured a {
-            background-color: var(--primary);
-            color: var(--white);
-            border: 2px solid var(--primary-dark);
-            justify-content: center;
-            padding: 20px;
-        }
-        
-        .btn-featured .link-title { font-size: 1.3rem; }
-        .btn-featured .link-desc { color: #d1e3ff; text-align: center; }
-
-        .btn-featured a:hover {
-            background-color: var(--primary-dark);
-        }
-
-        /* GRUPO COMPACTO */
-        .compact-group {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 10px;
-            margin-top: 5px;
-        }
-
-        .compact-group a {
-            padding: 12px 5px;
-            justify-content: center;
-            text-align: center;
-            font-size: 0.9rem;
-            font-weight: 600;
-        }
-
-        /* RESPONSIVE */
-        @media (max-width: 480px) {
-            .container { padding: 15px; }
-            h1 { font-size: 1.5rem; }
-            .compact-group { grid-template-columns: 1fr; }
-            .menu-list a { padding: 14px 16px; }
-        }
-
-        .emoji {
-            margin-right: 15px;
-            font-style: normal;
-            font-size: 1.3rem;
-            min-width: 25px;
-            text-align: center;
-        }
-    </style>
+    @media (prefers-reduced-motion: reduce) { .cabecera::before { animation: none; } .menu-list a, .destacado { transition: none; } }
+</style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>🛠️ Impro Tools</h1>
-            <p class="subtitle">Recursos para actores y docentes</p>
-        </header>
 
-        <ul class="menu-list">
-            <div style="display: none;">
-			<li class="btn-featured">
-                <a href="ImproLunes.html">
-                    <i class="emoji">🚀</i>
-                    <div class="link-content">
-                        <span class="link-title">¡Improvisemos!</span>
-                        <span class="link-desc">Tarjetas de impro para las clases semanales</span>
-                    </div>
-                </a>
-            </li>
-			</div>
+    <div class="cabecera">
+        <h1>🛠️ Impro Tools</h1>
+        <p class="subtitulo">Recursos para actores y docentes</p>
+    </div>
 
-            <div class="section-title">Para dos, tres o cuatro</div>
-            <li><a href="Microvisacion.html"><i class="emoji">🐜</i><div class="link-content"><span class="link-title">Historias Improvisadas</span><span class="link-desc">Lo que hacemos en bares (para cuatro)</span></div></a></li>
-            <li><a href="BasesDeImpro.html"><i class="emoji">🎭</i><div class="link-content"><span class="link-title">Impro para Dos (v1)</span><span class="link-desc">¿Quiénes son? ¿Dónde están? (lugares aburridos o surrealistas) (para dos)</span></div></a></li>
-            <li><a href="BasesDeImpro2.html"><i class="emoji">🎬</i><div class="link-content"><span class="link-title">Impro para Dos (v2)</span><span class="link-desc">5 variantes de quiénes son y dónde están (para dos)</span></div></a></li>
-            <li><a href="DialogoUnico.html"><i class="emoji">💬</i><div class="link-content"><span class="link-title">Diálogo para Dos</span><span class="link-desc">Cuatro frases. Representado de diferentes maneras (para dos o tres)</span></div></a></li>
-            <li><a href="DialogoCircunstanciasDadas.html"><i class="emoji">📝</i><div class="link-content"><span class="link-title">Diálogo Circunstancias</span><span class="link-desc">Diálogo largo. Circunstancias dadas (para dos)</span></div></a></li>
-			<li><a href="10ejercicios.html"><i class="emoji">📚</i><div class="link-content"><span class="link-title">10 Ejercicios de Impro</span><span class="link-desc">Generador 10 ejercicios (para dos, tres, cuatro o grupos)</span></div></a></li>
-			<li><a href="Excusas.html"><i class="emoji">🏃</i><div class="link-content"><span class="link-title">Llego Tarde: Excusas</span><span class="link-desc">Generador de excusas realistas y absurdas (para tres)</span></div></a></li>
-            <li><a href="Pitonisa.html"><i class="emoji">🔮</i><div class="link-content"><span class="link-title">La Pitonisa y el Mimo</span><span class="link-desc">Tres predicciones locas (para tres)</span></div></a></li>
-            <li><a href="SurrealismoParaDos.html"><i class="emoji">🌈</i><div class="link-content"><span class="link-title">Surrealismo para Dos</span><span class="link-desc">Escena surrealista, emoción real (para dos)</span></div></a></li>
-			<li><a href="FrasesYPais.html"><i class="emoji">🌍</i><div class="link-content"><span class="link-title">6 Frases, 1 País, 5 Hechos</span><span class="link-desc">Estructura para creación de una historia</span></div></a></li>
-			<li><a href="CircunstanciasDadas.html"><i class="emoji">🎴</i><div class="link-content"><span class="link-title">6 Tarjetas de Impro con Ciscunstancias Dadas</span><span class="link-desc">Lugar, cuándo, antes, después, emoción (para dos)</span></div></a></li>
-			<li><a href="Noticia.html"><i class="emoji">📰</i><div class="link-content"><span class="link-title">Impro basada en Noticia</span><span class="link-desc">Impros en grupos de dos pensadas a partir de la noticia</span></div></a></li>
-
-
-            
-			<div class="section-title">Para uno</div>
-			<li><a href="Situaciones.html"><i class="emoji">📍</i><div class="link-content"><span class="link-title">Situaciones al Vuelo</span><span class="link-desc">Impro para uno. Situación al vuelo</span></div></a></li>
-
-			<div class="section-title">Para todos</div>
-            <li><a href="Carrera.html"><i class="emoji">⏱️</i><div class="link-content"><span class="link-title">Carrera: 2m > 1m > 30s > 15s</span><span class="link-desc">Juego de compresión temporal de escenas</span></div></a></li>
-			<li><a href="FichasImpro.html"><i class="emoji">📎</i><div class="link-content"><span class="link-title">16 Fichas de Impro para Cinco</span><span class="link-desc">Material descargable y listo para imprimir</span></div></a></li>
-			<li><a href="ReunionDeVecinos.html"><i class="emoji">🎪</i><div class="link-content"><span class="link-title">Reunión de Vecinos</span><span class="link-desc">Material descargable y listo para imprimir</span></div></a></li>
-
-            
-			<div class="section-title">Movimiento y Meditación</div>
-			<li><a href="HistoriaCalmada.html"><i class="emoji">📍</i><div class="link-content"><span class="link-title">Calma 🧘</span><span class="link-desc">Escena calmada</span></div></a></li>
-			<li><a href="EstresInmovil.html"><i class="emoji">📍</i><div class="link-content"><span class="link-title">Inmóvil 🧊</span><span class="link-desc">Escena estresante para hacer quieto</span></div></a></li>
-			<li><a href="HistoriaEstresante.html"><i class="emoji">📍</i><div class="link-content"><span class="link-title">Estrés 🔥</span><span class="link-desc">Escena estresante para activarse</span></div></a></li>
-
-			<div style="display: none;"><li>
-                <div class="compact-group">
-                    <a href="HistoriaCalmada.html">Calma 🧘</a>
-                    <a href="EstresInmovil.html">Inmóvil 🧊</a>
-                    <a href="HistoriaEstresante.html">Estrés 🔥</a>
-                </div>
-            </li>
-			</div>
-			
-			
-
-            <div class="section-title">Docencia y Formación</div>
-            <li><a href="ClaseImproAvanzada.html"><i class="emoji">🎓</i><div class="link-content"><span class="link-title">Clase Impro Entera para el Lunes</span><span class="link-desc">Planificación de una clase entera</span></div></a></li>
-			<li><a href="ImproLunes.html"><i class="emoji">🎓</i><div class="link-content"><span class="link-title">Clase Impro Entera para Cualquier Grupo de la Ballena</span><span class="link-desc">Planificación de una clase entera</span></div></a></li>
-			<li><a href="ImproCuadrosPro.html"><i class="emoji">🎓</i><div class="link-content"><span class="link-title">Clase Impro basada en la obra Cuadros de Humor con Fondo Blanco</span><span class="link-desc">Planificación de una clase entera</span></div></a></li>
-			
-			<div class="section-title">ImproLab60</div>
-            <li><a href="Improlab60.html"><i class="emoji">🧪</i><div class="link-content"><span class="link-title">ImproLab60</span><span class="link-desc">Laboratorio de impro para los que ya tienen camiseta</span></div></a></li>
-            <li><a href="ImproLunes60.html"><i class="emoji">🧪</i><div class="link-content"><span class="link-title">ImproLunes60</span><span class="link-desc">Laboratorio de impro para el grupo de los lunes</span></div></a></li>
-
-            <div class="section-title">Herramientas y Búsqueda</div>
-            <li><a href="Nube.html"><i class="emoji">🌀</i><div class="link-content"><span class="link-title">Nube de Expresiones</span><span class="link-desc">Expresiones para completar impros</span></div></a></li>
-            <li><a href="Palabra.html"><i class="emoji">🌈</i><div class="link-content"><span class="link-title">Palabras al Azar</span><span class="link-desc">Palabras sueltas para inspirarte</span></div></a></li>
-			<li><a href="ImproTitulos.html"><i class="emoji">🎬</i><div class="link-content"><span class="link-title">5 Títulos para una Impro</span><span class="link-desc">Sugerencias para nombrar tus escenas</span></div></a></li>
-            <li><a href="Monologos.html"><i class="emoji">👤</i><div class="link-content"><span class="link-title">Buscador de Monólogos</span><span class="link-desc">Encuentra el texto perfecto para ti</span></div></a></li>
-            <li><a href="BuscaObras.html"><i class="emoji">📖</i><div class="link-content"><span class="link-title">Buscador de Obras</span><span class="link-desc">Base de datos de textos teatrales</span></div></a></li>
-            <li><a href="ContadorNew.html"><i class="emoji">🔢</i><div class="link-content"><span class="link-title">Contador de Público</span><span class="link-desc">Herramienta técnica para taquilla</span></div></a></li>
-            
-            <li class="btn-featured" style="margin-top: 20px;">
-                <a href="index2.html">
-                    <i class="emoji">🚀</i>
-                    <div class="link-content">
-                        <span class="link-title">Otras cosas</span>
-                        <span class="link-desc">Explora el resto del archivo</span>
-                    </div>
-                </a>
-            </li>
-            
-            <div id="repo-iconos" style="display: none;">
-                🔬 🗺️ 🎞️ ✂️ 🤸 🖨️ 🎲 🃏 🌀 ⚡ 👺 💔 🕵️ 👽 🔊 ⏲️ 💡 🧱 🔮 ✨ 💀 
-                🎭 🎬 🚀 📍 💬 📝 📚 🏃 🔮 🌈 🧘 🧊 🔥 ⏱️ 🌍 📎 🎴 🎓 🏫 🧪 
-                📰 👤 📖 🔡 🔢 🧬 🌪️ 🏹 🚪 🕯️ 👣 🗝️ 📣 🎭 🎪 🎬 🛸 🧪 🧬 🌑 
-                🌋 🧩 🧱 💣 🎈 🧬 🧿
+    <main>
+        <a class="destacado" href="https://raulgri7.github.io/impro/ImproLunes.html">
+            <i class="emoji">🚀</i>
+            <div class="link-content">
+                <span class="link-title">¡Improvisemos!</span>
+                <span class="link-desc">Tarjetas de impro para las clases semanales</span>
             </div>
+        </a>
+
+        <div class="section-title">Para dos, tres o cuatro</div>
+        <ul class="menu-list">
+            <li><a href="https://raulgri7.github.io/impro/Microvisacion.html"><i class="emoji">🐜</i><div class="link-content"><span class="link-title">Historias Improvisadas</span><span class="link-desc">Lo que hacemos en bares (para cuatro)</span></div></a></li>
+            <li><a href="https://raulgri7.github.io/impro/BasesDeImpro.html"><i class="emoji">🎭</i><div class="link-content"><span class="link-title">Impro para Dos (v1)</span><span class="link-desc">¿Quiénes son? ¿Dónde están? (lugares aburridos o surrealistas) (para dos)</span></div></a></li>
+            <li><a href="https://raulgri7.github.io/impro/BasesDeImpro2.html"><i class="emoji">🎬</i><div class="link-content"><span class="link-title">Impro para Dos (v2)</span><span class="link-desc">5 variantes de quiénes son y dónde están (para dos)</span></div></a></li>
+            <li><a href="https://raulgri7.github.io/impro/DialogoUnico.html"><i class="emoji">💬</i><div class="link-content"><span class="link-title">Diálogo para Dos</span><span class="link-desc">Cuatro frases. Representado de diferentes maneras (para dos o tres)</span></div></a></li>
+            <li><a href="https://raulgri7.github.io/impro/DialogoCircunstanciasDadas.html"><i class="emoji">📝</i><div class="link-content"><span class="link-title">Diálogo Circunstancias</span><span class="link-desc">Diálogo largo. Circunstancias dadas (para dos)</span></div></a></li>
+            <li><a href="https://raulgri7.github.io/impro/10ejercicios.html"><i class="emoji">📚</i><div class="link-content"><span class="link-title">10 Ejercicios de Impro</span><span class="link-desc">Generador 10 ejercicios (para dos, tres, cuatro o grupos)</span></div></a></li>
+            <li><a href="https://raulgri7.github.io/impro/Excusas.html"><i class="emoji">🏃</i><div class="link-content"><span class="link-title">Llego Tarde: Excusas</span><span class="link-desc">Generador de excusas realistas y absurdas (para tres)</span></div></a></li>
+            <li><a href="https://raulgri7.github.io/impro/Pitonisa.html"><i class="emoji">🔮</i><div class="link-content"><span class="link-title">La Pitonisa y el Mimo</span><span class="link-desc">Tres predicciones locas (para tres)</span></div></a></li>
+            <li><a href="https://raulgri7.github.io/impro/SurrealismoParaDos.html"><i class="emoji">🌈</i><div class="link-content"><span class="link-title">Surrealismo para Dos</span><span class="link-desc">Escena surrealista, emoción real (para dos)</span></div></a></li>
+            <li><a href="https://raulgri7.github.io/impro/FrasesYPais.html"><i class="emoji">🌍</i><div class="link-content"><span class="link-title">6 Frases, 1 País, 5 Hechos</span><span class="link-desc">Estructura para creación de una historia</span></div></a></li>
+            <li><a href="https://raulgri7.github.io/impro/CircunstanciasDadas.html"><i class="emoji">🎴</i><div class="link-content"><span class="link-title">6 Tarjetas de Impro con Circunstancias Dadas</span><span class="link-desc">Lugar, cuándo, antes, después, emoción (para dos)</span></div></a></li>
+            <li><a href="https://raulgri7.github.io/impro/Noticia.html"><i class="emoji">📰</i><div class="link-content"><span class="link-title">Impro basada en Noticia</span><span class="link-desc">Impros en grupos de dos pensadas a partir de la noticia</span></div></a></li>
         </ul>
-    </div>
-</body>
-</html>
-			
-			<div id="repo-iconos" style="display: none;">
-				🔬 🗺️ 🎞️ ✂️ 🤸 🖨️ 🎲 🃏 🌀 ⚡ 👺 💔 🕵️ 👽 🔊 ⏲️ 💡 🧱 🔮 ✨ 💀 
-				🎭 🎬 🚀 📍 💬 📝 📚 🏃 🔮 🌈 🧘 🧊 🔥 ⏱️ 🌍 📎 🎴 🎓 🏫 🧪 
-				📰 👤 📖 🔡 🔢 🧬 🌪️ 🏹 🚪 🕯️ 👣 🗝️ 📣 🎭 🎪 🎬 🛸 🧪 🧬 🌑 
-				🌋 🧩 🧱 💣 🎈 🧬 🧿
-			</div>
-			
-			
+
+        <div class="section-title">Para uno</div>
+        <ul class="menu-list">
+            <li><a href="https://raulgri7.github.io/impro/Situaciones.html"><i class="emoji">📍</i><div class="link-content"><span class="link-title">Situaciones al Vuelo</span><span class="link-desc">Impro para uno. Situación al vuelo</span></div></a></li>
         </ul>
-    </div>
+
+        <div class="section-title">Para todos</div>
+        <ul class="menu-list">
+            <li><a href="https://raulgri7.github.io/impro/Carrera.html"><i class="emoji">⏱️</i><div class="link-content"><span class="link-title">Carrera: 2m &gt; 1m &gt; 30s &gt; 15s</span><span class="link-desc">Juego de compresión temporal de escenas</span></div></a></li>
+            <li><a href="https://raulgri7.github.io/impro/FichasImpro.html"><i class="emoji">📎</i><div class="link-content"><span class="link-title">16 Fichas de Impro para Cinco</span><span class="link-desc">Material descargable y listo para imprimir</span></div></a></li>
+            <li><a href="https://raulgri7.github.io/impro/ReunionDeVecinos.html"><i class="emoji">🎪</i><div class="link-content"><span class="link-title">Reunión de Vecinos</span><span class="link-desc">Material descargable y listo para imprimir</span></div></a></li>
+        </ul>
+
+        <div class="section-title">Movimiento y Meditación</div>
+        <div class="compact-group">
+            <a href="https://raulgri7.github.io/impro/HistoriaCalmada.html">Calma 🧘</a>
+            <a href="https://raulgri7.github.io/impro/EstresInmovil.html">Inmóvil 🧊</a>
+            <a href="https://raulgri7.github.io/impro/HistoriaEstresante.html">Estrés 🔥</a>
+        </div>
+
+        <div class="section-title">Docencia y Formación</div>
+        <ul class="menu-list">
+            <li><a href="https://raulgri7.github.io/impro/ClaseImproAvanzada.html"><i class="emoji">🎓</i><div class="link-content"><span class="link-title">Clase Impro Entera para el Lunes</span><span class="link-desc">Planificación de una clase entera</span></div></a></li>
+            <li><a href="https://raulgri7.github.io/impro/ImproLunes.html"><i class="emoji">🎓</i><div class="link-content"><span class="link-title">Clase Impro Entera para Cualquier Grupo de la Ballena</span><span class="link-desc">Planificación de una clase entera</span></div></a></li>
+            <li><a href="https://raulgri7.github.io/impro/ImproCuadrosPro.html"><i class="emoji">🎓</i><div class="link-content"><span class="link-title">Clase Impro basada en la obra Cuadros de Humor con Fondo Blanco</span><span class="link-desc">Planificación de una clase entera</span></div></a></li>
+        </ul>
+
+        <div class="section-title">ImproLab60</div>
+        <ul class="menu-list">
+            <li><a href="https://raulgri7.github.io/impro/Improlab60.html"><i class="emoji">🧪</i><div class="link-content"><span class="link-title">ImproLab60</span><span class="link-desc">Laboratorio de impro para los que ya tienen camiseta</span></div></a></li>
+            <li><a href="https://raulgri7.github.io/impro/ImproLunes60.html"><i class="emoji">🧪</i><div class="link-content"><span class="link-title">ImproLunes60</span><span class="link-desc">Laboratorio de impro para el grupo de los lunes</span></div></a></li>
+        </ul>
+
+        <div class="section-title">Herramientas y Búsqueda</div>
+        <ul class="menu-list">
+            <li><a href="https://raulgri7.github.io/impro/Nube.html"><i class="emoji">🌀</i><div class="link-content"><span class="link-title">Nube de Expresiones</span><span class="link-desc">Expresiones para completar impros</span></div></a></li>
+            <li><a href="https://raulgri7.github.io/impro/Palabra.html"><i class="emoji">🌈</i><div class="link-content"><span class="link-title">Palabras al Azar</span><span class="link-desc">Palabras sueltas para inspirarte</span></div></a></li>
+            <li><a href="https://raulgri7.github.io/impro/ImproTitulos.html"><i class="emoji">🎬</i><div class="link-content"><span class="link-title">5 Títulos para una Impro</span><span class="link-desc">Sugerencias para nombrar tus escenas</span></div></a></li>
+            <li><a href="https://raulgri7.github.io/impro/Monologos.html"><i class="emoji">👤</i><div class="link-content"><span class="link-title">Buscador de Monólogos</span><span class="link-desc">Encuentra el texto perfecto para ti</span></div></a></li>
+            <li><a href="https://raulgri7.github.io/impro/BuscaObras.html"><i class="emoji">📖</i><div class="link-content"><span class="link-title">Buscador de Obras</span><span class="link-desc">Base de datos de textos teatrales</span></div></a></li>
+            <li><a href="https://raulgri7.github.io/impro/ContadorNew.html"><i class="emoji">🔢</i><div class="link-content"><span class="link-title">Contador de Público</span><span class="link-desc">Herramienta técnica para taquilla</span></div></a></li>
+        </ul>
+
+        <a class="destacado" href="https://raulgri7.github.io/impro/index2.html" style="margin-top: 36px;">
+            <i class="emoji">🚀</i>
+            <div class="link-content">
+                <span class="link-title">Otras cosas</span>
+                <span class="link-desc">Explora el resto del archivo</span>
+            </div>
+        </a>
+    </main>
+
 </body>
 </html>

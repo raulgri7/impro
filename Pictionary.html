@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Pictionary Express ✏️</title>
+    <link rel="stylesheet" href="impro-theme.css">
     <style>
         * {
             box-sizing: border-box;
@@ -13,8 +14,8 @@
         }
 
         body {
-            font-family: system-ui, -apple-system, sans-serif;
-            background-color: #121212;
+            font-family: var(--texto);
+            background-color: #1b1f3b;
             color: #ffffff;
             min-height: 100vh;
             min-height: 100svh;
@@ -37,7 +38,7 @@
         }
 
         .card {
-            background: #1e1e1e;
+            background: #242850;
             border: 2px solid #333;
             border-radius: 16px;
             padding: 20px;
@@ -52,7 +53,7 @@
         }
 
         .btn {
-            background: #2a2a2a;
+            background: #2f3461;
             color: #fff;
             border: 2px solid #444;
             padding: 12px 20px;
@@ -72,7 +73,7 @@
 
         .btn-primary {
             background: #ffffff;
-            color: #121212;
+            color: #1b1f3b;
             border: none;
         }
 
@@ -125,7 +126,7 @@
             justify-content: space-around;
             align-items: center;
             width: 100%;
-            background: #1e1e1e;
+            background: #242850;
             padding: 8px 10px;
             border-radius: 12px;
             border: 1px solid #333;
@@ -146,7 +147,7 @@
             font-size: 0.85rem;
             color: #fff;
             flex-shrink: 0;
-            background-color: #2a2a2a;
+            background-color: #2f3461;
         }
 
         .round-btn:active {
@@ -431,5 +432,7 @@
             elemento.classList.add('active');
         }
     </script>
+
+    <div class="it-pie" style="padding:20px 0 28px;"><a href="index2.html" style="color:#c9cbe8;border:2px solid #3a3f6b;text-decoration:none;font-weight:700;padding:8px 18px;border-radius:999px;">← Volver al menú</a></div>
 </body>
 </html>

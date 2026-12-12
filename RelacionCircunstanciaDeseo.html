@@ -3,193 +3,102 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ImproLAB 60 - Relación + Circunstancia + Deseo</title>
+    <title>Impro - Relación + Circunstancia + Deseo</title>
+    <link rel="stylesheet" href="impro-theme.css">
     <style>
         :root {
-            --color-lila-principal: #6c5ce7;
-            --color-lila-oscuro: #483d8b;
-            --color-fondo-claro: #f5f5f5;
-            --color-texto-claro: #ffffff;
-            --color-texto-oscuro: #333333;
-            --color-comun: #f3f0ff;
-            --color-rol-a: #e3f2fd;
-            --color-rol-b: #e8f5e9;
+            --rol-a: #2f6fd6;
+            --rol-a-bg: #e7efff;
+            --rol-b: #14937f;
+            --rol-b-bg: #dff6f1;
         }
 
-        body { 
-            font-family: 'Segoe UI', Arial, sans-serif; 
-            padding: 20px; 
-            max-width: 750px; 
-            margin: 0 auto; 
-            background-color: var(--color-fondo-claro); 
-            color: var(--color-texto-oscuro);
-        }
-
-        h1 { 
-            color: var(--color-lila-oscuro); 
-            text-align: center; 
-            border-bottom: 3px double var(--color-lila-principal); 
-            padding-bottom: 10px; 
-            font-size: 1.8em;
-        }
+        .it-main { max-width: 760px; }
 
         #temperature-control {
-            margin-bottom: 20px; 
-            padding: 15px; 
-            border: 1px solid #ddd;
-            border-radius: 12px; 
-            background-color: #fff;
+            background: white; border-radius: 18px; border-top: 6px solid var(--violeta);
+            box-shadow: 0 18px 50px rgba(27,31,59,.14); padding: 20px 22px; margin: -28px auto 0; position: relative; z-index: 2;
+            max-width: 760px;
         }
+        #temperature-control label { display: block; font-family: var(--display); font-weight: 800; font-size: 1.05rem; margin-bottom: 10px; }
+        input[type="range"] { width: 100%; cursor: pointer; accent-color: var(--violeta); }
+        #temperature-control .escala { display: flex; justify-content: space-between; font-size: .82rem; margin-top: 8px; color: var(--suave); }
 
-        input[type="range"] { 
-            width: 100%; 
-            cursor: pointer; 
-            accent-color: var(--color-lila-principal); 
-        }
+        .acciones-container { display: flex; flex-direction: column; gap: 12px; margin: 26px auto 0; max-width: 760px; }
 
-        .acciones-container {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-            margin-bottom: 25px;
+        .btn-principal {
+            display: block; width: 100%; padding: 16px; background: var(--violeta); color: white; border: none;
+            border-radius: 999px; cursor: pointer; font-family: var(--display); font-weight: 800; font-size: 1.05rem;
+            text-transform: uppercase; letter-spacing: .03em; box-shadow: 0 4px 0 #4a30c4; transition: transform .15s, background .2s;
         }
+        .btn-principal:hover:not(:disabled) { background: #7e61f5; transform: translateY(-2px); }
+        .btn-principal:active:not(:disabled) { transform: translateY(2px); }
+        .btn-principal:focus-visible { outline: 3px solid var(--luz); outline-offset: 3px; }
+        .btn-principal:disabled { background: #b9b7d6; box-shadow: none; cursor: not-allowed; }
 
-        .btn-principal { 
-            display: block; 
-            width: 100%; 
-            padding: 16px; 
-            background-color: var(--color-lila-principal); 
-            color: white; 
-            border: none; 
-            border-radius: 8px; 
-            cursor: pointer; 
-            font-size: 1.1em; 
-            font-weight: bold; 
-            text-transform: uppercase;
-            box-shadow: 0 4px 0 var(--color-lila-oscuro); 
-            transition: all 0.2s; 
-        }
+        .btn-paso-siguiente { background: var(--menta); box-shadow: 0 4px 0 #148a72; display: none; }
+        .btn-paso-siguiente:hover:not(:disabled) { background: #2fd0ae; }
 
-        .btn-principal:hover:not(:disabled) { 
-            background-color: var(--color-lila-oscuro); 
-            transform: translateY(-2px); 
-        }
-        
-        .btn-principal:disabled { 
-            background-color: #ccc; 
-            box-shadow: none; 
-            cursor: not-allowed; 
-        }
-
-        .btn-paso-siguiente {
-            background-color: #00897b;
-            box-shadow: 0 4px 0 #004d40;
-            display: none; /* Se activa progresivamente */
-        }
-        .btn-paso-siguiente:hover:not(:disabled) {
-            background-color: #004d40;
-        }
-
-        #resultado { 
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
+        #resultado { display: flex; flex-direction: column; gap: 18px; max-width: 760px; margin: 26px auto 0; }
 
         .card {
-            border-radius: 15px; 
-            padding: 22px; 
-            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-            display: none; /* Se ocultan hasta que toque revelarlos */
-            animation: fadeIn 0.4s ease-in-out;
+            border-radius: 18px; padding: 24px; box-shadow: 0 8px 24px rgba(27,31,59,.08);
+            display: none; animation: fadeIn .4s ease-in-out; background: white; border: 1px solid var(--linea);
         }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+        .card-comun { background: var(--papel); border-left: 6px solid var(--violeta); }
+        .card-a { background: var(--rol-a-bg); border-left: 6px solid var(--rol-a); }
+        .card-b { background: var(--rol-b-bg); border-left: 6px solid var(--rol-b); }
 
-        .card-comun {
-            background-color: var(--color-comun);
-            border: 2px solid var(--color-lila-principal);
+        .label-top {
+            display: inline-block; color: white; padding: 5px 14px; border-radius: 999px; font-size: .75rem;
+            font-weight: 800; margin-bottom: 14px; text-transform: uppercase; letter-spacing: .05em; font-family: var(--texto);
         }
+        .bg-lila { background: var(--violeta); }
+        .bg-azul { background: var(--rol-a); }
+        .bg-verde { background: var(--rol-b); }
 
-        .card-a {
-            background-color: var(--color-rol-a);
-            border: 2px solid #1976d2;
-        }
+        .item-info { margin-bottom: 12px; font-size: 1.08rem; line-height: 1.5; color: var(--tinta); }
+        .item-info strong { color: var(--suave); font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; display: block; margin-bottom: 2px; }
 
-        .card-b {
-            background-color: var(--color-rol-b);
-            border: 2px solid #388e3c;
-        }
+        .cargando { display: block; text-align: center; color: var(--violeta); font-weight: 700; padding: 20px; font-style: italic; }
 
-        .label-top { 
-            display: inline-block; 
-            color: white;
-            padding: 4px 12px; 
-            border-radius: 6px; 
-            font-size: 0.8em; 
-            font-weight: bold; 
-            margin-bottom: 12px; 
-            text-transform: uppercase; 
-        }
-
-        .bg-lila { background-color: var(--color-lila-principal); }
-        .bg-azul { background-color: #1976d2; }
-        .bg-verde { background-color: #388e3c; }
-
-        .item-info {
-            margin-bottom: 12px;
-            font-size: 1.1em;
-            line-height: 1.4;
-        }
-        
-        .item-info strong {
-            color: #222;
-        }
-
-        .cargando { 
-            display: block; 
-            text-align: center; 
-            color: var(--color-lila-oscuro); 
-            font-weight: bold; 
-            padding: 20px; 
-            font-style: italic;
-        }
-
-        .footer-menu {
-            text-align: center; 
-            margin-top: 40px;
-        }
+        .it-pie { margin-top: 24px; }
+        .it-pie a { color: var(--noche); border-color: var(--noche); }
+        .it-pie a:hover { background: var(--noche); color: white; }
     </style>
 </head>
 <body>
 
-    <h1>Relación + Circunstancia + Deseo 🎭</h1>
+    <div class="it-cabecera">
+        <h1>🎭 Relación + Circunstancia + Deseo</h1>
+        <p class="it-subtitulo">Tres capas de información para construir una escena con dos personajes</p>
+    </div>
 
     <div id="temperature-control">
-        <label style="font-weight: bold; display: block; margin-bottom: 10px;">Creatividad de la IA:</label>
+        <label for="temp-slider">Creatividad de la IA:</label>
         <input type="range" id="temp-slider" min="0.3" max="1.0" step="0.1" value="0.7">
-        <div style="display: flex; justify-content: space-between; font-size: 0.8em; margin-top: 8px; color: #666;">
-            <span>Estandar</span>
+        <div class="escala">
+            <span>Estándar</span>
             <span>Equilibrado</span>
             <span>Creativo</span>
         </div>
     </div>
 
     <div class="acciones-container">
-        <button id="btn-comun" class="btn-principal" onclick="generarInformacionComun()">1. Revelar Información Común</button>
-        <button id="btn-a" class="btn-principal btn-paso-siguiente" onclick="revelarObjetivoA()">2. Revelar Objetivo de A</button>
-        <button id="btn-b" class="btn-principal btn-paso-siguiente" onclick="revelarObjetivoB()">3. Revelar Objetivo de B</button>
+        <button id="btn-comun" class="btn-principal" onclick="generarInformacionComun()">1. Revelar información común</button>
+        <button id="btn-a" class="btn-principal btn-paso-siguiente" onclick="revelarObjetivoA()">2. Revelar objetivo de A</button>
+        <button id="btn-b" class="btn-principal btn-paso-siguiente" onclick="revelarObjetivoB()">3. Revelar objetivo de B</button>
     </div>
 
+    <div class="it-main" style="padding-top:0;">
     <div id="resultado">
         <!-- TARJETA 1: COMÚN -->
         <div id="card-comun" class="card card-comun">
-            <div class="label-top bg-lila">Información Común (Ambas)</div>
-            <div class="item-info"><strong>Relación:</strong> <span id="txt-relacion">--</span></div>
-            <div class="item-info"><strong>Circunstancia:</strong> <span id="txt-circunstancia">--</span></div>
+            <div class="label-top bg-lila">Información común (ambas)</div>
+            <div class="item-info"><strong>Relación</strong> <span id="txt-relacion">--</span></div>
+            <div class="item-info"><strong>Circunstancia</strong> <span id="txt-circunstancia">--</span></div>
         </div>
 
         <!-- TARJETA 2: OBJETIVO A -->
@@ -203,6 +112,7 @@
             <div class="label-top bg-verde">Solo para B</div>
             <div class="item-info" style="font-size: 1.2em; font-weight: 500;" id="txt-obj-b">--</div>
         </div>
+    </div>
     </div>
 
     <script>
@@ -333,11 +243,8 @@ Responde ÚNICAMENTE con la frase del objetivo de B, sin saludos ni explicacione
         }
     </script>
 
-    <div class="footer-menu">
-        <a href="index.html" style="text-decoration: none; color: var(--color-lila-oscuro); border-bottom: 1px solid var(--color-lila-principal); font-weight: bold;">
-            &larr; Volver al Menú Principal
-        </a>
+    <div class="it-pie">
+        <a href="index.html">← Volver al menú principal</a>
     </div>
-
 </body>
 </html>

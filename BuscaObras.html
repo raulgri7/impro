@@ -3,60 +3,68 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Buscador de Obras de Teatro Contempor&aacute;neas</title>
+    <title>Buscador de Obras de Teatro Contemporáneas</title>
+    <link rel="stylesheet" href="impro-theme.css">
     <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; background-color: #f0f2f5; color: #333; }
-        .container { max-width: 900px; margin: auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,0.1); }
-        h1 { color: #1a73e8; text-align: center; margin-bottom: 25px; }
-        .input-group { margin-bottom: 20px; display: flex; gap: 20px; align-items: flex-end; }
-        .input-group > div { flex-grow: 1; }
-        label { display: block; margin-bottom: 5px; font-weight: bold; color: #555; }
-        select, input[type="number"] { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; }
-        .checkbox-group { display: flex; align-items: center; margin-top: 10px; }
-        .checkbox-group input[type="checkbox"] { width: auto; margin-right: 10px; transform: scale(1.2); }
-        .checkbox-group label { margin-bottom: 0; font-weight: normal; }
+        .it-main { max-width: 760px; }
+        .it-panel { flex-direction: column; align-items: stretch; max-width: 600px; }
+        .input-group { display: flex; gap: 16px; align-items: flex-end; flex-wrap: wrap; width: 100%; }
+        .input-group > div { flex: 1 1 160px; text-align: left; }
+        .input-group label { display: block; margin-bottom: 6px; font-weight: 700; }
+        #searchButton { flex-shrink: 0; }
 
-        button { padding: 12px 25px; background-color: #34a853; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 17px; font-weight: bold; transition: background-color 0.3s, transform 0.1s; }
-        button:hover { background-color: #1e8e3e; transform: translateY(-1px); }
-        button:disabled { background-color: #a1c6a7; cursor: not-allowed; }
-        #loading { text-align: center; color: #fbbc05; margin-top: 20px; font-weight: bold; display: none; }
-        .results-section { margin-top: 30px; padding: 25px; border: 1px solid #ddd; border-radius: 10px; background-color: #f7f7f7; box-shadow: inset 0 1px 3px rgba(0,0,0,0.05); }
-        .results-section h2 { color: #4285f4; border-bottom: 2px solid #4285f4; padding-bottom: 8px; margin-top: 0; }
-        .work-item { border-left: 5px solid #ffbb00; padding-left: 15px; margin-bottom: 15px; }
-        .work-item h3 { margin: 0 0 5px 0; color: #3c7f0d; }
-        .work-item p { margin: 0; font-style: italic; }
-        .error-message { color: white; background-color: #dc3545; padding: 15px; border-radius: 8px; margin-top: 20px; font-weight: bold; }
+        .checkbox-group { display: flex; align-items: center; gap: 10px; margin-top: 4px; width: 100%; }
+        .checkbox-group input[type="checkbox"] { width: auto; transform: scale(1.2); accent-color: var(--violeta); }
+        .checkbox-group label { font-weight: 500; }
+
+        #loading { text-align: center; color: var(--violeta); margin-top: 18px; font-weight: 700; display: none; }
+
+        .results-section { margin-top: 24px; }
+        .results-section h2 { color: var(--violeta); border-bottom: 2px solid var(--linea); padding-bottom: 8px; margin-top: 0; font-size: 1.2rem; }
+        .work-item {
+            border-left: 5px solid var(--luz); padding: 14px 16px; margin-bottom: 12px;
+            background: white; border-radius: 0 10px 10px 0; box-shadow: 0 4px 14px rgba(27,31,59,.05);
+        }
+        .work-item h3 { margin: 0 0 5px; color: var(--violeta); font-family: var(--display); }
+        .work-item p { margin: 0; font-style: italic; color: var(--suave); }
     </style>
 </head>
 <body>
-<div class="container">
-    <h1>📚 Buscador de Obras de Teatro Contempor&aacute;neas</h1>
 
-    <div class="input-group">
-        <div>
-            <label for="genre">G&eacute;nero de la Obra:</label>
-            <select id="genre">
-                <option value="Drama">Drama</option>
-                <option value="Comedia">Comedia</option>
-                <option value="Tragedia">Tragedia</option>
-                <option value="Libre (cualquier g&eacute;nero)" selected>Libre</option>
-            </select>
-        </div>
-        <div>
-            <label for="characters">N&ordm; de Personajes (min):</label>
-            <input type="number" id="characters" value="2" min="1" required>
-        </div>
-        <button id="searchButton" onclick="buscarObras()">Buscar Obras</button>
+    <div class="it-cabecera">
+        <h1>📚 Buscador de Obras de Teatro</h1>
+        <p class="it-subtitulo">Obras contemporáneas en prosa según lo que necesites</p>
     </div>
 
-    <div class="checkbox-group">
-        <input type="checkbox" id="extraLanguages">
-        <label for="extraLanguages">Incluir obras en Ingl&eacute;s, Franc&eacute;s, Catal&aacute;n e Italiano</label>
+    <div class="it-panel">
+        <div class="input-group">
+            <div>
+                <label for="genre">Género de la obra:</label>
+                <select id="genre">
+                    <option value="Drama">Drama</option>
+                    <option value="Comedia">Comedia</option>
+                    <option value="Tragedia">Tragedia</option>
+                    <option value="Libre (cualquier género)" selected>Libre</option>
+                </select>
+            </div>
+            <div>
+                <label for="characters">Nº de personajes (min):</label>
+                <input type="number" id="characters" value="2" min="1" required>
+            </div>
+            <button id="searchButton" onclick="buscarObras()">Buscar obras</button>
+        </div>
+
+        <div class="checkbox-group">
+            <input type="checkbox" id="extraLanguages">
+            <label for="extraLanguages">Incluir obras en inglés, francés, catalán e italiano</label>
+        </div>
+
+        <div id="loading">... Buscando obras contemporáneas. Un momento, por favor...</div>
     </div>
 
-    <div id="loading">... Buscando obras contempor&aacute;neas. Un momento, por favor...</div>
-    <div id="results"></div>
-</div>
+    <div class="it-main">
+        <div id="results"></div>
+    </div>
 
 <script>
 // URL de tu Worker en Cloudflare (Seguro)
@@ -110,9 +118,9 @@ async function buscarObras() {
         displayResults(obrasData.obras);
 
     } catch (error) {
-        resultsDiv.innerHTML = `<div class="error-message">
-            <strong>Error:</strong> No se pudieron obtener las obras.<br>
-            Detalle: ${error.message}
+        resultsDiv.innerHTML = `<div class="it-error">
+            No se pudieron obtener las obras.
+            <small>${error.message}</small>
         </div>`;
     } finally {
         loadingDiv.style.display = 'none';
@@ -127,7 +135,7 @@ function displayResults(obras) {
         return;
     }
 
-    let html = '<div class="results-section"><h2>Obras Encontradas:</h2>';
+    let html = '<div class="results-section"><h2>Obras encontradas:</h2>';
     obras.forEach(obra => {
         html += `
             <div class="work-item">
@@ -140,10 +148,8 @@ function displayResults(obras) {
 }
 </script>
 
-<div style="text-align: center; margin-top: 20px; padding-bottom: 20px;">
-    <a href="index.html" style="text-decoration: none; color: #5f6368; font-weight: bold; padding: 10px 20px; border: 1px solid #ccc; border-radius: 5px;">
-        &larr; Volver al Men&uacute; Principal
-    </a>
+<div class="it-pie">
+    <a href="index.html">← Volver al menú principal</a>
 </div>
 
 </body>
