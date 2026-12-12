@@ -230,6 +230,16 @@ function sortearParticipantes(num) {
     return { participantes, poolSorteable };
 }
 
+function elegirPersonajesOffline(cantidad) {
+    let disponibles = [...personajes];
+    const elegidos = [];
+    for (let i = 0; i < cantidad && disponibles.length > 0; i++) {
+        const idx = Math.floor(Math.random() * disponibles.length);
+        elegidos.push(disponibles.splice(idx, 1)[0]);
+    }
+    return elegidos.join(", ");
+}
+
 // ====================================================================================
 // 4. GENERACIÓN DE IDEAS (Offline/Online)
 // ====================================================================================
@@ -263,25 +273,12 @@ function generarOffline() {
     const objetoRaro = azar(objetosRaros);
     const formato = azar(formatos);
     const sentimiento = azar(sentimientos);
-    
-    let personajePrincipal = azar(personajes);
-    let personajesExtras = [];
-    let personajesDisponibles = [...personajes].filter(p => p !== personajePrincipal); 
-    const numPersonajesAdicionales = participantes.length > 1 ? participantes.length - 1 : 0;
-    
-    for (let i = 0; i < numPersonajesAdicionales; i++) {
-        const idx = Math.floor(Math.random() * personajesDisponibles.length);
-        personajesExtras.push(personajesDisponibles.splice(idx, 1)[0]); 
-    }
-    let personajeResultado = personajePrincipal;
-    if (personajesExtras.length > 0) {
-        personajeResultado += ` (${personajesExtras.join(", ")})`;
-    }
+    const personajeResultado = elegirPersonajesOffline(participantes.length);
 
     mostrarResultado(participantes, lugar, personajeResultado, objeto, objetoRaro, formato, sentimiento, false);
 }
 
-// --- CAMBIO AQUÍ: CONEXIÓN AL WORKER ---
+// --- CAMBIO AQUÍ: CONEXIÓN AL WORKER CON TODOS LOS PERSONAJES ---
 async function generarOnline() {
     document.getElementById("resultado").innerHTML = '<span class="cargando">Conectando con la IA...</span>';
     
@@ -290,9 +287,14 @@ async function generarOnline() {
     const { participantes, poolSorteable } = sortearParticipantes(num);
     alumnosRestantes = poolSorteable; 
     poblarSelect();
-    
+
+    const nPers = participantes.length;
+    const instruccionPersonajes = nPers === 1
+        ? "1 personaje"
+        : `${nPers} personajes distintos separados por comas (nombra exactamente los ${nPers} personajes uno por uno, NO pongas 'y otros más')`;
+
     // Prompt estricto para el parseo por ";"
-    const prompt = "Actúa como un generador de teatro de improvisación. Tu respuesta debe ser EXCLUSIVAMENTE 6 elementos separados por punto y coma (;) sin numeración ni texto adicional. FORMATO: Lugar;Personaje;Objeto;Objeto Raro;Género/Formato;Sentimiento.";
+    const prompt = `Actúa como un generador de teatro de improvisación. Tu respuesta debe ser EXCLUSIVAMENTE 6 elementos separados por punto y coma (;) sin numeración, sin saltos de línea ni texto adicional. FORMATO: Lugar;${instruccionPersonajes};Objeto;Objeto Raro;Género/Formato;Sentimiento.`;
 
     try {
         const response = await fetch(WORKER_URL, {
@@ -314,12 +316,7 @@ async function generarOnline() {
              throw new Error("Formato de IA incorrecto.");
         }
         
-        const [lugar, personajePrincipal, objeto, objetoRaro, formato, sentimiento] = elementos;
-
-        let personajeResultado = personajePrincipal; 
-        if (participantes.length > 1) {
-             personajeResultado += ` (y ${participantes.length - 1} más)`;
-        }
+        const [lugar, personajeResultado, objeto, objetoRaro, formato, sentimiento] = elementos;
 
         mostrarResultado(participantes, lugar, personajeResultado, objeto, objetoRaro, formato, sentimiento, true); 
 
@@ -347,12 +344,14 @@ function mostrarResultado(participantes, lugar, personajeResultado, objeto, obje
     const btn = (categoria) => 
         `<button class="regenerate-btn" onclick="regenerarCategoria('${categoria}')" title="Regenerar Offline">🔄</button>`;
 
+    const etiquetaPersonaje = participantes.length > 1 ? '👤 Personajes: ' : '👤 Personaje: ';
+
     document.getElementById("resultado").innerHTML = `
         <div id="resultado-content">
           <p><span class="category">CLASE:</span> ${selectClase.value} ${modeMessage}</p>
           <p><span class="category">👥 Participantes: </span> ${participantes.join(", ")}</p>
           <p id="lugar">${btn('lugar')}<span class="category">🌍 Lugar: </span> ${lugar}</p>
-          <p id="personaje">${btn('personaje')}<span class="category">👤 Personaje: </span> ${personajeResultado}</p>
+          <p id="personaje">${btn('personaje')}<span class="category">${etiquetaPersonaje}</span> ${personajeResultado}</p>
           <p id="objeto">${btn('objeto')}<span class="category">📦 Objeto: </span> ${objeto}</p>
           <p id="objetoRaro">${btn('objetoRaro')}<span class="category">✨ Objeto raro: </span> ${objetoRaro}</p>
           <p id="formato">${btn('formato')}<span class="category">🎬 Formato: </span> ${formato}</p>
@@ -386,8 +385,8 @@ function regenerarCategoria(categoria) {
         if (!participantesParrafo) return; 
         const participantesTexto = participantesParrafo.textContent.split(':').pop().trim().replace(/\s*\(.*\)$/, '');
         const numParticipantes = participantesTexto ? participantesTexto.split(',').length : 1;
-        let personajePrincipal = azar(personajes);
-        nuevoValor = personajePrincipal + (numParticipantes > 1 ? ` (y ${numParticipantes - 1} más)` : "");
+        prefijo = numParticipantes > 1 ? '👤 Personajes:' : '👤 Personaje:';
+        nuevoValor = elegirPersonajesOffline(numParticipantes);
     } else {
         nuevoValor = azar(lista);
     }
