@@ -278,7 +278,7 @@ function generarOffline() {
     mostrarResultado(participantes, lugar, personajeResultado, objeto, objetoRaro, formato, sentimiento, false);
 }
 
-// --- CAMBIO AQUÍ: CONEXIÓN AL WORKER CON TODOS LOS PERSONAJES ---
+// --- CONEXIÓN AL WORKER: PERSONAJES SECOS SIN COLETILLAS ---
 async function generarOnline() {
     document.getElementById("resultado").innerHTML = '<span class="cargando">Conectando con la IA...</span>';
     
@@ -291,10 +291,18 @@ async function generarOnline() {
     const nPers = participantes.length;
     const instruccionPersonajes = nPers === 1
         ? "1 personaje"
-        : `${nPers} personajes distintos separados por comas (nombra exactamente los ${nPers} personajes uno por uno, NO pongas 'y otros más')`;
+        : `${nPers} personajes distintos separados por comas (exactamente ${nPers}, sin poner 'y otros más')`;
 
-    // Prompt estricto para el parseo por ";"
-    const prompt = `Actúa como un generador de teatro de improvisación. Tu respuesta debe ser EXCLUSIVAMENTE 6 elementos separados por punto y coma (;) sin numeración, sin saltos de línea ni texto adicional. FORMATO: Lugar;${instruccionPersonajes};Objeto;Objeto Raro;Género/Formato;Sentimiento.`;
+    const prompt = `Actúa como un generador de tarjetas para teatro de improvisación.
+Devuelve EXCLUSIVAMENTE 6 elementos separados por punto y coma (;) en una sola línea, sin numeración ni texto adicional.
+FORMATO: Lugar;${instruccionPersonajes};Objeto;Objeto Raro;Género/Formato;Sentimiento.
+
+REGLAS ESTRICTAS PARA LOS PERSONAJES:
+- Escribe solo el sustantivo seco, profesión, animal o nombre propio de famoso, empezando en mayúscula y SIN artículos ("el", "la", "un", "una").
+- PROHIBIDO poner adjetivos o coletillas descriptivas (nada de "astronauta solitario", "científica loca", "piloto temerario" ni "androide rebelde").
+- Los personajes deben ser cotidianos, variados e INDEPENDIENTES entre sí (NO los tematices todos con el lugar).
+- Ejemplos válidos de estilo: Frutero, Taxista, Frida Kahlo, Tenista, Murciélago, Arqueólogo, Empresario, Locutor, Cristiano Ronaldo, Vendedor.
+- También mantén Lugar, Objeto, Objeto Raro, Formato y Sentimiento breves y directos, sin adornos.`;
 
     try {
         const response = await fetch(WORKER_URL, {
