@@ -254,6 +254,20 @@
             font-weight: 600;
         }
 
+        .panel-ia-publico .ia-bloque + .ia-bloque {
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px dashed #b39ddb;
+        }
+
+        .panel-ia-publico .ia-titulo {
+            margin: 0 0 4px 0;
+            font-size: 0.8em;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            color: var(--color-lila-oscuro);
+        }
+
         .list-display {
             padding: 10px;
             border: 1px solid #ddd;
@@ -378,22 +392,22 @@
 <body>
 
     <audio id="ruleta-audio" loop>
-        <source src="482663__joao_janz__roulette-wheel-spin-loop-1.wav" type="audio/mpeg">
+        <source src="https://raulgri7.github.io/impro/482663__joao_janz__roulette-wheel-spin-loop-1.wav" type="audio/wav">
         Tu navegador no soporta el elemento de audio.
     </audio>
 
     <audio id="bing-audio">
-        <source src="83769__digifishmusic__skip_that_1.wav" type="audio/mpeg">
+        <source src="https://raulgri7.github.io/impro/83769__digifishmusic__skip_that_1.wav" type="audio/wav">
         Tu navegador no soporta el elemento de audio.
     </audio>
 
     <h1 onclick="cerrarZoomSiExiste()">
-        <img src="ballena60logo.jpg" alt="Logo Impro LAB 60" class="logo-img">
+        <img src="https://raulgri7.github.io/impro/ballena60logo.jpg" alt="Logo Impro LAB 60" class="logo-img">
     </h1>
 
     <div class="container">
         <div class="header-image">
-            <img src="improlab60.jpg" alt="Impro LAB 60 - Generador de Escenas Improvisadas">
+            <img src="https://raulgri7.github.io/impro/improlab60.jpg" alt="Impro LAB 60 - Generador de Escenas Improvisadas">
         </div>
 
         <button id="sortear-btn" onclick="iniciarSorteo()">INICIAR SHOW (Apertura: Todos)</button>
@@ -435,6 +449,9 @@
             "hostelería, talleres, oficinas y servicios",
             "trámites, hospitales, mudanzas y vida urbana"
         ];
+
+        // Letras con las que arrancan muchas palabras en español (se excluyen K, Ñ, Q, W, X, Y, Z)
+        const LETRAS_DISPARADOR = "ABCDEFGHILMNOPRSTUV".split("");
 
         const EXPLICACIONES_JUEGOS = {
             "2min. 1min. 30seg. 15seg": "La misma escena se repite cuatro veces comprimiendo el tiempo cada vez, obligando a ir directos al grano.",
@@ -1088,6 +1105,104 @@
             }).join("");
         }
 
+        // ============================================================
+        // PROMPT PARA LA IA (propuestas humanas, variadas y jugables)
+        // ============================================================
+        function construirPromptPublico({ nombreJuego, explicacion, guia, reglaReparto }) {
+            const copiaLetras = [...LETRAS_DISPARADOR];
+            shuffleArray(copiaLetras);
+            const letraA = copiaLetras[0];
+            const letraB = copiaLetras[1];
+            const semilla = Math.floor(Math.random() * 90000) + 10000;
+
+            return [
+                "Eres una persona del público de un espectáculo de improvisación en España, una noche cualquiera, con una caña en la mano. No eres una IA ni un guionista: gritas lo primero que se te ocurre desde lo que conoces de la vida, sin intentar quedar ingenioso.",
+                "",
+                "QUÉ TIPO DE PROPUESTAS BUSCAMOS:",
+                "- Ideas concretas, visuales y entendibles al oírlas una sola vez. Un actor tiene que poder empezar a jugar con ellas ya.",
+                "- Mejor una imagen precisa que una idea genérica: 'Cola del carnicero con el número 87' tiene más vida que 'Un mercado mágico'.",
+                "- Frases CORTAS, de 2 a 6 palabras. Solo alárgalas si el detalle lo necesita para entenderse.",
+                "- Las 3 opciones de cada bloque deben ser MUY distintas: otro ambiente, otra energía, otra estructura de frase. Nunca tres variantes de lo mismo ni la misma fórmula con distintos sustantivos.",
+                "- Puede haber humor, ternura, incomodidad o tontería. No todo tiene que ser un chiste.",
+                "",
+                "IMAGINACIÓN AL SERVICIO DEL JUEGO:",
+                "- Ajusta el realismo o la fantasía a lo que pide ESTE ejercicio. Si pide situaciones cotidianas, que sean de la vida real. Si pide absurdo, estilos, personajes imposibles o muertes disparatadas, entra en ese terreno con decisión.",
+                "- Incluso lo absurdo debe tener un detalle humano que se pueda interpretar: una necesidad, una vergüenza, una rivalidad, algo en juego.",
+                "- Una ocurrencia sencilla, concreta y un poco inesperada funciona mejor que una extravagancia sin recorrido.",
+                "",
+                "PARA NO CAER EN LO OBVIO:",
+                "- Descarta mentalmente las primeras ideas que te vengan: son las que tiene todo el mundo. Quédate con la tercera o la cuarta.",
+                `- Como pista indirecta, piensa en palabras que empiecen por ${letraA} o ${letraB} y deja que inspiren una o dos opciones del total, sin que se note.`,
+                `- Número de variación: ${semilla}. Que dos peticiones seguidas no se parezcan en nada.`,
+                "- PROHIBIDO (tópicos que siempre salen), salvo que el propio ejercicio los pida: monjas, curas, exnovios/exnovias, boybands, Zara, IKEA, churros, brujas, vampiros, zombis, piratas, alienígenas, magos, genios de la lámpara, superhéroes, viajes en el tiempo, 'abuela hacker', 'robot que...', 'el fin del mundo'.",
+                "",
+                "REGLAS DEL EJERCICIO (PRIORIDAD MÁXIMA):",
+                reglaReparto,
+                `Ejercicio sorteado: "${nombreJuego}".`,
+                explicacion ? `Dinámica del ejercicio: ${explicacion}` : "",
+                `Qué toca pedir al público: ${guia.pedir}`,
+                `Estructura exacta que debes devolver: ${guia.formatoIA}`,
+                "Respeta exactamente el número de opciones, personajes, parejas o bloques que exige el ejercicio. Si pide tríos enlazados, cada trío debe estar completo y sus elementos deben tener relación entre sí (pregunta-respuesta, víctima-causa-asesino...). Si hay una regla específica del juego, manda esa regla sobre cualquier consejo general de arriba.",
+                "",
+                "FORMATO: una línea por bloque con 'Etiqueta: opción 1, opción 2, opción 3', usando solo las etiquetas indicadas. Sin saludos, explicaciones, numeración, comillas ni Markdown."
+            ].filter(v => v !== undefined && v !== null).join("\n");
+        }
+
+        // ============================================================
+        // PROMPT ORIGINAL (tal cual estaba en tu primer HTML)
+        // ============================================================
+        function construirPromptOriginal({ nombreJuego, explicacion, guia, reglaReparto }) {
+            const universoAleatorio = UNIVERSOS_ROTACION[Math.floor(Math.random() * UNIVERSOS_ROTACION.length)];
+            const semillaAleatoria = Math.floor(Math.random() * 9000) + 1000;
+
+            return [
+                `Semilla de variación #${semillaAleatoria}. Enfoca las ideas hacia el mundo de "${universoAleatorio}".`,
+                "Actúa como el público real de un taller o bolo de improvisación teatral en España.",
+                "REGLA DE ESTILO: Frases CORTAS, DIRECTAS y ACTUABLES (2 a 6 palabras por idea). Sin adornos literarios ni absurdos imposibles.",
+                "PROHIBIDO REPETIR CLICHÉS: No uses monjas, exnovios, boybands, curas, Zara, IKEA ni churros. Inventa combinaciones frescas y variadas (no siempre todos iguales).",
+                reglaReparto,
+                `Ejercicio sorteado: "${nombreJuego}".`,
+                explicacion ? `Dinámica: ${explicacion}` : "",
+                `Qué toca pedir al público: ${guia.pedir}`,
+                `Estructura exacta que debes devolver: ${guia.formatoIA}`,
+                "Si el juego pide tríos o bloques de 3, entrega 3 TRÍOS COMPLETOS enlazados de tres en tres (9 elementos en total).",
+                "Usa una línea por bloque o categoría con formato 'Etiqueta: opción 1, opción 2, opción 3'. Sin saludos ni texto extra."
+            ].filter(Boolean).join("\n");
+        }
+
+        // Llama al Worker y devuelve el texto (lanza error si falla)
+        async function pedirTextoIA(prompt, generationConfig) {
+            const cuerpo = { contents: [{ parts: [{ text: prompt }] }] };
+            if (generationConfig) cuerpo.generationConfig = generationConfig;
+
+            const response = await fetch(WORKER_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(cuerpo)
+            });
+
+            if (!response.ok) {
+                throw new Error(`Servidor caído (Status: ${response.status})`);
+            }
+
+            const data = await response.json();
+            let textoIA = "";
+            if (data?.candidates && data.candidates[0]?.content?.parts?.[0]?.text) {
+                textoIA = data.candidates[0].content.parts.map(p => p.text || "").join("\n").trim();
+            } else if (data?.text) {
+                textoIA = String(data.text).trim();
+            }
+
+            if (!textoIA) {
+                throw new Error("La IA respondió vacío.");
+            }
+            return textoIA;
+        }
+
+        function htmlBloqueIA(titulo, cuerpoHtml) {
+            return `<div class="ia-bloque"><p class="ia-titulo">${escaparHtml(titulo)}</p>${cuerpoHtml}</div>`;
+        }
+
         async function consultarCircunstanciasIA(event, btn) {
             event.stopPropagation();
             const card = btn.closest('.resultado-grupo');
@@ -1107,8 +1222,6 @@
                 formatoIA: "Quiénes son (3 opciones), Dónde están (3 opciones)."
             };
             const explicacion = EXPLICACIONES_JUEGOS[nombreJuego] || "";
-            const universoAleatorio = UNIVERSOS_ROTACION[Math.floor(Math.random() * UNIVERSOS_ROTACION.length)];
-            const semillaAleatoria = Math.floor(Math.random() * 9000) + 1000;
 
             const listaActrices = actoresTexto === "Todos"
                 ? []
@@ -1126,57 +1239,31 @@
             const textoAnteriorBtn = btn.textContent;
             btn.textContent = "Público pensando...";
             panelIA.classList.add('visible');
-            panelIA.innerHTML = `<p class="ia-linea">🎭 Actuando como público de impro para <strong>${escaparHtml(nombreJuego)}</strong>...</p>`;
 
-            const prompt = [
-                `Semilla de variación #${semillaAleatoria}. Enfoca las ideas hacia el mundo de "${universoAleatorio}".`,
-                "Actúa como el público real de un taller o bolo de improvisación teatral en España.",
-                "REGLA DE ESTILO: Frases CORTAS, DIRECTAS y ACTUABLES (2 a 6 palabras por idea). Sin adornos literarios ni absurdos imposibles.",
-                "PROHIBIDO REPETIR CLICHÉS: No uses monjas, exnovios, boybands, curas, Zara, IKEA ni churros. Inventa combinaciones frescas y variadas (no siempre todos iguales).",
-                reglaReparto,
-                `Ejercicio sorteado: "${nombreJuego}".`,
-                explicacion ? `Dinámica: ${explicacion}` : "",
-                `Qué toca pedir al público: ${guia.pedir}`,
-                `Estructura exacta que debes devolver: ${guia.formatoIA}`,
-                "Si el juego pide tríos o bloques de 3, entrega 3 TRÍOS COMPLETOS enlazados de tres en tres (9 elementos en total).",
-                "Usa una línea por bloque o categoría con formato 'Etiqueta: opción 1, opción 2, opción 3'. Sin saludos ni texto extra."
-            ].filter(Boolean).join("\n");
+            const cargando = `<p class="ia-linea">🎭 Pensando...</p>`;
+            let htmlOriginal = htmlBloqueIA("PROMPT ORIGINAL", cargando);
+            let htmlNuevo = htmlBloqueIA("NUEVO PROMPT", cargando);
+            const pintar = () => { panelIA.innerHTML = htmlOriginal + htmlNuevo; };
+            pintar();
 
-            try {
-                const response = await fetch(WORKER_URL, {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({
-                        contents: [{
-                            parts: [{ text: prompt }]
-                        }]
-                    })
-                });
+            const datosPrompt = { nombreJuego, explicacion, guia, reglaReparto };
+            const promptOriginal = construirPromptOriginal(datosPrompt);
+            const promptNuevo = construirPromptPublico(datosPrompt);
 
-                if (!response.ok) {
-                    throw new Error(`Servidor caído (Status: ${response.status})`);
-                }
+            const tareaOriginal = pedirTextoIA(promptOriginal, null)
+                .then(texto => { htmlOriginal = htmlBloqueIA("PROMPT ORIGINAL", formatearRespuestaIA(texto)); })
+                .catch(err => { htmlOriginal = htmlBloqueIA("PROMPT ORIGINAL", `<p class="ia-error">Error: ${escaparHtml(err.message)}</p>`); })
+                .finally(pintar);
 
-                const data = await response.json();
-                let textoIA = "";
-                if (data?.candidates && data.candidates[0]?.content?.parts?.[0]?.text) {
-                    textoIA = data.candidates[0].content.parts.map(p => p.text || "").join("\n").trim();
-                } else if (data?.text) {
-                    textoIA = String(data.text).trim();
-                }
+            const tareaNueva = pedirTextoIA(promptNuevo, { temperature: 1.3, topP: 0.95 })
+                .then(texto => { htmlNuevo = htmlBloqueIA("NUEVO PROMPT", formatearRespuestaIA(texto)); })
+                .catch(err => { htmlNuevo = htmlBloqueIA("NUEVO PROMPT", `<p class="ia-error">Error: ${escaparHtml(err.message)}</p>`); })
+                .finally(pintar);
 
-                if (!textoIA) {
-                    throw new Error("La IA respondió vacío.");
-                }
+            await Promise.all([tareaOriginal, tareaNueva]);
 
-                panelIA.innerHTML = formatearRespuestaIA(textoIA);
-                btn.textContent = "Otras circunstancias (IA)";
-            } catch (err) {
-                panelIA.innerHTML = `<p class="ia-error">Error: ${escaparHtml(err.message)}<br><small>Revisa que el Worker esté "Enabled" en Cloudflare.</small></p>`;
-                btn.textContent = textoAnteriorBtn;
-            } finally {
-                btn.disabled = false;
-            }
+            btn.textContent = "Otras circunstancias (IA)";
+            btn.disabled = false;
         }
 
         function iniciarRuleta(elementoResultado, resultadoFinal) {
@@ -1407,7 +1494,7 @@
 
     <hr class="noprint" style="margin-top: 40px; border-color: #ccc;">
     <div class="noprint" style="text-align: center; margin-top: 20px; padding-bottom: 20px;">
-        <a href="index.html" style="
+        <a href="https://raulgri7.github.io/impro/index.html" style="
             text-decoration: none;
             color: #5f6368;
             font-weight: bold;
