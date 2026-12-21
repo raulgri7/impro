@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cola Familiar · YouTube & Gemini</title>
+  <style>
+    :root {
+      --bg: #0f0f12;
+      --surface: #18181f;
+      --surface-hover: #23232e;
+      --border: #2c2c38;
+      --text: #f3f3f7;
+      --text-muted: #9a9ab0;
+      --accent: #ff2d55;
+      --accent-hover: #ff4569;
+      --gemini: #6c5ce7;
+      --gemini-hover: #7e70f0;
+      --ok: #55efc4;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 16px 40px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 780px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    header h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge {
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      background: rgba(108, 92, 231, 0.2);
+      color: #b7adff;
+      border: 1px solid rgba(108, 92, 231, 0.4);
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .badge.catalog {
+      background: rgba(85, 239, 196, 0.14);
+      color: var(--ok);
+      border-color: rgba(85, 239, 196, 0.35);
+    }
+
+    .header-actions { display: flex; gap: 8px; align-items: center; }
+
+    .icon-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .icon-btn:hover { background: var(--surface-hover); color: var(--text); }
+
+    .config-panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .config-panel.open { display: flex; }
+
+    .config-panel label {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .config-panel input {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+
+    .config-row { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+
+    .gemini-box {
+      background: linear-gradient(135deg, rgba(108, 92, 231, 0.14), rgba(255, 45, 85, 0.08));
+      border: 1px solid rgba(108, 92, 231, 0.35);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .gemini-form { display: flex; gap: 10px; }
+
+    .gemini-form input {
+      flex: 1;
+      background: rgba(15, 15, 18, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .gemini-form input:focus { border-color: var(--gemini); }
+
+    .btn-primary {
+      background: var(--gemini);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 0 18px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--gemini-hover); }
+    .btn-primary:disabled { opacity: 0.55; cursor: wait; }
+
+    .status-msg { font-size: 0.82rem; color: var(--text-muted); min-height: 1.1em; }
+    .status-msg.error { color: #ff6b81; }
+    .status-msg.ok { color: var(--ok); }
+
+    .player-card, .queue-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    .player-wrap { position: relative; width: 100%; padding-top: 56.25%; background: #000; }
+    #yt-player { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+    .player-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .now-playing-info { flex: 1; min-width: 180px; }
+    .now-playing-label { font-size: 0.7rem; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+    .now-playing-title { font-size: 0.96rem; font-weight: 600; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .controls-btns { display: flex; gap: 8px; }
+
+    .btn-ctrl {
+      background: var(--surface-hover);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-ctrl:hover { background: #2f2f3d; }
+    .btn-ctrl.accent { background: var(--accent); border-color: var(--accent); }
+    .btn-ctrl.accent:hover { background: var(--accent-hover); }
+
+    .queue-card { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .queue-header { display: flex; align-items: center; justify-content: space-between; }
+    .queue-header h2 { font-size: 1rem; font-weight: 600; }
+    .queue-count { font-size: 0.8rem; color: var(--text-muted); }
+
+    .queue-list { display: flex; flex-direction: column; gap: 8px; list-style: none; }
+    .queue-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .queue-item.playing { border-color: var(--accent); background: rgba(255, 45, 85, 0.08); }
+    .queue-item-main { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; cursor: pointer; }
+    .queue-index { font-size: 0.8rem; color: var(--text-muted); width: 22px; text-align: center; flex-shrink: 0; }
+    .queue-item.playing .queue-index { color: var(--accent); font-weight: 700; }
+    .queue-title { font-size: 0.92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .queue-tag { font-size: 0.68rem; color: var(--ok); background: rgba(85,239,196,0.1); padding: 2px 6px; border-radius: 6px; flex-shrink: 0; }
+
+    .queue-actions { display: flex; gap: 4px; flex-shrink: 0; }
+    .btn-mini {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      border-radius: 6px;
+      width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .btn-mini:hover { background: var(--surface-hover); color: var(--text); }
+    .btn-mini.danger:hover { background: rgba(255, 45, 85, 0.2); border-color: var(--accent); color: #ff6b81; }
+    .empty-state { text-align: center; color: var(--text-muted); font-size: 0.88rem; padding: 24px 12px; }
+
+    .manual-add { display: flex; gap: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+    .manual-add input {
+      flex: 1;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      color: var(--text);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>🎵 Cola Familiar <span class="badge">Gemini</span> <span class="badge catalog" id="catalog-badge">Catálogo: 0</span></h1>
+      <div class="header-actions">
+        <label class="icon-btn" style="cursor:pointer;">
+          📂 Cargar JSON
+          <input type="file" id="catalog-file-input" accept=".json" hidden />
+        </label>
+        <button class="icon-btn" id="toggle-config">⚙️ Ajustes</button>
+      </div>
+    </header>
+
+    <div class="config-panel" id="config-panel">
+      <label>
+        URL de tu Cloudflare Worker (Gemini)
+        <input type="url" id="cfg-worker" placeholder="https://tu-worker.workers.dev" />
+      </label>
+      <label>
+        YouTube Data API v3 Key (solo respaldo si no está en el catálogo)
+        <input type="password" id="cfg-ytkey" placeholder="AIzaSy..." />
+      </label>
+      <div class="config-row">
+        <button class="btn-ctrl" id="btn-export-cache">⬇️ Exportar catálogo + caché</button>
+        <button class="btn-ctrl" id="btn-clear-queue">Vaciar cola</button>
+        <button class="btn-primary" id="btn-save-config" style="padding: 8px 16px;">Guardar</button>
+      </div>
+    </div>
+
+    <section class="gemini-box">
+      <form class="gemini-form" id="gemini-form">
+        <input
+          type="text"
+          id="gemini-input"
+          placeholder="Ej: «ponme 5 canciones de los 80 disco» o «pon algo de Andrés Calamaro»"
+          autocomplete="off"
+        />
+        <button type="submit" class="btn-primary" id="gemini-btn">Pedir a Gemini</button>
+      </form>
+      <div class="status-msg" id="status-msg"></div>
+    </section>
+
+    <section class="player-card">
+      <div class="player-wrap"><div id="yt-player"></div></div>
+      <div class="player-controls">
+        <div class="now-playing-info">
+          <div class="now-playing-label">Sonando ahora</div>
+          <div class="now-playing-title" id="now-playing-title">Cola vacía</div>
+        </div>
+        <div class="controls-btns">
+          <button class="btn-ctrl" id="btn-prev">⏮ Anterior</button>
+          <button class="btn-ctrl accent" id="btn-next">Siguiente ⏭</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="queue-card">
+      <div class="queue-header">
+        <h2>Siguiente en la cola</h2>
+        <span class="queue-count" id="queue-count">0 canciones</span>
+      </div>
+      <ul class="queue-list" id="queue-list"></ul>
+      <form class="manual-add" id="manual-form">
+        <input type="text" id="manual-input" placeholder="O pega un enlace de YouTube / ID de vídeo..." />
+        <button type="submit" class="btn-ctrl">+ Añadir siguiente</button>
+      </form>
+    </section>
+  </div>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script>
+    const DEFAULT_WORKER_URL = "https://generador-impro.raul-grigelmo3.workers.dev";
+    const STORAGE_KEY_QUEUE = "cola_familiar_queue_v2";
+    const STORAGE_KEY_INDEX = "cola_familiar_index_v2";
+    const STORAGE_KEY_CFG = "cola_familiar_cfg_v2";
+    const STORAGE_KEY_CACHE = "cola_familiar_catalog_cache_v1";
+
+    let player = null;
+    let playerReady = false;
+    let queue = [];
+    let currentIndex = -1;
+    let baseCatalog = [];
+    let extraCache = [];
+
+    let config = {
+      workerUrl: DEFAULT_WORKER_URL,
+      ytApiKey: ""
+    };
+
+    function getFullCatalog() {
+      const map = new Map();
+      for (const item of [...baseCatalog, ...extraCache]) {
+        if (item?.videoId && !map.has(item.videoId)) {
+          map.set(item.videoId, item);
+        }
+      }
+      return Array.from(map.values());
+    }
+
+    function updateCatalogBadge() {
+      const total = getFullCatalog().length;
+      document.getElementById("catalog-badge").textContent = `Catálogo: ${total}`;
+    }
+
+    async function tryFetchCatalog() {
+      try {
+        const res = await fetch("./catalogo.json");
+        if (!res.ok) return;
+        const data = await res.json();
+        if (Array.isArray(data)) {
+          baseCatalog = data;
+          updateCatalogBadge();
+          setStatus(`Catálogo cargado: ${getFullCatalog().length} canciones (búsqueda a coste 0).`, "ok");
+        }
+      } catch (e) {
+        // Si se abre con file://, el usuario puede usar el botón "Cargar JSON"
+      }
+    }
+
+    function loadState() {
+      try {
+        const savedCfg = JSON.parse(localStorage.getItem(STORAGE_KEY_CFG) || "{}");
+        config.workerUrl = savedCfg.workerUrl || DEFAULT_WORKER_URL;
+        config.ytApiKey = savedCfg.ytApiKey || "";
+        queue = JSON.parse(localStorage.getItem(STORAGE_KEY_QUEUE) || "[]");
+        extraCache = JSON.parse(localStorage.getItem(STORAGE_KEY_CACHE) || "[]");
+        currentIndex = parseInt(localStorage.getItem(STORAGE_KEY_INDEX) ?? "-1", 10);
+        if (isNaN(currentIndex) || currentIndex >= queue.length) {
+          currentIndex = queue.length > 0 ? 0 : -1;
+        }
+      } catch (e) {
+        queue = [];
+        extraCache = [];
+        currentIndex = -1;
+      }
+
+      document.getElementById("cfg-worker").value = config.workerUrl;
+      document.getElementById("cfg-ytkey").value = config.ytApiKey;
+      renderQueue();
+      updateCatalogBadge();
+      tryFetchCatalog();
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY_QUEUE, JSON.stringify(queue));
+      localStorage.setItem(STORAGE_KEY_INDEX, String(currentIndex));
+      localStorage.setItem(STORAGE_KEY_CACHE, JSON.stringify(extraCache));
+    }
+
+    function setStatus(text, type = "") {
+      const el = document.getElementById("status-msg");
+      el.textContent = text;
+      el.className = "status-msg" + (type ? " " + type : "");
+    }
+
+    function onYouTubeIframeAPIReady() {
+      const initialVideoId = currentIndex >= 0 && queue[currentIndex] ? queue[currentIndex].videoId : "";
+      player = new YT.Player("yt-player", {
+        height: "100%",
+        width: "100%",
+        videoId: initialVideoId || undefined,
+        playerVars: { playsinline: 1, rel: 0 },
+        events: {
+          onReady: () => { playerReady = true; updateNowPlaying(); },
+          onStateChange: (event) => { if (event.data === YT.PlayerState.ENDED) playNext(); }
+        }
+      });
+    }
+
+    function playAt(index) {
+      if (index < 0 || index >= queue.length) return;
+      currentIndex = index;
+      saveState();
+      renderQueue();
+      updateNowPlaying();
+      if (playerReady && player) player.loadVideoById(queue[currentIndex].videoId);
+    }
+
+    function playNext() {
+      if (currentIndex + 1 < queue.length) playAt(currentIndex + 1);
+      else setStatus("Has llegado al final de la cola.", "");
+    }
+
+    function playPrev() {
+      if (currentIndex > 0) playAt(currentIndex - 1);
+    }
+
+    function updateNowPlaying() {
+      const titleEl = document.getElementById("now-playing-title");
+      titleEl.textContent = (currentIndex >= 0 && queue[currentIndex]) ? queue[currentIndex].title : "Cola vacía";
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function renderQueue() {
+      const listEl = document.getElementById("queue-list");
+      document.getElementById("queue-count").textContent = `${queue.length} ${queue.length === 1 ? "canción" : "canciones"}`;
+
+      if (queue.length === 0) {
+        listEl.innerHTML = `<li class="empty-state">Pide canciones arriba a Gemini o pega un enlace de YouTube aquí abajo.</li>`;
+        updateNowPlaying();
+        return;
+      }
+
+      listEl.innerHTML = queue.map((item, idx) => {
+        const isPlaying = idx === currentIndex;
+        const tag = item.source === "local" ? `<span class="queue-tag">0 cuota</span>` : "";
+        return `
+          <li class="queue-item ${isPlaying ? "playing" : ""}">
+            <div class="queue-item-main" onclick="playAt(${idx})">
+              <span class="queue-index">${isPlaying ? "▶" : idx + 1}</span>
+              <span class="queue-title" title="${escapeHtml(item.title)}">${escapeHtml(item.title)}</span>
+              ${tag}
+            </div>
+            <div class="queue-actions">
+              <button class="btn-mini" title="Subir" onclick="moveItem(${idx}, -1)">↑</button>
+              <button class="btn-mini" title="Bajar" onclick="moveItem(${idx}, 1)">↓</button>
+              <button class="btn-mini danger" title="Quitar" onclick="removeItem(${idx})">✕</button>
+            </div>
+          </li>
+        `;
+      }).join("");
+      updateNowPlaying();
+    }
+
+    function insertTracks(newTracks, position = "next") {
+      if (!newTracks.length) return;
+      const wasEmpty = queue.length === 0;
+      if (position === "end" || wasEmpty) queue.push(...newTracks);
+      else queue.splice(currentIndex >= 0 ? currentIndex + 1 : 0, 0, ...newTracks);
+      if (wasEmpty) playAt(0);
+      else { saveState(); renderQueue(); }
+    }
+
+    function moveItem(index, delta) {
+      const target = index + delta;
+      if (target < 0 || target >= queue.length) return;
+      const [moved] = queue.splice(index, 1);
+      queue.splice(target, 0, moved);
+      if (currentIndex === index) currentIndex = target;
+      else if (index < currentIndex && target >= currentIndex) currentIndex--;
+      else if (index > currentIndex && target <= currentIndex) currentIndex++;
+      saveState();
+      renderQueue();
+    }
+
+    function removeItem(index) {
+      queue.splice(index, 1);
+      if (queue.length === 0) {
+        currentIndex = -1;
+        if (playerReady && player) player.stopVideo();
+      } else if (index < currentIndex) currentIndex--;
+      else if (currentIndex >= queue.length) currentIndex = queue.length - 1;
+      saveState();
+      renderQueue();
+    }
+
+    function normalize(str) {
+      return String(str || "")
+        .toLowerCase()
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    }
+
+    // Buscar coincidencia en el catálogo local antes de tocar YouTube API
+    function findInLocalCatalog(query) {
+      const catalog = getFullCatalog();
+      if (!catalog.length) return null;
+      const tokens = normalize(query).split(/[^a-z0-9]+/).filter(t => t.length > 1);
+      if (!tokens.length) return null;
+
+      let best = null;
+      let bestScore = 0;
+      for (const item of catalog) {
+        const hay = normalize(`${item.title} ${item.channel} ${item.playlist}`);
+        let hits = 0;
+        for (const t of tokens) {
+          if (hay.includes(t)) hits++;
+        }
+        const score = hits / tokens.length;
+        if (score > bestScore) {
+          bestScore = score;
+          best = item;
+        }
+      }
+      return bestScore >= 0.6 ? { ...best, source: "local" } : null;
+    }
+
+    function extractYouTubeId(input) {
+      const trimmed = input.trim();
+      if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
+      try {
+        const url = new URL(trimmed);
+        if (url.hostname.includes("youtu.be")) return url.pathname.replace("/", "").slice(0, 11);
+        const v = url.searchParams.get("v");
+        if (v) return v.slice(0, 11);
+      } catch (e) {}
+      return null;
+    }
+
+    async function searchYouTube(query) {
+      const endpoint =
+        `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoCategoryId=10&maxResults=1` +
+        `&q=${encodeURIComponent(query)}&key=${encodeURIComponent(config.ytApiKey)}`;
+      const res = await fetch(endpoint);
+      if (!res.ok) throw new Error(`YouTube API error (${res.status})`);
+      const data = await res.json();
+      const item = data?.items?.[0];
+      if (!item) return null;
+
+      const track = {
+        videoId: item.id.videoId,
+        title: item.snippet.title,
+        channel: item.snippet.channelTitle || "",
+        playlist: "cache-api"
+      };
+      // Guardar en caché local para no volver a gastar cuota
+      extraCache.push(track);
+      saveState();
+      updateCatalogBadge();
+      return { ...track, source: "api" };
+    }
+
+    async function askGemini(userRequest) {
+      const catalog = getFullCatalog();
+      // Le damos a Gemini un resumen de tus playlists para que priorice canciones de tu catálogo
+      const playlists = [...new Set(catalog.map(c => c.playlist).filter(Boolean))].join(", ");
+      const prompt = [
+        "Eres el DJ de una cola familiar de YouTube Music.",
+        playlists ? `El catálogo local ya incluye estas playlists: ${playlists}.` : "",
+        `Petición del usuario: "${userRequest}"`,
+        "Responde ÚNICAMENTE con un JSON válido (sin backticks ni texto extra) con esta forma:",
+        '{"position":"next","songs":["Artista - Canción 1","Artista - Canción 2"]}',
+        'Usa "position":"next" por defecto o "end" si piden explícitamente al final.',
+        "Si piden un estilo/década sin cantidad, propón 5 canciones."
+      ].filter(Boolean).join("\n");
+
+      const res = await fetch(config.workerUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+      });
+      if (!res.ok) throw new Error(`Worker error (${res.status})`);
+
+      const data = await res.json();
+      const rawText = data?.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("").trim()
+        || String(data?.text || "").trim();
+      return JSON.parse(rawText.replace(/^```json\s*/i, "").replace(/```$/i, "").trim());
+    }
+
+    // Eventos
+    document.getElementById("catalog-file-input").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const data = JSON.parse(await file.text());
+        if (!Array.isArray(data)) throw new Error("El JSON debe ser un array de canciones.");
+        baseCatalog = data;
+        updateCatalogBadge();
+        setStatus(`Cargado ${file.name}: ${getFullCatalog().length} canciones disponibles.`, "ok");
+      } catch (err) {
+        setStatus(`Error leyendo JSON: ${err.message}`, "error");
+      }
+    });
+
+    document.getElementById("btn-export-cache").addEventListener("click", () => {
+      const full = getFullCatalog();
+      const blob = new Blob([JSON.stringify(full, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "catalogo.json";
+      a.click();
+      URL.revokeObjectURL(a.href);
+      setStatus(`Exportado catalogo.json con ${full.length} canciones.`, "ok");
+    });
+
+    document.getElementById("toggle-config").addEventListener("click", () => {
+      document.getElementById("config-panel").classList.toggle("open");
+    });
+
+    document.getElementById("btn-save-config").addEventListener("click", () => {
+      config.workerUrl = document.getElementById("cfg-worker").value.trim() || DEFAULT_WORKER_URL;
+      config.ytApiKey = document.getElementById("cfg-ytkey").value.trim();
+      localStorage.setItem(STORAGE_KEY_CFG, JSON.stringify(config));
+      document.getElementById("config-panel").classList.remove("open");
+      setStatus("Ajustes guardados.", "ok");
+    });
+
+    document.getElementById("btn-clear-queue").addEventListener("click", () => {
+      queue = [];
+      currentIndex = -1;
+      if (playerReady && player) player.stopVideo();
+      saveState();
+      renderQueue();
+      setStatus("Cola vaciada.", "");
+    });
+
+    document.getElementById("btn-next").addEventListener("click", playNext);
+    document.getElementById("btn-prev").addEventListener("click", playPrev);
+
+    document.getElementById("manual-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const input = document.getElementById("manual-input");
+      const vid = extractYouTubeId(input.value);
+      if (!vid) { setStatus("No parece un enlace o ID de YouTube válido.", "error"); return; }
+      insertTracks([{ videoId: vid, title: `Vídeo (${vid})`, source: "local" }], "next");
+      input.value = "";
+      setStatus("Añadido como siguiente (0 cuota).", "ok");
+    });
+
+    document.getElementById("gemini-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const input = document.getElementById("gemini-input");
+      const btn = document.getElementById("gemini-btn");
+      const request = input.value.trim();
+      if (!request) return;
+
+      btn.disabled = true;
+      setStatus("Preguntando a Gemini...", "");
+
+      try {
+        const plan = await askGemini(request);
+        const songs = Array.isArray(plan.songs) ? plan.songs : [];
+        const position = plan.position === "end" ? "end" : "next";
+        if (!songs.length) throw new Error("Gemini no devolvió canciones.");
+
+        const tracks = [];
+        let localHits = 0;
+        let apiHits = 0;
+
+        for (const q of songs) {
+          const local = findInLocalCatalog(q);
+          if (local) {
+            tracks.push(local);
+            localHits++;
+          } else if (config.ytApiKey) {
+            setStatus(`Buscando en YouTube: ${q}...`, "");
+            const found = await searchYouTube(q);
+            if (found) { tracks.push(found); apiHits++; }
+          }
+        }
+
+        if (!tracks.length) {
+          throw new Error(config.ytApiKey
+            ? "No se encontraron coincidencias ni en catálogo ni en YouTube."
+            : "No hubo coincidencia local. Añade tu YouTube API Key en Ajustes como respaldo.");
+        }
+
+        insertTracks(tracks, position);
+        input.value = "";
+        setStatus(
+          `Añadidas ${tracks.length} canción(es) (${localHits} del catálogo a 0 cuota, ${apiHits} por API y guardadas en caché).`,
+          "ok"
+        );
+      } catch (err) {
+        setStatus(`Error: ${err.message}`, "error");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    loadState();
+  </script>
+</body>
+</html>
