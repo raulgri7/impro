@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cola Familiar · YouTube & Gemini</title>
+  <title>Cola Familiar · YouTube & Gemini (Debug)</title>
   <style>
     :root {
       --bg: #0f0f12;
@@ -17,6 +17,8 @@
       --gemini: #6c5ce7;
       --gemini-hover: #7e70f0;
       --ok: #55efc4;
+      --warn: #ffeaa7;
+      --err: #ff6b81;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -29,12 +31,12 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 20px 16px 40px;
+      padding: 20px 16px 48px;
     }
 
     .app {
       width: 100%;
-      max-width: 780px;
+      max-width: 820px;
       display: flex;
       flex-direction: column;
       gap: 16px;
@@ -54,6 +56,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
     .badge {
@@ -73,7 +76,7 @@
       border-color: rgba(85, 239, 196, 0.35);
     }
 
-    .header-actions { display: flex; gap: 8px; align-items: center; }
+    .header-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 
     .icon-btn {
       background: var(--surface);
@@ -154,11 +157,12 @@
     .btn-primary:hover:not(:disabled) { background: var(--gemini-hover); }
     .btn-primary:disabled { opacity: 0.55; cursor: wait; }
 
-    .status-msg { font-size: 0.82rem; color: var(--text-muted); min-height: 1.1em; }
-    .status-msg.error { color: #ff6b81; }
+    .status-msg { font-size: 0.84rem; color: var(--text-muted); min-height: 1.1em; line-height: 1.4; }
+    .status-msg.error { color: var(--err); }
     .status-msg.ok { color: var(--ok); }
+    .status-msg.warn { color: var(--warn); }
 
-    .player-card, .queue-card {
+    .player-card, .queue-card, .debug-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -166,7 +170,13 @@
     }
 
     .player-wrap { position: relative; width: 100%; padding-top: 56.25%; background: #000; }
-    #yt-player { position: absolute; inset: 0; width: 100%; height: 100%; }
+    #yt-player, .player-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
 
     .player-controls {
       display: flex;
@@ -180,8 +190,9 @@
     .now-playing-info { flex: 1; min-width: 180px; }
     .now-playing-label { font-size: 0.7rem; text-transform: uppercase; color: var(--accent); font-weight: 700; }
     .now-playing-title { font-size: 0.96rem; font-weight: 600; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .now-playing-meta { font-size: 0.76rem; color: var(--text-muted); margin-top: 2px; }
 
-    .controls-btns { display: flex; gap: 8px; }
+    .controls-btns { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
     .btn-ctrl {
       background: var(--surface-hover);
@@ -192,6 +203,10 @@
       font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
     .btn-ctrl:hover { background: #2f2f3d; }
     .btn-ctrl.accent { background: var(--accent); border-color: var(--accent); }
@@ -219,6 +234,7 @@
     .queue-item.playing .queue-index { color: var(--accent); font-weight: 700; }
     .queue-title { font-size: 0.92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .queue-tag { font-size: 0.68rem; color: var(--ok); background: rgba(85,239,196,0.1); padding: 2px 6px; border-radius: 6px; flex-shrink: 0; }
+    .queue-tag.api { color: var(--warn); background: rgba(255,234,167,0.12); }
 
     .queue-actions { display: flex; gap: 4px; flex-shrink: 0; }
     .btn-mini {
@@ -235,12 +251,13 @@
       cursor: pointer;
     }
     .btn-mini:hover { background: var(--surface-hover); color: var(--text); }
-    .btn-mini.danger:hover { background: rgba(255, 45, 85, 0.2); border-color: var(--accent); color: #ff6b81; }
+    .btn-mini.danger:hover { background: rgba(255, 45, 85, 0.2); border-color: var(--accent); color: var(--err); }
     .empty-state { text-align: center; color: var(--text-muted); font-size: 0.88rem; padding: 24px 12px; }
 
-    .manual-add { display: flex; gap: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+    .manual-add { display: flex; gap: 8px; padding-top: 8px; border-top: 1px solid var(--border); flex-wrap: wrap; }
     .manual-add input {
       flex: 1;
+      min-width: 220px;
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -248,14 +265,35 @@
       color: var(--text);
       font-size: 0.85rem;
     }
+
+    .debug-card { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+    .debug-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .debug-header h3 { font-size: 0.92rem; color: var(--warn); }
+    .debug-log {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: Consolas, monospace;
+      font-size: 0.78rem;
+      line-height: 1.45;
+      max-height: 240px;
+      overflow: auto;
+      white-space: pre-wrap;
+      color: #d6d6e8;
+    }
   </style>
 </head>
 <body>
   <div class="app">
     <header>
-      <h1>🎵 Cola Familiar <span class="badge">Gemini</span> <span class="badge catalog" id="catalog-badge">Catálogo: 0</span></h1>
+      <h1>
+        🎵 Cola Familiar
+        <span class="badge">Gemini</span>
+        <span class="badge catalog" id="catalog-badge">Catálogo: 0</span>
+      </h1>
       <div class="header-actions">
-        <label class="icon-btn" style="cursor:pointer;">
+        <label class="icon-btn">
           📂 Cargar JSON
           <input type="file" id="catalog-file-input" accept=".json" hidden />
         </label>
@@ -269,7 +307,7 @@
         <input type="url" id="cfg-worker" placeholder="https://tu-worker.workers.dev" />
       </label>
       <label>
-        YouTube Data API v3 Key (solo respaldo si no está en el catálogo)
+        YouTube Data API v3 Key (respaldo si no está en el catálogo)
         <input type="password" id="cfg-ytkey" placeholder="AIzaSy..." />
       </label>
       <div class="config-row">
@@ -298,8 +336,10 @@
         <div class="now-playing-info">
           <div class="now-playing-label">Sonando ahora</div>
           <div class="now-playing-title" id="now-playing-title">Cola vacía</div>
+          <div class="now-playing-meta" id="now-playing-meta">ID: — · Estado YT: cargando</div>
         </div>
         <div class="controls-btns">
+          <a class="btn-ctrl" id="btn-yt-external" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">↗ Abrir en YT</a>
           <button class="btn-ctrl" id="btn-prev">⏮ Anterior</button>
           <button class="btn-ctrl accent" id="btn-next">Siguiente ⏭</button>
         </div>
@@ -313,36 +353,66 @@
       </div>
       <ul class="queue-list" id="queue-list"></ul>
       <form class="manual-add" id="manual-form">
-        <input type="text" id="manual-input" placeholder="O pega un enlace de YouTube / ID de vídeo..." />
+        <input type="text" id="manual-input" placeholder="Prueba manual: pega enlace o ID (ej. Zi_XLOBDo_Y)..." />
         <button type="submit" class="btn-ctrl">+ Añadir siguiente</button>
       </form>
     </section>
+
+    <section class="debug-card">
+      <div class="debug-header">
+        <h3>🕵️ Chivatos / Diagnóstico</h3>
+        <div style="display:flex;gap:6px;">
+          <button class="btn-ctrl" id="btn-copy-log" style="padding:5px 10px;font-size:0.78rem;">Copiar log</button>
+          <button class="btn-ctrl" id="btn-clear-log" style="padding:5px 10px;font-size:0.78rem;">Limpiar log</button>
+        </div>
+      </div>
+      <div class="debug-log" id="debug-log">Iniciando...</div>
+    </section>
   </div>
 
-  <script src="https://www.youtube.com/iframe_api"></script>
   <script>
     const DEFAULT_WORKER_URL = "https://generador-impro.raul-grigelmo3.workers.dev";
-    const STORAGE_KEY_QUEUE = "cola_familiar_queue_v2";
-    const STORAGE_KEY_INDEX = "cola_familiar_index_v2";
-    const STORAGE_KEY_CFG = "cola_familiar_cfg_v2";
-    const STORAGE_KEY_CACHE = "cola_familiar_catalog_cache_v1";
+    const STORAGE_KEY_QUEUE = "cola_familiar_queue_v3";
+    const STORAGE_KEY_INDEX = "cola_familiar_index_v3";
+    const STORAGE_KEY_CFG = "cola_familiar_cfg_v3";
+    const STORAGE_KEY_CACHE = "cola_familiar_catalog_cache_v2";
 
     let player = null;
     let playerReady = false;
+    let ytApiReady = false;
     let queue = [];
     let currentIndex = -1;
     let baseCatalog = [];
     let extraCache = [];
+    let config = { workerUrl: DEFAULT_WORKER_URL, ytApiKey: "" };
 
-    let config = {
-      workerUrl: DEFAULT_WORKER_URL,
-      ytApiKey: ""
-    };
+    const isValidVideoId = (id) => typeof id === "string" && /^[a-zA-Z0-9_-]{11}$/.test(id.trim());
+
+    function dbg(msg) {
+      const el = document.getElementById("debug-log");
+      const ts = new Date().toLocaleTimeString("es-ES");
+      el.textContent += `\n[${ts}] ${msg}`;
+      el.scrollTop = el.scrollHeight;
+      console.log("[COLA-DBG]", msg);
+    }
+
+    window.addEventListener("error", (e) => {
+      dbg(`WINDOW ERROR: ${e.message} (${e.filename || "?"}:${e.lineno || "?"})`);
+    });
+    window.addEventListener("unhandledrejection", (e) => {
+      dbg(`PROMISE REJECTION: ${e.reason?.message || e.reason}`);
+    });
+
+    function setStatus(text, type = "") {
+      const el = document.getElementById("status-msg");
+      el.textContent = text;
+      el.className = "status-msg" + (type ? " " + type : "");
+    }
 
     function getFullCatalog() {
       const map = new Map();
       for (const item of [...baseCatalog, ...extraCache]) {
-        if (item?.videoId && !map.has(item.videoId)) {
+        if (item && isValidVideoId(item.videoId) && !map.has(item.videoId)) {
           map.set(item.videoId, item);
         }
       }
@@ -350,47 +420,23 @@
     }
 
     function updateCatalogBadge() {
-      const total = getFullCatalog().length;
-      document.getElementById("catalog-badge").textContent = `Catálogo: ${total}`;
+      document.getElementById("catalog-badge").textContent = `Catálogo: ${getFullCatalog().length}`;
     }
 
     async function tryFetchCatalog() {
       try {
-        const res = await fetch("./catalogo.json");
+        const res = await fetch("./catalogo.json", { cache: "no-store" });
+        dbg(`fetch ./catalogo.json -> HTTP ${res.status}`);
         if (!res.ok) return;
         const data = await res.json();
         if (Array.isArray(data)) {
-          baseCatalog = data;
+          baseCatalog = data.filter(x => x && isValidVideoId(x.videoId));
           updateCatalogBadge();
-          setStatus(`Catálogo cargado: ${getFullCatalog().length} canciones (búsqueda a coste 0).`, "ok");
+          dbg(`Catálogo base válido: ${baseCatalog.length} temas (total con caché: ${getFullCatalog().length})`);
         }
       } catch (e) {
-        // Si se abre con file://, el usuario puede usar el botón "Cargar JSON"
+        dbg(`No se pudo cargar ./catalogo.json automáticamente: ${e.message}`);
       }
-    }
-
-    function loadState() {
-      try {
-        const savedCfg = JSON.parse(localStorage.getItem(STORAGE_KEY_CFG) || "{}");
-        config.workerUrl = savedCfg.workerUrl || DEFAULT_WORKER_URL;
-        config.ytApiKey = savedCfg.ytApiKey || "";
-        queue = JSON.parse(localStorage.getItem(STORAGE_KEY_QUEUE) || "[]");
-        extraCache = JSON.parse(localStorage.getItem(STORAGE_KEY_CACHE) || "[]");
-        currentIndex = parseInt(localStorage.getItem(STORAGE_KEY_INDEX) ?? "-1", 10);
-        if (isNaN(currentIndex) || currentIndex >= queue.length) {
-          currentIndex = queue.length > 0 ? 0 : -1;
-        }
-      } catch (e) {
-        queue = [];
-        extraCache = [];
-        currentIndex = -1;
-      }
-
-      document.getElementById("cfg-worker").value = config.workerUrl;
-      document.getElementById("cfg-ytkey").value = config.ytApiKey;
-      renderQueue();
-      updateCatalogBadge();
-      tryFetchCatalog();
     }
 
     function saveState() {
@@ -399,47 +445,148 @@
       localStorage.setItem(STORAGE_KEY_CACHE, JSON.stringify(extraCache));
     }
 
-    function setStatus(text, type = "") {
-      const el = document.getElementById("status-msg");
-      el.textContent = text;
-      el.className = "status-msg" + (type ? " " + type : "");
-    }
+    function loadState() {
+      // Limpia claves viejas v2 si tenían IDs rotos
+      localStorage.removeItem("cola_familiar_queue_v2");
+      localStorage.removeItem("cola_familiar_index_v2");
 
-    function onYouTubeIframeAPIReady() {
-      const initialVideoId = currentIndex >= 0 && queue[currentIndex] ? queue[currentIndex].videoId : "";
-      player = new YT.Player("yt-player", {
-        height: "100%",
-        width: "100%",
-        videoId: initialVideoId || undefined,
-        playerVars: { playsinline: 1, rel: 0 },
-        events: {
-          onReady: () => { playerReady = true; updateNowPlaying(); },
-          onStateChange: (event) => { if (event.data === YT.PlayerState.ENDED) playNext(); }
+      try {
+        const savedCfg = JSON.parse(localStorage.getItem(STORAGE_KEY_CFG) || "{}");
+        config.workerUrl = savedCfg.workerUrl || DEFAULT_WORKER_URL;
+        config.ytApiKey = savedCfg.ytApiKey || "";
+
+        const rawQueue = JSON.parse(localStorage.getItem(STORAGE_KEY_QUEUE) || "[]");
+        const removed = rawQueue.filter(x => !x || !isValidVideoId(x.videoId)).length;
+        queue = rawQueue.filter(x => x && isValidVideoId(x.videoId));
+        if (removed) dbg(`Limpiados ${removed} elementos con videoId inválido de la cola.`);
+
+        const rawCache = JSON.parse(localStorage.getItem(STORAGE_KEY_CACHE) || "[]");
+        extraCache = rawCache.filter(x => x && isValidVideoId(x.videoId));
+
+        currentIndex = parseInt(localStorage.getItem(STORAGE_KEY_INDEX) ?? "-1", 10);
+        if (isNaN(currentIndex) || currentIndex >= queue.length) {
+          currentIndex = queue.length > 0 ? 0 : -1;
         }
-      });
-    }
+      } catch (e) {
+        queue = [];
+        extraCache = [];
+        currentIndex = -1;
+        dbg(`Error leyendo localStorage: ${e.message}`);
+      }
 
-    function playAt(index) {
-      if (index < 0 || index >= queue.length) return;
-      currentIndex = index;
-      saveState();
+      document.getElementById("cfg-worker").value = config.workerUrl;
+      document.getElementById("cfg-ytkey").value = config.ytApiKey;
+      dbg(`Worker: ${config.workerUrl} | YT Key configurada: ${config.ytApiKey ? "SÍ" : "NO"} | Cola: ${queue.length}`);
+
       renderQueue();
-      updateNowPlaying();
-      if (playerReady && player) player.loadVideoById(queue[currentIndex].videoId);
-    }
-
-    function playNext() {
-      if (currentIndex + 1 < queue.length) playAt(currentIndex + 1);
-      else setStatus("Has llegado al final de la cola.", "");
-    }
-
-    function playPrev() {
-      if (currentIndex > 0) playAt(currentIndex - 1);
+      updateCatalogBadge();
+      tryFetchCatalog();
     }
 
     function updateNowPlaying() {
       const titleEl = document.getElementById("now-playing-title");
-      titleEl.textContent = (currentIndex >= 0 && queue[currentIndex]) ? queue[currentIndex].title : "Cola vacía";
+      const metaEl = document.getElementById("now-playing-meta");
+      const extBtn = document.getElementById("btn-yt-external");
+      const item = (currentIndex >= 0 && queue[currentIndex]) ? queue[currentIndex] : null;
+
+      if (!item) {
+        titleEl.textContent = "Cola vacía";
+        metaEl.textContent = `ID: — · Estado YT: ${playerReady ? "listo" : "cargando"}`;
+        extBtn.style.display = "none";
+        return;
+      }
+
+      titleEl.textContent = item.title;
+      metaEl.textContent = `ID: ${item.videoId} · Fuente: ${item.source || "?"} · YT: ${playerReady ? "listo" : "cargando"}`;
+      extBtn.href = `https://www.youtube.com/watch?v=${item.videoId}`;
+      extBtn.style.display = "inline-flex";
+    }
+
+    function ensurePlayerCreated(initialVideoId) {
+      if (player || !ytApiReady || !window.YT || !YT.Player) return;
+      const origin = window.location.protocol.startsWith("http") ? window.location.origin : undefined;
+      dbg(`Creando YT.Player (initialId=${initialVideoId || "ninguno"}, origin=${origin || "none"})`);
+
+      player = new YT.Player("yt-player", {
+        height: "100%",
+        width: "100%",
+        videoId: isValidVideoId(initialVideoId) ? initialVideoId : undefined,
+        playerVars: {
+          playsinline: 1,
+          rel: 0,
+          ...(origin ? { origin } : {})
+        },
+        events: {
+          onReady: () => {
+            playerReady = true;
+            dbg("YT.Player onReady");
+            updateNowPlaying();
+            if (currentIndex >= 0 && queue[currentIndex] && isValidVideoId(queue[currentIndex].videoId)) {
+              player.cueVideoById(queue[currentIndex].videoId);
+            }
+          },
+          onStateChange: (event) => {
+            dbg(`YT stateChange -> ${event.data}`);
+            if (event.data === YT.PlayerState.ENDED) playNext();
+          },
+          onError: (event) => {
+            const vid = queue[currentIndex]?.videoId || "?";
+            dbg(`YT onError -> código ${event.data} en videoId=${vid}`);
+            setStatus(`Error de YouTube (${event.data}) en ${vid}. Usa "Abrir en YT" o "Siguiente".`, "error");
+          }
+        }
+      });
+    }
+
+    window.onYouTubeIframeAPIReady = function() {
+      ytApiReady = true;
+      dbg("onYouTubeIframeAPIReady disparado");
+      const initialId = (currentIndex >= 0 && queue[currentIndex]) ? queue[currentIndex].videoId : "";
+      ensurePlayerCreated(initialId);
+    };
+
+    function playAt(index) {
+      if (index < 0 || index >= queue.length) return;
+      const item = queue[index];
+      currentIndex = index;
+      saveState();
+      renderQueue();
+      updateNowPlaying();
+
+      const vid = (item?.videoId || "").trim();
+      if (!isValidVideoId(vid)) {
+        dbg(`ID inválido en playAt(${index}): "${vid}"`);
+        setStatus(`ID inválido en "${item?.title}". Saltando...`, "error");
+        if (index + 1 < queue.length) setTimeout(() => playAt(index + 1), 350);
+        return;
+      }
+
+      dbg(`Reproduciendo [${index}] ${vid} — ${item.title}`);
+      if (playerReady && player && typeof player.loadVideoById === "function") {
+        player.loadVideoById(vid);
+      } else {
+        ensurePlayerCreated(vid);
+        // Fallback si YT.Player aún no está listo tras 1.2s
+        setTimeout(() => {
+          if (playerReady && player && typeof player.loadVideoById === "function") {
+            player.loadVideoById(vid);
+          } else {
+            dbg(`Fallback iframe directo para ${vid}`);
+            const wrap = document.querySelector(".player-wrap");
+            wrap.innerHTML = `<iframe src="https://www.youtube.com/embed/${vid}?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+            setStatus("Cargado en iframe directo (revisa chivatos si YT.Player no cargó).", "warn");
+          }
+        }, 1200);
+      }
+    }
+
+    function playNext() {
+      if (currentIndex + 1 < queue.length) playAt(currentIndex + 1);
+      else setStatus("Fin de la cola.", "");
+    }
+
+    function playPrev() {
+      if (currentIndex > 0) playAt(currentIndex - 1);
     }
 
     function escapeHtml(str) {
@@ -453,14 +600,16 @@
       document.getElementById("queue-count").textContent = `${queue.length} ${queue.length === 1 ? "canción" : "canciones"}`;
 
       if (queue.length === 0) {
-        listEl.innerHTML = `<li class="empty-state">Pide canciones arriba a Gemini o pega un enlace de YouTube aquí abajo.</li>`;
+        listEl.innerHTML = `<li class="empty-state">Cola vacía. Pide algo a Gemini o añade un ID manual.</li>`;
         updateNowPlaying();
         return;
       }
 
       listEl.innerHTML = queue.map((item, idx) => {
         const isPlaying = idx === currentIndex;
-        const tag = item.source === "local" ? `<span class="queue-tag">0 cuota</span>` : "";
+        const tag = item.source === "api"
+          ? `<span class="queue-tag api">API</span>`
+          : `<span class="queue-tag">0 cuota</span>`;
         return `
           <li class="queue-item ${isPlaying ? "playing" : ""}">
             <div class="queue-item-main" onclick="playAt(${idx})">
@@ -480,10 +629,11 @@
     }
 
     function insertTracks(newTracks, position = "next") {
-      if (!newTracks.length) return;
+      const valid = newTracks.filter(t => t && isValidVideoId(t.videoId));
+      if (!valid.length) return;
       const wasEmpty = queue.length === 0;
-      if (position === "end" || wasEmpty) queue.push(...newTracks);
-      else queue.splice(currentIndex >= 0 ? currentIndex + 1 : 0, 0, ...newTracks);
+      if (position === "end" || wasEmpty) queue.push(...valid);
+      else queue.splice(currentIndex >= 0 ? currentIndex + 1 : 0, 0, ...valid);
       if (wasEmpty) playAt(0);
       else { saveState(); renderQueue(); }
     }
@@ -504,7 +654,7 @@
       queue.splice(index, 1);
       if (queue.length === 0) {
         currentIndex = -1;
-        if (playerReady && player) player.stopVideo();
+        if (playerReady && player && typeof player.stopVideo === "function") player.stopVideo();
       } else if (index < currentIndex) currentIndex--;
       else if (currentIndex >= queue.length) currentIndex = queue.length - 1;
       saveState();
@@ -517,59 +667,75 @@
         .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     }
 
-    // Buscar coincidencia en el catálogo local antes de tocar YouTube API
+    // Búsqueda estricta en catálogo local (evita colar temas sin relación)
     function findInLocalCatalog(query) {
       const catalog = getFullCatalog();
       if (!catalog.length) return null;
-      const tokens = normalize(query).split(/[^a-z0-9]+/).filter(t => t.length > 1);
+      const qNorm = normalize(query).trim();
+      const tokens = qNorm.split(/[^a-z0-9]+/).filter(t => t.length >= 3);
       if (!tokens.length) return null;
 
       let best = null;
-      let bestScore = 0;
+      let bestHits = 0;
       for (const item of catalog) {
-        const hay = normalize(`${item.title} ${item.channel} ${item.playlist}`);
+        const hay = normalize(`${item.title} ${item.channel || ""}`);
         let hits = 0;
         for (const t of tokens) {
           if (hay.includes(t)) hits++;
         }
-        const score = hits / tokens.length;
-        if (score > bestScore) {
-          bestScore = score;
+        if (hits > bestHits) {
+          bestHits = hits;
           best = item;
         }
       }
-      return bestScore >= 0.6 ? { ...best, source: "local" } : null;
-    }
 
-    function extractYouTubeId(input) {
-      const trimmed = input.trim();
-      if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
-      try {
-        const url = new URL(trimmed);
-        if (url.hostname.includes("youtu.be")) return url.pathname.replace("/", "").slice(0, 11);
-        const v = url.searchParams.get("v");
-        if (v) return v.slice(0, 11);
-      } catch (e) {}
+      const needed = tokens.length === 1 ? 1 : Math.min(2, tokens.length);
+      if (best && bestHits >= needed) {
+        dbg(`MATCH LOCAL "${query}" -> ${best.videoId} (${best.title}) [hits=${bestHits}/${tokens.length}]`);
+        return { ...best, source: "local" };
+      }
+      dbg(`NO MATCH LOCAL "${query}" (mejor=${best?.title || "—"}, hits=${bestHits}/${tokens.length})`);
       return null;
     }
 
+    function extractYouTubeId(input) {
+      const trimmed = (input || "").trim();
+      if (isValidVideoId(trimmed)) return trimmed;
+      try {
+        const url = new URL(trimmed);
+        if (url.hostname.includes("youtu.be")) {
+          const id = url.pathname.replace("/", "").slice(0, 11);
+          return isValidVideoId(id) ? id : null;
+        }
+        const v = url.searchParams.get("v");
+        return v && isValidVideoId(v.slice(0, 11)) ? v.slice(0, 11) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
     async function searchYouTube(query) {
+      if (!config.ytApiKey) {
+        dbg(`API omitida para "${query}": no hay ytApiKey en Ajustes`);
+        return null;
+      }
       const endpoint =
         `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoCategoryId=10&maxResults=1` +
         `&q=${encodeURIComponent(query)}&key=${encodeURIComponent(config.ytApiKey)}`;
       const res = await fetch(endpoint);
-      if (!res.ok) throw new Error(`YouTube API error (${res.status})`);
+      dbg(`YouTube search "${query}" -> HTTP ${res.status}`);
+      if (!res.ok) throw new Error(`YouTube API HTTP ${res.status}`);
       const data = await res.json();
       const item = data?.items?.[0];
-      if (!item) return null;
+      const vid = item?.id?.videoId;
+      if (!isValidVideoId(vid)) return null;
 
       const track = {
-        videoId: item.id.videoId,
+        videoId: vid,
         title: item.snippet.title,
         channel: item.snippet.channelTitle || "",
         playlist: "cache-api"
       };
-      // Guardar en caché local para no volver a gastar cuota
       extraCache.push(track);
       saveState();
       updateCatalogBadge();
@@ -577,44 +743,45 @@
     }
 
     async function askGemini(userRequest) {
-      const catalog = getFullCatalog();
-      // Le damos a Gemini un resumen de tus playlists para que priorice canciones de tu catálogo
-      const playlists = [...new Set(catalog.map(c => c.playlist).filter(Boolean))].join(", ");
       const prompt = [
         "Eres el DJ de una cola familiar de YouTube Music.",
-        playlists ? `El catálogo local ya incluye estas playlists: ${playlists}.` : "",
         `Petición del usuario: "${userRequest}"`,
-        "Responde ÚNICAMENTE con un JSON válido (sin backticks ni texto extra) con esta forma:",
+        "Responde ÚNICAMENTE con un JSON válido (sin backticks ni texto extra):",
         '{"position":"next","songs":["Artista - Canción 1","Artista - Canción 2"]}',
-        'Usa "position":"next" por defecto o "end" si piden explícitamente al final.',
+        'Usa "position":"next" por defecto o "end" si piden al final.',
         "Si piden un estilo/década sin cantidad, propón 5 canciones."
-      ].filter(Boolean).join("\n");
+      ].join("\n");
 
       const res = await fetch(config.workerUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
       });
-      if (!res.ok) throw new Error(`Worker error (${res.status})`);
+      dbg(`Worker Gemini -> HTTP ${res.status}`);
+      if (!res.ok) throw new Error(`Worker HTTP ${res.status}`);
 
       const data = await res.json();
       const rawText = data?.candidates?.[0]?.content?.parts?.map(p => p.text || "").join("").trim()
         || String(data?.text || "").trim();
-      return JSON.parse(rawText.replace(/^```json\s*/i, "").replace(/```$/i, "").trim());
+      dbg(`Gemini raw: ${rawText.slice(0, 320)}`);
+      const clean = rawText.replace(/^```json\s*/i, "").replace(/```$/i, "").trim();
+      return JSON.parse(clean);
     }
 
-    // Eventos
+    // Eventos UI
     document.getElementById("catalog-file-input").addEventListener("change", async (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
       try {
         const data = JSON.parse(await file.text());
-        if (!Array.isArray(data)) throw new Error("El JSON debe ser un array de canciones.");
-        baseCatalog = data;
+        if (!Array.isArray(data)) throw new Error("El JSON debe ser un array.");
+        baseCatalog = data.filter(x => x && isValidVideoId(x.videoId));
         updateCatalogBadge();
-        setStatus(`Cargado ${file.name}: ${getFullCatalog().length} canciones disponibles.`, "ok");
+        setStatus(`Cargado ${file.name}: ${getFullCatalog().length} temas válidos.`, "ok");
+        dbg(`JSON manual cargado: ${baseCatalog.length} temas válidos.`);
       } catch (err) {
         setStatus(`Error leyendo JSON: ${err.message}`, "error");
+        dbg(`Error JSON manual: ${err.message}`);
       }
     });
 
@@ -626,7 +793,7 @@
       a.download = "catalogo.json";
       a.click();
       URL.revokeObjectURL(a.href);
-      setStatus(`Exportado catalogo.json con ${full.length} canciones.`, "ok");
+      setStatus(`Exportado catalogo.json (${full.length} temas).`, "ok");
     });
 
     document.getElementById("toggle-config").addEventListener("click", () => {
@@ -639,28 +806,46 @@
       localStorage.setItem(STORAGE_KEY_CFG, JSON.stringify(config));
       document.getElementById("config-panel").classList.remove("open");
       setStatus("Ajustes guardados.", "ok");
+      dbg(`Ajustes guardados. YT Key: ${config.ytApiKey ? "SÍ" : "NO"}`);
     });
 
     document.getElementById("btn-clear-queue").addEventListener("click", () => {
       queue = [];
       currentIndex = -1;
-      if (playerReady && player) player.stopVideo();
+      if (playerReady && player && typeof player.stopVideo === "function") player.stopVideo();
       saveState();
       renderQueue();
       setStatus("Cola vaciada.", "");
+      dbg("Cola vaciada.");
     });
 
     document.getElementById("btn-next").addEventListener("click", playNext);
     document.getElementById("btn-prev").addEventListener("click", playPrev);
 
+    document.getElementById("btn-copy-log").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(document.getElementById("debug-log").textContent);
+        setStatus("Log copiado al portapapeles.", "ok");
+      } catch (e) {
+        setStatus("No se pudo copiar el log.", "error");
+      }
+    });
+
+    document.getElementById("btn-clear-log").addEventListener("click", () => {
+      document.getElementById("debug-log").textContent = "Log limpiado.";
+    });
+
     document.getElementById("manual-form").addEventListener("submit", (e) => {
       e.preventDefault();
       const input = document.getElementById("manual-input");
       const vid = extractYouTubeId(input.value);
-      if (!vid) { setStatus("No parece un enlace o ID de YouTube válido.", "error"); return; }
-      insertTracks([{ videoId: vid, title: `Vídeo (${vid})`, source: "local" }], "next");
+      if (!vid) {
+        setStatus("ID o enlace no válido (debe tener 11 caracteres).", "error");
+        return;
+      }
+      insertTracks([{ videoId: vid, title: `Manual (${vid})`, source: "local" }], "next");
       input.value = "";
-      setStatus("Añadido como siguiente (0 cuota).", "ok");
+      setStatus(`Añadido ${vid} como siguiente.`, "ok");
     });
 
     document.getElementById("gemini-form").addEventListener("submit", async (e) => {
@@ -671,7 +856,8 @@
       if (!request) return;
 
       btn.disabled = true;
-      setStatus("Preguntando a Gemini...", "");
+      setStatus("Consultando a Gemini...", "");
+      dbg(`Petición usuario: "${request}"`);
 
       try {
         const plan = await askGemini(request);
@@ -680,6 +866,7 @@
         if (!songs.length) throw new Error("Gemini no devolvió canciones.");
 
         const tracks = [];
+        const missing = [];
         let localHits = 0;
         let apiHits = 0;
 
@@ -689,32 +876,48 @@
             tracks.push(local);
             localHits++;
           } else if (config.ytApiKey) {
-            setStatus(`Buscando en YouTube: ${q}...`, "");
+            setStatus(`Buscando en YT API: ${q}...`, "");
             const found = await searchYouTube(q);
-            if (found) { tracks.push(found); apiHits++; }
+            if (found) {
+              tracks.push(found);
+              apiHits++;
+            } else {
+              missing.push(q);
+            }
+          } else {
+            missing.push(q);
           }
         }
 
         if (!tracks.length) {
-          throw new Error(config.ytApiKey
-            ? "No se encontraron coincidencias ni en catálogo ni en YouTube."
-            : "No hubo coincidencia local. Añade tu YouTube API Key en Ajustes como respaldo.");
+          const msg = config.ytApiKey
+            ? `No se encontró nada ni en el JSON ni en YT API para: ${missing.join(", ")}`
+            : `No está en tu JSON (${missing.join(", ")}) y no tienes YouTube API Key en Ajustes.`;
+          throw new Error(msg);
         }
 
         insertTracks(tracks, position);
         input.value = "";
+        const warnText = missing.length ? ` Sin encontrar: ${missing.join(", ")}.` : "";
         setStatus(
-          `Añadidas ${tracks.length} canción(es) (${localHits} del catálogo a 0 cuota, ${apiHits} por API y guardadas en caché).`,
-          "ok"
+          `Añadidas ${tracks.length} (${localHits} JSON, ${apiHits} API).${warnText}`,
+          missing.length ? "warn" : "ok"
         );
       } catch (err) {
         setStatus(`Error: ${err.message}`, "error");
+        dbg(`ERROR FLUJO: ${err.message}`);
       } finally {
         btn.disabled = false;
       }
     });
 
     loadState();
+
+    // Cargar IFrame API al final
+    const ytScript = document.createElement("script");
+    ytScript.src = "https://www.youtube.com/iframe_api";
+    ytScript.onerror = () => dbg("ERROR cargando https://www.youtube.com/iframe_api");
+    document.head.appendChild(ytScript);
   </script>
 </body>
 </html>
