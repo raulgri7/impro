@@ -1,0 +1,1841 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorteo ImproLUNES 60 💜</title>
+    <style>
+        :root {
+            --color-lila-principal: #6c5ce7;
+            --color-lila-oscuro: #483d8b;
+            --color-fondo-claro: #f5f5f5;
+            --color-texto-claro: #ffffff;
+            --color-texto-oscuro: #333333;
+            --color-pro: #d63031;
+            --color-pro-bg: #fff0f0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            background-color: var(--color-fondo-claro);
+            color: var(--color-texto-oscuro);
+            min-height: 100vh;
+        }
+
+        h1 {
+            color: var(--color-lila-oscuro);
+            font-size: 2.5em;
+            margin-bottom: 5px;
+            cursor: pointer;
+        }
+
+        .logo-img {
+            max-width: 100%;
+            height: auto;
+            max-height: 100px;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .container {
+            background-color: var(--color-texto-claro);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            max-width: 800px;
+            width: 100%;
+            margin-top: 20px;
+            border-top: 5px solid var(--color-lila-principal);
+            display: flex;
+            flex-direction: column;
+            transition: border-top-color 0.3s ease;
+        }
+
+        body.modo-pro-activo .container {
+            border-top-color: var(--color-pro);
+        }
+
+        /* Barra del switch PRO */
+        .pro-switch-bar {
+            order: 0;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-bottom: 14px;
+            padding: 8px 12px;
+            border-radius: 10px;
+            background-color: #f4f2fc;
+            border: 1px solid #dfd8f7;
+            transition: all 0.25s ease;
+        }
+
+        body.modo-pro-activo .pro-switch-bar {
+            background-color: var(--color-pro-bg);
+            border-color: #f5c2c2;
+        }
+
+        .pro-switch-label {
+            font-size: 0.92em;
+            font-weight: bold;
+            color: var(--color-lila-oscuro);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        body.modo-pro-activo .pro-switch-label {
+            color: var(--color-pro);
+        }
+
+        .pro-switch-info {
+            font-size: 0.78em;
+            color: #666;
+            margin-right: auto;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 26px;
+            flex-shrink: 0;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            inset: 0;
+            background-color: #bbb;
+            transition: 0.25s;
+            border-radius: 999px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 20px;
+            width: 20px;
+            left: 3px;
+            bottom: 3px;
+            background-color: #ffffff;
+            transition: 0.25s;
+            border-radius: 50%;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+        }
+
+        input:checked + .slider {
+            background-color: var(--color-pro);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(24px);
+        }
+
+        .badge-pro {
+            display: inline-block;
+            font-size: 0.68em;
+            font-weight: bold;
+            text-transform: uppercase;
+            background-color: var(--color-pro);
+            color: #fff;
+            padding: 1px 5px;
+            border-radius: 4px;
+            margin-left: 5px;
+            vertical-align: middle;
+        }
+
+        .header-image {
+            order: 1;
+            width: 100%;
+            height: 150px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background-color: #f0f0f0;
+        }
+
+        .header-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 10px;
+        }
+
+        #sortear-btn {
+            order: 2;
+            width: 100%;
+            padding: 15px;
+            background-color: var(--color-lila-principal);
+            color: var(--color-texto-claro);
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-top: 5px;
+            margin-bottom: 30px;
+            transition: background-color 0.3s;
+        }
+
+        #sortear-btn:hover:not(:disabled) {
+            background-color: var(--color-lila-oscuro);
+        }
+
+        #sortear-btn:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+
+        .setup-section {
+            order: 4;
+            border-top: 2px dashed #ddd;
+            padding-top: 20px;
+            margin-top: 10px;
+        }
+
+        .setup-list {
+            margin-bottom: 25px;
+            padding: 0 10px;
+            display: flex;
+            gap: 20px;
+        }
+
+        .setup-list div {
+            flex: 1;
+        }
+
+        #resultados-sorteo {
+            order: 3;
+            padding-top: 0;
+            margin-top: 0;
+            margin-bottom: 0;
+        }
+
+        .resultado-grupo {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .resultado-grupo.nuevo {
+            background-color: #ede7f6;
+            border: 2px solid var(--color-lila-principal);
+            border-left: 5px solid var(--color-lila-principal);
+            font-size: 1.1em;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .resultado-grupo.nuevo strong.titulo-juego {
+            color: var(--color-lila-oscuro);
+            font-size: 1.2em;
+        }
+
+        .resultado-grupo.antiguo {
+            background-color: #f9f9f9;
+            color: #777;
+            border: 1px solid #ddd;
+            border-left: 3px solid #ddd;
+            font-size: 0.9em;
+        }
+
+        .etiqueta-bloque-show {
+            display: inline-block;
+            font-size: 0.72em;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #ffffff;
+            background-color: var(--color-lila-principal);
+            padding: 2px 8px;
+            border-radius: 999px;
+            margin-bottom: 6px;
+        }
+
+        .resultado-grupo strong.titulo-juego,
+        .resultado-grupo strong.actores-juego {
+            color: inherit;
+            font-size: 1.1em;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .juego-explicacion {
+            font-size: 0.85em;
+            color: #555;
+            margin: 6px 0 10px 0;
+            font-style: italic;
+            border-left: 3px solid var(--color-lila-principal);
+            padding-left: 8px;
+            display: block;
+        }
+
+        .guia-circunstancias {
+            font-size: 0.82em;
+            color: #3a3552;
+            background-color: rgba(255, 255, 255, 0.72);
+            border-left: 3px solid var(--color-lila-oscuro);
+            border-radius: 0 6px 6px 0;
+            padding: 8px 12px;
+            margin: 8px 0 12px 0;
+            line-height: 1.45;
+            text-align: left;
+        }
+
+        .guia-circunstancias p {
+            margin: 3px 0;
+        }
+
+        .guia-circunstancias strong {
+            color: var(--color-lila-oscuro);
+            display: inline !important;
+            font-size: 1em !important;
+        }
+
+        .btn-circunstancias {
+            margin-top: 6px;
+            padding: 7px 14px;
+            background-color: var(--color-lila-oscuro);
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            font-size: 0.82em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+            display: inline-block;
+        }
+
+        .btn-circunstancias:hover:not(:disabled) {
+            background-color: var(--color-lila-principal);
+        }
+
+        .btn-circunstancias:disabled {
+            opacity: 0.65;
+            cursor: wait;
+        }
+
+        .panel-ia-publico {
+            display: none;
+            margin-top: 10px;
+            padding: 12px 14px;
+            background-color: #ffffff;
+            border: 1px solid #b39ddb;
+            border-radius: 8px;
+            text-align: left;
+            font-size: 0.84em;
+            color: #222;
+            line-height: 1.5;
+            box-shadow: 0 2px 6px rgba(72, 61, 139, 0.08);
+        }
+
+        .panel-ia-publico.visible {
+            display: block;
+        }
+
+        .panel-ia-publico .ia-linea {
+            margin: 5px 0;
+        }
+
+        .panel-ia-publico .ia-error {
+            color: #b71c1c;
+            font-weight: 600;
+        }
+
+        .panel-ia-publico .ia-bloque + .ia-bloque {
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px dashed #b39ddb;
+        }
+
+        .panel-ia-publico .ia-titulo {
+            margin: 0 0 4px 0;
+            font-size: 0.8em;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            color: var(--color-lila-oscuro);
+        }
+
+        .list-display {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background-color: #f9f9f9;
+            height: 220px;
+            overflow-y: auto;
+            font-size: 0.9em;
+        }
+
+        .list-display label {
+            display: flex;
+            align-items: center;
+            margin: 3px 0;
+            cursor: pointer;
+        }
+
+        .list-display input[type="checkbox"] {
+            margin-right: 6px;
+            transform: scale(1.1);
+        }
+
+        .list-display label.ausente span {
+            text-decoration: line-through;
+            color: #c53929;
+            font-style: italic;
+        }
+
+        .list-display label.sorteado span {
+            color: #6c6c6c;
+            font-style: italic;
+        }
+
+        .list-display label.ejercicio-excluido span,
+        .list-display label.ejercicio-usado span {
+            text-decoration: line-through;
+            color: #999;
+            font-style: italic;
+        }
+
+        .list-display label.ejercicio-excluido input {
+            filter: hue-rotate(90deg);
+        }
+
+        .resultado-zoom {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            cursor: pointer;
+            padding: 20px;
+            box-sizing: border-box;
+            overflow-y: auto;
+        }
+
+        .resultado-zoom .resultado-grupo {
+            max-width: 95%;
+            width: 820px;
+            padding: 35px;
+            font-size: 1.8em;
+            border-radius: 15px;
+            background-color: var(--color-texto-claro);
+            border: 5px solid var(--color-lila-principal);
+            box-shadow: 0 0 50px rgba(108, 92, 231, 0.8);
+            text-align: center;
+            margin: auto;
+        }
+
+        .resultado-zoom .etiqueta-bloque-show {
+            font-size: 0.42em !important;
+            padding: 4px 12px;
+        }
+
+        .resultado-zoom .resultado-grupo strong.titulo-juego {
+            font-size: 1.4em !important;
+            margin-bottom: 12px;
+            color: var(--color-lila-oscuro);
+        }
+
+        .resultado-zoom .juego-explicacion {
+            font-size: 0.56em !important;
+            margin: 10px auto 12px auto;
+            max-width: 92%;
+            padding-left: 12px;
+            border-left-width: 5px;
+        }
+
+        .resultado-zoom .guia-circunstancias {
+            font-size: 0.48em !important;
+            margin: 10px auto 14px auto;
+            max-width: 92%;
+            padding: 10px 14px;
+        }
+
+        .resultado-zoom .resultado-grupo strong.actores-juego {
+            font-size: 1.15em !important;
+            color: var(--color-texto-oscuro);
+        }
+
+        .resultado-zoom .btn-circunstancias {
+            font-size: 0.48em !important;
+            padding: 10px 20px;
+            margin-top: 12px;
+        }
+
+        .resultado-zoom .panel-ia-publico {
+            font-size: 0.5em !important;
+            padding: 14px 18px;
+            margin-top: 12px;
+            max-width: 92%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="ruleta-audio" loop>
+        <source src="https://raulgri7.github.io/impro/482663__joao_janz__roulette-wheel-spin-loop-1.wav" type="audio/wav">
+        Tu navegador no soporta el elemento de audio.
+    </audio>
+
+    <audio id="bing-audio">
+        <source src="https://raulgri7.github.io/impro/83769__digifishmusic__skip_that_1.wav" type="audio/wav">
+        Tu navegador no soporta el elemento de audio.
+    </audio>
+
+    <h1 onclick="cerrarZoomSiExiste()">
+        <img src="https://raulgri7.github.io/impro/ballena60logo.jpg" alt="Logo Impro LAB 60" class="logo-img">
+    </h1>
+
+    <div class="container">
+        <div class="pro-switch-bar">
+            <span class="pro-switch-info" id="pro-switch-info">Modo Tradicional (32 impros)</span>
+            <label class="pro-switch-label" for="modo-pro-toggle">MODO PRO</label>
+            <label class="switch" title="Activa 24 impros PRO adicionales (de 2 a 4 personas y de TODOS)">
+                <input type="checkbox" id="modo-pro-toggle" onchange="toggleModoPro(this.checked)">
+                <span class="slider"></span>
+            </label>
+        </div>
+
+        <div class="header-image">
+            <img src="https://raulgri7.github.io/impro/improlab60.jpg" alt="Impro LAB 60 - Generador de Escenas Improvisadas">
+        </div>
+
+        <button id="sortear-btn" onclick="iniciarSorteo()">INICIAR SHOW (Apertura: Todos)</button>
+
+        <div id="resultados-sorteo"></div>
+
+        <div class="setup-section">
+            <h2>⚙️ Estado y Configuración</h2>
+            <div class="setup-list">
+                <div>
+                    <strong id="ejercicios-titulo">Ejercicios Disponibles (Marca para Excluir):</strong>
+                    <div id="ejercicios-display" class="list-display"></div>
+                </div>
+                <div>
+                    <strong>Participantes (Marca a los Ausentes):</strong>
+                    <div id="participantes-display" class="list-display"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const WORKER_URL = "https://generador-impro.raul-grigelmo3.workers.dev";
+        const EMOCIONES_VALIDAS = "alegría, tristeza, locura, asco, miedo, rabia, sorpresa, calma, aburrimiento, ansiedad";
+
+        const JUEGO_APERTURA = "Neutro+ entra y dice (ronda)";
+        const JUEGO_CIERRE = "2min. 1min. 30seg. 15seg";
+
+        const JUEGOS_SIN_IA = new Set([
+            "Tostadora",
+            "Neutro+ entra y dice (ronda)",
+            "Círculo de expertos",
+            "Director de orquesta",
+            "Tres en línea (cadena)"
+        ]);
+
+        const UNIVERSOS_ROTACION = [
+            "cotidiano de barrio, comercios y oficios",
+            "viajes, aeropuertos, trenes y vacaciones",
+            "familia, comunidad de vecinos y celebraciones",
+            "deportes, gimnasios, piscina y aficiones",
+            "hostelería, talleres, oficinas y servicios",
+            "trámites, hospitales, mudanzas y vida urbana"
+        ];
+
+        const LETRAS_DISPARADOR = "ABCDEFGHILMNOPRSTUV".split("");
+
+        const EXPLICACIONES_JUEGOS = {
+            // Tradicionales
+            "2min. 1min. 30seg. 15seg": "La misma escena se repite cuatro veces comprimiendo el tiempo cada vez, obligando a ir directos al grano.",
+            "50 años más tarde": "Los personajes se reencuentran medio siglo después, arrastrando el pasado y su nueva realidad física. O bien son personajes nuevos en el mismo lugar, 50 años después.",
+            "Abecedario": "A cada participante se le asigna una letra del Abecedario, y siempre tiene que empezar a hablar con esa letra.",
+            "Cambio de estilo": "A lo largo de la escena, se grita ¡Cambio! y los actores deben adoptar un género cinematográfico o teatral diferente.",
+            "Completar la frase": "Dos personas del público completan las frases de los actores.",
+            "Congelados": "A una señal, dos actores deben congelarse en su postura actual y los otros dos les reemplazan en la misma postura, empezando otra escena completamente distinta.",
+            "Detective": "Ha habido un crimen y el detective tiene que adivinar, quién ha muerto, cómo ha muerto y quién lo ha matado.",
+            "Cuatro Emociones": "El espacio se divide en cuatro zonas y cada cuadrante obliga a los actores a interpretar una emoción radicalmente distinta.",
+            "Entrevista rara": "Un presentador excéntrico entrevista a invitados peculiares con una característica física o manía inusual.",
+            "Estatuas": "El público coloca a los improvisadores en tres posturas: inicial, media y final, y la impro tiene que pasar por esas tres posturas.",
+            "Excusa para llegar tarde": "Un personaje llega tardísimo a una cita y debe inventar tres justificaciones por las que ha llegado tarde.",
+            "Final alternativo": "Se hace una impro, y cuando se termina, se rebobina a cierto momento, y hay que acabarla distinto.",
+            "Giratoria y esquinas": "Actúan dos, dos más se colocan detrás formando un cuadrado, y el director va cambiándoles de posición de manera que sólo los dos de delante improvisan.",
+            "Idioma inventado": "Se improvisa íntegramente en un idioma jerigonzoso o inventado, donde la emoción y la corporalidad mandan.",
+            "La caja que no se abre": "Todos entran de dos en dos. Hay una caja que nunca llegan a abrir; los últimos dos deciden si la abren o no.",
+            "Libro": "Uno lee frases sueltas de un libro, y el otro le da réplica improvisando.",
+            "Marcas": "Los actores tienen que meter en la impro palabras relacionadas con alguna cosa que les diga el público (ej: marcas de coche, marcas de ropa...).",
+            "Morir": "Los personajes deben encontrar una forma creativa, dramática o cómica de despedirse y morir en escena, las decide el público.",
+            "Neutro+ entra y dice (ronda)": "Todos. Uno espera en neutro, entra otro que le tiene que proponer la escena, y así pasan todos.",
+            "No me chilles que no te veo": "Con auriculares dos. Los otros dos hacen escena y tienen que repetir la misma escena los de los auriculares, que no habrán oído nada.",
+            "Objeto/Animal 100%": "Un personaje adopta por completo los manierismos, tics o la personalidad de un animal u objeto inanimado, poco a poco, en porcentajes.",
+            "Objeto misterioso (empieza cuando adivina)": "Un actor hace como que manipula un objeto; cuando el otro adivina qué objeto es, empieza la impro.",
+            "Objeto sin nombre, sin usar": "Hay un objeto en escena que no se puede nombrar ni usar, pero que afecta a los personajes o hablan de él sin nombrarlo.",
+            "Palabras que meter": "Los actores tienen que colar de forma natural en su diálogo una serie de palabras extrañas o impuestas.",
+            "Pitonisa": "Una adivina lee el futuro de un cliente; tiene que adivinar la respuesta a sus tres preguntas.",
+            "Secreto de dos y otro no sabe": "Dos personajes comparten un secreto jugoso del que el tercero está totalmente excluido, generando tensión cómica.",
+            "Sólo preguntas": "Toda la conversación entre los personajes debe desarrollarse exclusivamente a base de preguntas.",
+            "Sonidos/Banda sonora": "Los actores improvisan, y otros dos actores o alguien del público tiene que hacer sonidos ambientales.",
+            "Tema absurdo, emoción real": "Se improvisa sobre algo absurdo o irreal, pero los actores tienen que sentir como reales todas las emociones.",
+            "Títulos distintos + título escena": "Cada actor tiene un título distinto y tiene que llevar a eso la escena. La escena transcurre y son lo que diga el público.",
+            "Tostadora": "El que se gira, improvisa.",
+            "Votación público": "El público decide al finalizar la impro quién se va, y los que quedan tienen que repetir la impro haciendo el papel de ese actor. Se repite hasta que quede uno.",
+
+            // Nuevas Modo PRO
+            "A cámara lenta": "Toda la escena se representa en cámara lenta exagerada; el conflicto debe crecer aunque el cuerpo y la voz vayan despacio.",
+            "Ángel y Demonio": "Dos personajes hacen la escena; detrás de cada uno hay una voz (su ángel y su demonio) que le susurra qué hacer o decir.",
+            "Ascensor (estatus)": "Cada piso cambia el estatus de los personajes (del 1 al 5). Al abrirse y cerrarse la puerta, mandan las jerarquías nuevas.",
+            "Cámara escondida / Confesionario": "Mientras ocurre la escena, a una señal se congela y un personaje habla a cámara como en un reality confesando lo que realmente piensa.",
+            "Cambio de rol": "En mitad de la escena, cuando el presentador grita ¡Cambio!, las actrices se intercambian inmediatamente de personaje, postura y punto de vista.",
+            "Ciega y vidente (guiada)": "Una actriz tiene los ojos cerrados y se mueve por el espacio guiada solo por lo que le dice la otra (con tacto o voz).",
+            "Círculo de expertos": "Todos sentados en semicírculo. Un presentador lanza preguntas sobre un tema absurdo y cada experta contesta una palabra o una frase encadenada.",
+            "De espaldas": "Las dos actrices improvisan completamente de espaldas entre sí, sin mirarse; el cuerpo y el ritmo de voz sostienen la escena.",
+            "Director de orquesta": "Todos forman una escena coral o historia; una actriz dirige con gestos quién habla, más alto, más bajo o en silencio.",
+            "Doblaje en vivo": "Dos actrices actúan en silencio (mímica y gestos) mientras otras dos les ponen la voz desde el lateral sin avisar qué van a decir.",
+            "Eco / Repetir la última": "Cada personaje debe empezar su frase repitiendo literalmente las últimas 2 o 3 palabras que acaba de decir su compañera.",
+            "El último en pie": "Escena de 3 o 4 donde el público elimina por aplauso en mitad de la historia; las que quedan deben justificar la desaparición.",
+            "En una sola palabra": "Toda la escena se construye diciendo una sola palabra por turno, obligando a escuchar y apoyar la mirada.",
+            "Escena muda (solo sonido)": "No se puede decir ninguna palabra con sentido; solo gestos, mirada y sonidos no verbales para contar toda la historia.",
+            "Espejo": "Dos actrices juegan en pareja: una guía el movimiento y la expresión y la otra la imita al instante mientras improvisan la escena.",
+            "Flashback / Flashforward": "A la palmada del presentador, la escena salta al pasado (¿cómo empezó?) o al futuro (¿cómo acabó?) y luego vuelve al presente.",
+            "Hablar por el otro (manos)": "Una actriz habla y otra, escondida detrás, mete los brazos y hace todos los gestos de la primera.",
+            "Historia de tres cabezas": "Todos se sientan juntos formando un único sabio o narrador que responde al público diciendo exactamente una palabra por persona.",
+            "Interrupción constante": "Una escena normal de 2 o 3 donde el público o el presentador añade cada poco una interrupción inesperada (timbre, llamada, noticia).",
+            "La silla caliente": "Una actriz sentada defiende una postura o secreto mientras las demás le lanzan preguntas rápidas en cadena.",
+            "Lo que realmente quiere": "En mitad de la escena, el presentador para el tiempo y pide a un personaje que diga en voz alta su deseo secreto antes de seguir.",
+            "Ni sí ni no": "Conversación con tensión donde queda prohibido decir «sí», «no», «vale», «quizá» o mover la cabeza para asentir/negar.",
+            "Punto de vista (3 versiones)": "Se repite una misma escena breve 3 veces seguidas, cada vez vista desde la perspectiva exagerada de uno de los tres personajes.",
+            "Tres en línea (cadena)": "Todos en fila. Las dos primeras improvisan una escena rápida; entra la siguiente y sustituye a una manteniendo un detalle o frase."
+        };
+
+        const CIRCUNSTANCIAS_JUEGOS = {
+            // Tradicionales
+            "2min. 1min. 30seg. 15seg": {
+                preguntar: "Sí",
+                pedir: "Dónde están, quiénes son y/o un conflicto con bastante acción.",
+                ojo: "Cronómetro a mano; anunciar en voz alta cada sprint (1 min, 30 s, 15 s) para subir la tensión.",
+                formatoIA: "Quiénes son (3 opciones de grupo multitudinario para Todos), Dónde están (3 opciones), Conflicto rápido (3 opciones)."
+            },
+            "50 años más tarde": {
+                preguntar: "Sí",
+                pedir: "Dónde están y quiénes son (o un conflicto/título) para la primera escena.",
+                ojo: "El salto temporal de 50 años lo cortas y anuncias tú en el momento justo.",
+                formatoIA: "Quiénes son (3 opciones exactas para el número de actrices en escena), Dónde están (3 opciones), Conflicto inicial (3 opciones)."
+            },
+            "Abecedario": {
+                preguntar: "Sí",
+                pedir: "Dónde están y quiénes son + una letra inicial (o una letra fija asignada a cada jugadora, según la variante que hagáis).",
+                ojo: "Aclarar antes si se incluye o se salta la Ñ para no frenar el ritmo.",
+                formatoIA: "Quiénes son (3 opciones de grupo multitudinario para Todos), Dónde están (3 opciones), Letra inicial (3 letras variadas)."
+            },
+            "Cambio de estilo": {
+                preguntar: "Sí",
+                pedir: "Dónde están y quiénes son + 3 o 4 géneros/estilos (terror, wéstern, telenovela, musical, Shakespeare...).",
+                ojo: "Puedes pedir los estilos antes para tenerlos apuntados o dejar que el público los grite cuando digas «¡Cambio!».",
+                formatoIA: "Quiénes son (3 opciones exactas para el número de actrices en escena), Dónde están (3 opciones), Pack 1 de 4 estilos, Pack 2 de 4 estilos, Pack 3 de 4 estilos."
+            },
+            "Completar la frase": {
+                preguntar: "Sí",
+                pedir: "Dónde están y quiénes son (o tema). Durante la escena, el público completa en voz alta las frases a medias.",
+                ojo: "Avisar al público antes de empezar de que griten lo primero que se les ocurra cuando las actrices chasqueen los dedos o señalen.",
+                formatoIA: "Quiénes son y dónde están (3 opciones cortas para las 2 actrices en escena), Tema o conflicto (3 opciones)."
+            },
+            "Congelados": {
+                preguntar: "Solo al inicio (opcional)",
+                pedir: "Quiénes son y dónde están para arrancar la primera pareja.",
+                ojo: "A partir del primer «¡Congela!» no se pide nada más: todo nace de las posturas.",
+                formatoIA: "Quiénes son y dónde están (3 opciones simples para la pareja que arranca)."
+            },
+            "Detective": {
+                preguntar: "No (siempre detective y sospechoso)",
+                pedir: "1) Quién ha muerto, 2) Cómo ha muerto, 3) Quién lo ha matado.",
+                ojo: "La detective sale fuera de la sala mientras el público decide las 3 cosas.",
+                formatoIA: "3 tríos enlazados: Caso 1 (víctima / cómo murió / asesino), Caso 2 (víctima / cómo murió / asesino), Caso 3 (víctima / cómo murió / asesino)."
+            },
+            "Cuatro Emociones": {
+                preguntar: "Sí",
+                pedir: "Dónde están y quiénes son + 4 emociones distintas (una por cuadrante).",
+                ojo: "Repasar visualmente en el suelo qué emoción toca en cada zona antes de empezar.",
+                formatoIA: "Quiénes son (3 opciones exactas para las 3 actrices en escena), Dónde están (3 opciones), Pack 1 de 4 emociones distintas, Pack 2 de 4 emociones distintas, Pack 3 de 4 emociones distintas. Usa SOLO emociones de esta lista: " + EMOCIONES_VALIDAS + "."
+            },
+            "Entrevista rara": {
+                preguntar: "No (siempre es un plató/entrevista)",
+                pedir: "Tema del programa (opcional) + 1 manía, tic o característica física rara para cada invitado.",
+                ojo: "Dejar claro antes quién presenta y quiénes son los invitados.",
+                formatoIA: "Tema del programa (3 opciones), y 3 tríos de manías/tics cortas y actuables (9 ideas agrupadas de 3 en 3)."
+            },
+            "Estatuas": {
+                preguntar: "Opcional (ayuda pedir lugar o título)",
+                pedir: "Quiénes son, lugar y 3 posturas (inicial, media y final) para pasar por ellas en escena.",
+                ojo: "Las actrices deben memorizar bien las 3 posturas antes de arrancar.",
+                formatoIA: "Quiénes son (3 opciones exactas para el número de actrices en escena), Lugares (3 opciones), Posturas inicio (3 opciones), Posturas medio (3 opciones), Posturas final (3 opciones)."
+            },
+            "Excusa para llegar tarde": {
+                preguntar: "Sí (dónde están esperándola)",
+                pedir: "1) Quiénes son, 2) Dónde están y 3) 3 excusas concretas por las que llega tarde.",
+                ojo: "La que llega tarde sale fuera de la sala mientras se pactan el lugar y las 3 excusas.",
+                formatoIA: "Quiénes son (3 opciones exactas para las 3 actrices en escena), Dónde están esperándola (3 opciones), y 3 tríos de excusas enlazadas (Trío 1: 3 excusas; Trío 2: 3 excusas; Trío 3: 3 excusas)."
+            },
+            "Final alternativo": {
+                preguntar: "Sí",
+                pedir: "Dónde están y quiénes son para la escena inicial. Al terminar, pedir al público qué detalle cambiar (o desde dónde rebobinar) para el nuevo desenlace.",
+                ojo: "Tú marcas el «¡Rebobinamos!» y fijas el punto exacto desde el que retoman.",
+                formatoIA: "Quiénes son (3 opciones exactas para las 2 actrices en escena), Dónde están (3 opciones), Giro para el final alternativo (3 opciones)."
+            },
+            "Giratoria y esquinas": {
+                preguntar: "Sí",
+                pedir: "Dónde están y quiénes son los dos personajes fijos (Izquierda y Derecha) o una situación detonadora.",
+                ojo: "Recordar antes cuál es el personaje de la izquierda y cuál el de la derecha.",
+                formatoIA: "Dónde están (3 opciones), Parejas Izquierda y Derecha (3 opciones), Detonante (3 opciones)."
+            },
+            "Idioma inventado": {
+                preguntar: "Sí",
+                pedir: "Dónde están y quiénes son + (opcional) un idioma/acento inventado (ruso, japonés, marciano...).",
+                ojo: "Si hacen versión Subtítulos, aclarar al público qué pareja habla en galimatías y qué pareja traduce.",
+                formatoIA: "Quiénes son (3 opciones exactas para las 4 actrices en escena), Dónde están (3 opciones), Idioma o acento inventado (3 opciones)."
+            },
+            "La caja que no se abre": {
+                preguntar: "Solo dónde está la caja",
+                pedir: "Quiénes son los dos primeros, dónde está la caja (o dónde están) y qué pinta o ruido raro tiene.",
+                ojo: "Los personajes los inventa cada pareja al entrar; la última decide si la abre o no.",
+                formatoIA: "Quiénes son los dos primeros (3 opciones de 2 personajes), Dónde está la caja / dónde están (3 opciones), Qué pinta o ruido raro tiene (3 opciones)."
+            },
+            "Libro": {
+                preguntar: "Sí",
+                pedir: "Quiénes son y dónde están (el libro físico lo pones tú).",
+                ojo: "Mejor novela/narrativa con diálogo y acción, evitando diccionarios o poesía muy abstracta.",
+                formatoIA: "Quiénes son y dónde están (3 opciones cortas exactas para las 2 actrices en escena; NO inventes títulos de libros)."
+            },
+            "Marcas": {
+                preguntar: "Sí",
+                pedir: "Una categoría de marcas (coches, supermercados, ropa, bebidas...) + dónde están y quiénes son.",
+                ojo: "Evitar categorías demasiado técnicas con pocas marcas conocidas.",
+                formatoIA: "Quiénes son (3 opciones exactas para las 2 actrices en escena), Dónde están (3 opciones), Categoría de marcas (3 opciones)."
+            },
+            "Morir": {
+                preguntar: "Sí",
+                pedir: "Dónde están y quiénes son + una forma o causa de morir (dramática o absurda) para cada personaje.",
+                ojo: "Dejar claro antes qué muerte le corresponde a cada actriz.",
+                formatoIA: "Quiénes son y dónde están (3 opciones exactas para el número de actrices en escena), y 3 tríos de causas de muerte cortas y actuables (9 causas agrupadas de 3 en 3)."
+            },
+            "Neutro+ entra y dice (ronda)": {
+                preguntar: "No",
+                pedir: "Nada (todo lo proponen las actrices al entrar en rueda continua).",
+                ojo: "Mantener el ritmo ágil en las entradas y salidas.",
+                formatoIA: ""
+            },
+            "No me chilles que no te veo": {
+                preguntar: "Sí (solo para la 1.ª pareja)",
+                pedir: "Dónde están, quiénes son y/o un conflicto muy visual.",
+                ojo: "Las 2 que repiten deben llevar ya cascos con música alta (sin oír nada) antes de preguntar al público.",
+                formatoIA: "Quiénes son la primera pareja (3 opciones de 2 personajes), Dónde están (3 opciones), Conflicto muy visual (3 opciones)."
+            },
+            "Objeto/Animal 100%": {
+                preguntar: "Sí",
+                pedir: "Dónde están y quiénes son + un animal o un objeto concreto (para un personaje o para cada uno).",
+                ojo: "Tú marcas en voz alta los porcentajes (25 %... 50 %... 75 %... ¡100 %!) para guiar la transformación.",
+                formatoIA: "Quiénes son (3 opciones exactas para las 2 actrices en escena), Dónde están (3 opciones), Animal u objeto concreto (3 opciones)."
+            },
+            "Objeto misterioso (empieza cuando adivina)": {
+                preguntar: "No (nace de la mímica)",
+                pedir: "Un objeto concreto (físico y reconocible) para mimar.",
+                ojo: "La compañera que adivina sale fuera (o se susurra el objeto solo a la actriz que empieza).",
+                formatoIA: "Objeto cotidiano reconocible (3 opciones), Objeto raro o gracioso de mimar (3 opciones)."
+            },
+            "Objeto sin nombre, sin usar": {
+                preguntar: "Sí (clave el dónde están)",
+                pedir: "Un objeto concreto (el prohibido) + dónde están.",
+                ojo: "Recordar que está prohibido nombrar o tocar el objeto en toda la escena.",
+                formatoIA: "Dónde están (3 opciones), Objeto prohibido (3 opciones)."
+            },
+            "Palabras que meter": {
+                preguntar: "Sí",
+                pedir: "3 o 4 palabras sueltas (mejor raras o inconexas) + dónde están y quiénes son.",
+                ojo: "Repetirlas tú en voz alta (o tenerlas a la vista) para que no se olviden en mitad de la escena.",
+                formatoIA: "Quiénes son y dónde están (3 opciones exactas para las 2 actrices en escena), y 3 tríos de palabras sueltas (Trío 1: 3 palabras; Trío 2: 3 palabras; Trío 3: 3 palabras)."
+            },
+            "Pitonisa": {
+                preguntar: "No (siempre pitonisa y clienta)",
+                pedir: "3 preguntas típicas de tarot/futuro y 3 respuestas concretas, visuales y divertidas para adivinar.",
+                ojo: "La pitonisa sale fuera de la sala mientras se pactan las 3 preguntas y respuestas.",
+                formatoIA: "3 tríos enlazados de 3 en 3 (9 pares en total). REGLA ESTRICTA PARA PITONISA: Ignora trámites, bancos y burocracia. Las preguntas DEBEN ser consultas típicas de bola de cristal sobre el futuro (amor, pareja, riqueza, suerte, muerte, viajes, hijos) y las respuestas DEBEN ser cosas concretas, visuales, divertidas y fáciles de mimar o adivinar (NUNCA fechas vagas ni 'sí/no'). Ejemplo de tono: '¿Con quién me voy a casar? Con un domador de pulgas', '¿Cómo me haré rica? Vendiendo agua del grifo', '¿Dónde acabaré viviendo? En una rotonda'. Formatea en Trío 1 (3 preguntas y respuestas), Trío 2 (3 preguntas y respuestas), Trío 3 (3 preguntas y respuestas)."
+            },
+            "Secreto de dos y otro no sabe": {
+                preguntar: "Sí",
+                pedir: "Dónde están, relación entre los 3 y el secreto que comparten dos de ellos.",
+                ojo: "El tercer personaje sale fuera (o se tapa los oídos) cuando el público decide el secreto.",
+                formatoIA: "Dónde están y relación entre los 3 (3 opciones para 3 personajes), Secreto que comparten dos (3 opciones)."
+            },
+            "Sólo preguntas": {
+                preguntar: "Sí",
+                pedir: "Dónde están, quiénes son y una situación de conflicto o urgencia.",
+                ojo: "Cuanto más concreto sea el conflicto inicial, menos preguntas vacías salen.",
+                formatoIA: "Quiénes son (3 opciones exactas para las 2 actrices en escena), Dónde están (3 opciones), Situación de urgencia (3 opciones)."
+            },
+            "Sonidos/Banda sonora": {
+                preguntar: "Sí (clave el dónde están)",
+                pedir: "Un lugar con muchos sonidos posibles (cocina, taller, selva, dentista...) + relación.",
+                ojo: "Si los sonidos los hace el público, sacar antes a 2 voluntarios/as a un lateral.",
+                formatoIA: "Lugar con muchos sonidos (3 opciones), Quiénes son (3 opciones exactas para las 2 actrices en escena)."
+            },
+            "Tema absurdo, emoción real": {
+                preguntar: "Opcional (quiénes son ayuda)",
+                pedir: "Una situación o premisa absurda que los personajes viven con total normalidad y emociones reales ligadas a esa situación.",
+                ojo: "Las emociones deben nacer de la propia premisa absurda (como cuidar a un bebé dragón con ternura y miedo a la vez).",
+                formatoIA: "3 casos enlazados de premisa absurda actuable (para 2 personajes) + sus emociones reales acordes a esa situación: Caso 1 (Premisa — emociones reales que provoca), Caso 2 (Premisa — emociones reales que provoca), Caso 3 (Premisa — emociones reales que provoca)."
+            },
+            "Títulos distintos + título escena": {
+                preguntar: "Sí",
+                pedir: "1) Quiénes son (los dos personajes principales) y 2) Un título secreto distinto para cada actriz.",
+                ojo: "Es una impro de dos; sólo se define quiénes son ellas dos (los títulos de escena/personaje se pactan aparte). Llevar papel y boli o decirlos al oído.",
+                formatoIA: "Quiénes son (3 opciones de pareja de personajes para las 2 actrices en escena, SIN título general), y 3 parejas de títulos secretos distintos (Pareja 1: 2 títulos; Pareja 2: 2 títulos; Pareja 3: 2 títulos)."
+            },
+            "Tostadora": {
+                preguntar: "Solo título o lugar",
+                pedir: "Un título o lugar (común para todas las historias de la ronda, o uno nuevo por salto).",
+                ojo: "Tú controlas la campana/palmada para hacer saltar o parar a las jugadoras.",
+                formatoIA: ""
+            },
+            "Votación público": {
+                preguntar: "Sí",
+                pedir: "Dónde están y quiénes son para la primera escena. Tras cada ronda, el público vota con aplausos quién se va.",
+                ojo: "Que la 1.ª escena sea corta (1–1,5 min) para que las repeticiones manteniendo todos los papeles tengan ritmo.",
+                formatoIA: "Quiénes son (3 opciones exactas para las 3 actrices en escena), Dónde están (3 opciones), Conflicto inicial (3 opciones)."
+            },
+
+            // Nuevas Modo PRO
+            "A cámara lenta": {
+                preguntar: "Sí",
+                pedir: "Dónde están, quiénes son y una acción muy física o de urgencia.",
+                ojo: "A más urgencia del conflicto, más cómico queda el contraste en cámara lenta.",
+                formatoIA: "Quiénes son (3 opciones exactas para el número de actrices en escena), Dónde están (3 opciones), Acción urgente (3 opciones)."
+            },
+            "Ángel y Demonio": {
+                preguntar: "Sí",
+                pedir: "Quiénes son los dos protagonistas y una tentación o dilema moral.",
+                ojo: "Dejar claro antes qué pareja hace de ángel/demonio de cada protagonista (o 1 voz por cada una).",
+                formatoIA: "Quiénes son los 2 protagonistas (3 opciones), Dónde están (3 opciones), Dilema o tentación (3 opciones)."
+            },
+            "Ascensor (estatus)": {
+                preguntar: "No (siempre un ascensor)",
+                pedir: "Qué edificio es y un motivo por el que todos suben o bajan con prisa.",
+                ojo: "Tú cantas los pisos en voz alta («¡Piso 3!») para provocar el cambio de estatus.",
+                formatoIA: "Tipo de edificio (3 opciones), Motivo de la prisa (3 opciones)."
+            },
+            "Cámara escondida / Confesionario": {
+                preguntar: "Sí",
+                pedir: "Quiénes son, dónde están y qué tensión ocultan entre ellos.",
+                ojo: "Marca claramente el «¡Confesionario!» para que el resto se congele.",
+                formatoIA: "Quiénes son (3 opciones exactas para el número de actrices en escena), Dónde están (3 opciones), Tensión oculta (3 opciones)."
+            },
+            "Cambio de rol": {
+                preguntar: "Sí",
+                pedir: "Quiénes son (con roles muy contrastados) y dónde están.",
+                ojo: "Los cambios rápidos al final de la escena multiplican la risa.",
+                formatoIA: "Parejas con roles muy distintos (3 opciones), Dónde están (3 opciones), Conflicto (3 opciones)."
+            },
+            "Ciega y vidente (guiada)": {
+                preguntar: "Sí",
+                pedir: "Dónde están y qué misión concreta o arriesgada deben cumplir.",
+                ojo: "Vigilar la seguridad del espacio escénico (sin sillas ni obstáculos).",
+                formatoIA: "Quiénes son (3 opciones para 2 actrices), Dónde están (3 opciones), Misión delicada (3 opciones)."
+            },
+            "Círculo de expertos": {
+                preguntar: "Solo tema",
+                pedir: "Un tema absurdo o disparatado del que nadie sepa nada.",
+                ojo: "Mantener el ritmo muy vivo en la rueda.",
+                formatoIA: ""
+            },
+            "De espaldas": {
+                preguntar: "Sí",
+                pedir: "Quiénes son y una conversación íntima o de secretos.",
+                ojo: "Recordarles no girar la cabeza aunque el cuerpo pida mirar.",
+                formatoIA: "Quiénes son (3 opciones para 2 actrices), Dónde están (3 opciones), Secreto o tema (3 opciones)."
+            },
+            "Director de orquesta": {
+                preguntar: "Solo tema",
+                pedir: "Una historia o situación coral donde haya mucho ruido o diálogo posible.",
+                ojo: "Rotar a la directora si da tiempo.",
+                formatoIA: ""
+            },
+            "Doblaje en vivo": {
+                preguntar: "Sí",
+                pedir: "Quiénes son (2 personajes en escena) y dónde están.",
+                ojo: "Colocar a las dos dobladoras en el lateral con buena visibilidad de las caras.",
+                formatoIA: "Quiénes son los 2 personajes (3 opciones), Dónde están (3 opciones), Conflicto (3 opciones)."
+            },
+            "Eco / Repetir la última": {
+                preguntar: "Sí",
+                pedir: "Quiénes son y dónde están (mejor con un conflicto claro).",
+                ojo: "No frenar por una palabra suelta: que fluya como un juego de escucha.",
+                formatoIA: "Quiénes son (3 opciones exactas para el número de actrices en escena), Dónde están (3 opciones), Conflicto (3 opciones)."
+            },
+            "El último en pie": {
+                preguntar: "Sí",
+                pedir: "Quiénes son, dónde están y un objetivo común.",
+                ojo: "Las que salen dejan su personaje listo para ser nombrado o heredado.",
+                formatoIA: "Quiénes son (3 opciones exactas para el número de actrices en escena), Dónde están (3 opciones), Objetivo común (3 opciones)."
+            },
+            "En una sola palabra": {
+                preguntar: "Sí",
+                pedir: "Quiénes son y dónde están.",
+                ojo: "Insistir en pausas y mirada para que una sola palabra valga por un párrafo.",
+                formatoIA: "Quiénes son (3 opciones exactas para 2 actrices), Dónde están (3 opciones), Conflicto (3 opciones)."
+            },
+            "Escena muda (solo sonido)": {
+                preguntar: "Sí",
+                pedir: "Dónde están y un objeto o problema físico muy visual.",
+                ojo: "Sin lenguaje articulado; solo onomatopeyas, respiraciones y mirada.",
+                formatoIA: "Quiénes son (3 opciones exactas para el número de actrices en escena), Dónde están (3 opciones), Problema físico visual (3 opciones)."
+            },
+            "Espejo": {
+                preguntar: "Sí",
+                pedir: "Quiénes son y dónde están.",
+                ojo: "Empieza despacio para que la imitación sea real y luego acelera.",
+                formatoIA: "Quiénes son (3 opciones para 2 actrices), Dónde están (3 opciones)."
+            },
+            "Flashback / Flashforward": {
+                preguntar: "Sí",
+                pedir: "Quiénes son, dónde están y el detonante del presente.",
+                ojo: "Anunciar tú claramente: «¡5 años antes!» o «¡2 años después!».",
+                formatoIA: "Quiénes son (3 opciones exactas para el número de actrices en escena), Dónde están (3 opciones), Detonante en el presente (3 opciones)."
+            },
+            "Hablar por el otro (manos)": {
+                preguntar: "Sí",
+                pedir: "Quiénes son y una acción que requiera usar mucho las manos (cocinar, operar, maquillar...).",
+                ojo: "La actriz de detrás debe meter los brazos lo más pegados al cuerpo de la de delante.",
+                formatoIA: "Quiénes son (3 opciones para 2 personajes visibles), Dónde están (3 opciones), Acción manual (3 opciones)."
+            },
+            "Historia de tres cabezas": {
+                preguntar: "Solo tema o pregunta",
+                pedir: "Una pregunta absurda o un tema para que responda el oráculo colectivo.",
+                ojo: "El grupo responde en bloque diciendo una sola palabra por turno.",
+                formatoIA: "Tema o pregunta absurda para el oráculo (3 opciones)."
+            },
+            "Interrupción constante": {
+                preguntar: "Sí",
+                pedir: "Quiénes son, dónde están y una tarea que necesite concentración.",
+                ojo: "Tú vas lanzando las interrupciones en el momento de más tensión.",
+                formatoIA: "Quiénes son (3 opciones exactas para el número de actrices en escena), Dónde están (3 opciones), Tarea delicada (3 opciones)."
+            },
+            "La silla caliente": {
+                preguntar: "Sí",
+                pedir: "Quién es la interrogada y qué secreto o acusación absurda esconde.",
+                ojo: "Ritmo ágil de preguntas desde los laterales.",
+                formatoIA: "Quién es la interrogada (3 opciones), Dónde ocurre (3 opciones), Acusación absurda (3 opciones)."
+            },
+            "Lo que realmente quiere": {
+                preguntar: "Sí",
+                pedir: "Quiénes son y dónde están (situación cotidiana con cortesía).",
+                ojo: "Al parar la escena, pide que confiesen su verdadero deseo sin filtro.",
+                formatoIA: "Quiénes son (3 opciones exactas para 2 actrices), Dónde están (3 opciones), Situación cordial (3 opciones)."
+            },
+            "Ni sí ni no": {
+                preguntar: "Sí",
+                pedir: "Quiénes son, dónde están y un trato o negociación difícil.",
+                ojo: "El público pita o aplaude si alguien cae en «sí» o «no».",
+                formatoIA: "Quiénes son (3 opciones exactas para 2 actrices), Dónde están (3 opciones), Negociación o trato (3 opciones)."
+            },
+            "Punto de vista (3 versiones)": {
+                preguntar: "Sí",
+                pedir: "Quiénes son los 3 personajes y un suceso breve que todos vivieron.",
+                ojo: "Cada repetición exagera el punto de vista de una de ellas.",
+                formatoIA: "Quiénes son los 3 personajes (3 opciones), Dónde ocurrió (3 opciones), Suceso breve (3 opciones)."
+            },
+            "Tres en línea (cadena)": {
+                preguntar: "No",
+                pedir: "Nada (o una sola palabra disparadora para arrancar la primera pareja).",
+                ojo: "Sustituciones rápidas en el escenario manteniendo un elemento heredado.",
+                formatoIA: ""
+            }
+        };
+
+        const EJERCICIOS_TRADICIONALES_RAW = [
+            "2min. 1min. 30seg. 15seg;TODOS",
+            "50 años más tarde;4",
+            "Abecedario;TODOS",
+            "Cambio de estilo;3|2",
+            "Completar la frase;2",
+            "Congelados;4",
+            "Detective;2",
+            "Cuatro Emociones;3",
+            "Entrevista rara;4|3",
+            "Estatuas;3|2",
+            "Excusa para llegar tarde;3",
+            "Final alternativo;2",
+            "Giratoria y esquinas;4",
+            "Idioma inventado;4",
+            "La caja que no se abre;TODOS",
+            "Libro;2",
+            "Marcas;2",
+            "Morir;3|2",
+            "Neutro+ entra y dice (ronda);TODOS",
+            "No me chilles que no te veo;4",
+            "Objeto/Animal 100%;2",
+            "Objeto misterioso (empieza cuando adivina);2",
+            "Objeto sin nombre, sin usar;2",
+            "Palabras que meter;2",
+            "Pitonisa;3",
+            "Secreto de dos y otro no sabe;3",
+            "Sólo preguntas;2",
+            "Sonidos/Banda sonora;2",
+            "Tema absurdo, emoción real;2",
+            "Títulos distintos + título escena;2",
+            "Tostadora;TODOS",
+            "Votación público;3"
+        ];
+
+        const EJERCICIOS_PRO_RAW = [
+            "A cámara lenta;3|2",
+            "Ángel y Demonio;4",
+            "Ascensor (estatus);4|3",
+            "Cámara escondida / Confesionario;3|2",
+            "Cambio de rol;2",
+            "Ciega y vidente (guiada);2",
+            "Círculo de expertos;TODOS",
+            "De espaldas;2",
+            "Director de orquesta;TODOS",
+            "Doblaje en vivo;4",
+            "Eco / Repetir la última;3|2",
+            "El último en pie;4|3",
+            "En una sola palabra;2",
+            "Escena muda (solo sonido);3|2",
+            "Espejo;2",
+            "Flashback / Flashforward;3|2",
+            "Hablar por el otro (manos);4",
+            "Historia de tres cabezas;TODOS",
+            "Interrupción constante;3|2",
+            "La silla caliente;3|2",
+            "Lo que realmente quiere;2",
+            "Ni sí ni no;2",
+            "Punto de vista (3 versiones);3",
+            "Tres en línea (cadena);TODOS"
+        ];
+
+        const NOMBRES_PRO_SET = new Set(EJERCICIOS_PRO_RAW.map(e => e.split(';')[0]));
+
+        const EXCLUIDOS_POR_DEFECTO = [
+            "Cambio de estilo",
+            "Idioma inventado",
+            "Marcas",
+            "Objeto misterioso (empieza cuando adivina)",
+            "Objeto sin nombre, sin usar",
+            "Palabras que meter",
+            "Secreto de dos y otro no sabe",
+            "Sólo preguntas"
+        ];
+
+        const NOMBRES_INICIALES = [
+            "Alba", "Bea G", "Bea O", "Cristina L", "Cristina M",
+            "Elena", "Lucía", "María", "Marta", "Morella", "Vic"
+        ];
+
+        let modoPro = false;
+        let ejerciciosDisponibles = [];
+        let ejerciciosExcluidos = new Set(EXCLUIDOS_POR_DEFECTO);
+        let participantesDisponibles = [];
+        let participantesIniciales = [];
+        let participantesAusentes = new Set();
+        let participantesSorteados = new Set();
+        let ruletaIntervalId = null;
+        let minActoresRequeridos = 0;
+
+        // Fases del show: 'APERTURA' -> 'MITAD_1' -> 'INTERMEDIO' -> 'MITAD_2' -> 'CIERRE' -> 'FIN'
+        let faseShow = "APERTURA";
+
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        function procesarEjercicios(rawList, esPro = false) {
+            return rawList.map(e => {
+                const [nombre, actoresStr] = e.split(';');
+                const actores = actoresStr === 'TODOS'
+                    ? [0]
+                    : actoresStr.split('|').map(n => parseInt(n)).sort((a, b) => b - a);
+                return { nombre, actores, usado: false, esPro };
+            });
+        }
+
+        function obtenerEjerciciosActivos() {
+            return ejerciciosDisponibles.filter(e => modoPro || !e.esPro);
+        }
+
+        function toggleModoPro(activado) {
+            modoPro = Boolean(activado);
+            document.body.classList.toggle('modo-pro-activo', modoPro);
+            const infoEl = document.getElementById('pro-switch-info');
+            if (infoEl) {
+                infoEl.textContent = modoPro
+                    ? `Modo PRO activo (${ejerciciosDisponibles.length} impros: tradicionales + PRO)`
+                    : `Modo Tradicional (${EJERCICIOS_TRADICIONALES_RAW.length} impros)`;
+            }
+            mostrarEstadoSetup();
+        }
+
+        function inicializarDatos() {
+            participantesIniciales = [...NOMBRES_INICIALES];
+            participantesDisponibles = [...participantesIniciales];
+            ejerciciosDisponibles = [
+                ...procesarEjercicios(EJERCICIOS_TRADICIONALES_RAW, false),
+                ...procesarEjercicios(EJERCICIOS_PRO_RAW, true)
+            ].sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
+
+            faseShow = "APERTURA";
+
+            const actoresRequeridos = ejerciciosDisponibles
+                .filter(e => e.actores[0] > 0)
+                .flatMap(e => e.actores);
+
+            minActoresRequeridos = actoresRequeridos.length > 0
+                ? Math.min(...actoresRequeridos)
+                : 0;
+
+            mostrarEstadoSetup();
+            document.body.addEventListener('click', manejarZoomResultado);
+
+            document.getElementById('participantes-display').addEventListener('change', manejarAusencia);
+            document.getElementById('ejercicios-display').addEventListener('change', manejarExclusion);
+        }
+
+        function manejarExclusion(event) {
+            if (event.target.type === 'checkbox' && event.target.name === 'excluir-ejercicio') {
+                const nombre = event.target.value;
+                if (event.target.checked) ejerciciosExcluidos.add(nombre);
+                else ejerciciosExcluidos.delete(nombre);
+                mostrarEstadoSetup();
+            }
+        }
+
+        function manejarAusencia(event) {
+            if (event.target.type === 'checkbox') {
+                const nombre = event.target.value;
+                if (event.target.checked) participantesAusentes.add(nombre);
+                else participantesAusentes.delete(nombre);
+                reinicializarParticipantesDisponibles();
+                mostrarEstadoSetup();
+            }
+        }
+
+        function reinicializarParticipantesDisponibles() {
+            participantesDisponibles = participantesIniciales.filter(nombre =>
+                !participantesAusentes.has(nombre) && !participantesSorteados.has(nombre)
+            );
+        }
+
+        function obtenerTotalPresentes() {
+            return participantesIniciales.filter(n => !participantesAusentes.has(n)).length;
+        }
+
+        function mostrarEstadoSetup() {
+            const listaActiva = obtenerEjerciciosActivos();
+            const tituloEj = document.getElementById('ejercicios-titulo');
+            if (tituloEj) {
+                tituloEj.textContent = `Ejercicios Disponibles (${listaActiva.length} · Marca para Excluir):`;
+            }
+
+            const ejerciciosHTML = listaActiva
+                .map(e => {
+                    const esUsado = e.usado;
+                    const esExcluido = ejerciciosExcluidos.has(e.nombre);
+                    let estadoClase = '';
+                    let isDisabled = false;
+                    let isChecked = false;
+
+                    if (esUsado) { estadoClase = 'ejercicio-usado'; isDisabled = true; }
+                    else if (esExcluido) { estadoClase = 'ejercicio-excluido'; isChecked = true; }
+
+                    let actoresStr = e.actores[0] === 0 ? 'TODOS' : e.actores.join('|') + ' pers.';
+                    const badgePro = e.esPro ? '<span class="badge-pro">PRO</span>' : '';
+
+                    return `
+                        <label class="${estadoClase}">
+                            <input type="checkbox" name="excluir-ejercicio" value="${e.nombre}" ${isChecked ? 'checked' : ''} ${isDisabled ? 'disabled' : ''}>
+                            <span>${e.nombre} (${actoresStr})${badgePro}</span>
+                        </label>
+                    `;
+                })
+                .join('');
+            document.getElementById('ejercicios-display').innerHTML = ejerciciosHTML || '<p style="color:red;">Ninguno disponible</p>';
+
+            const participantesHTML = participantesIniciales
+                .map(nombre => {
+                    const isAusente = participantesAusentes.has(nombre);
+                    const isSorteado = participantesSorteados.has(nombre);
+                    let estadoClase = '';
+                    let estadoTexto = '';
+                    let isDisabled = false;
+                    let isChecked = false;
+
+                    if (isAusente) { estadoClase = 'ausente'; estadoTexto = '(Ausente)'; isChecked = true; }
+                    else if (isSorteado) { estadoClase = 'sorteado'; estadoTexto = '(Sorteado)'; isDisabled = true; }
+
+                    return `
+                        <label class="${estadoClase}">
+                            <input type="checkbox" value="${nombre}" ${isChecked ? 'checked' : ''} ${isDisabled ? 'disabled' : ''}>
+                            <span>${nombre} ${estadoTexto}</span>
+                        </label>
+                    `;
+                })
+                .join('');
+
+            document.getElementById('participantes-display').innerHTML = participantesHTML;
+
+            const btn = document.getElementById('sortear-btn');
+            const presentesRestantes = participantesDisponibles.length;
+            const totalPresentes = obtenerTotalPresentes();
+            const yaSorteados = totalPresentes - presentesRestantes;
+
+            const ejerciciosNumeradosRestantes = listaActiva
+                .filter(e => e.actores[0] > 0 && !e.usado && !ejerciciosExcluidos.has(e.nombre));
+
+            const intermediosDisponibles = listaActiva
+                .filter(e => e.actores[0] === 0 && e.nombre !== JUEGO_APERTURA && e.nombre !== JUEGO_CIERRE && !e.usado && !ejerciciosExcluidos.has(e.nombre));
+
+            const aperturaDisponible = listaActiva.find(e => e.nombre === JUEGO_APERTURA && !e.usado && !ejerciciosExcluidos.has(e.nombre));
+            const cierreDisponible = listaActiva.find(e => e.nombre === JUEGO_CIERRE && !e.usado && !ejerciciosExcluidos.has(e.nombre));
+
+            if (faseShow === "APERTURA") {
+                if (aperturaDisponible) {
+                    btn.disabled = false;
+                    btn.textContent = `🎬 INICIAR SHOW — Apertura: ${JUEGO_APERTURA} (Todos)`;
+                    btn.onclick = ejecutarAperturaShow;
+                    return;
+                } else {
+                    faseShow = "MITAD_1";
+                }
+            }
+
+            if (faseShow === "MITAD_1" && yaSorteados >= Math.floor(totalPresentes / 2) && totalPresentes > 0) {
+                if (intermediosDisponibles.length > 0) faseShow = "INTERMEDIO";
+                else faseShow = "MITAD_2";
+            }
+
+            if (faseShow === "INTERMEDIO") {
+                if (intermediosDisponibles.length > 0) {
+                    btn.disabled = false;
+                    btn.textContent = `🎭 MEDIO SHOW — Juego grupal (Todos)`;
+                    btn.onclick = ejecutarIntermedioShow;
+                    return;
+                } else {
+                    faseShow = "MITAD_2";
+                }
+            }
+
+            if ((faseShow === "MITAD_1" || faseShow === "MITAD_2") && (presentesRestantes < minActoresRequeridos || ejerciciosNumeradosRestantes.length === 0)) {
+                faseShow = "CIERRE";
+            }
+
+            if (faseShow === "CIERRE") {
+                if (cierreDisponible) {
+                    btn.disabled = false;
+                    btn.textContent = `🏁 CIERRE DEL SHOW — ${JUEGO_CIERRE} (Todos)`;
+                    btn.onclick = ejecutarCierreShow;
+                } else {
+                    faseShow = "FIN";
+                    btn.disabled = false;
+                    btn.textContent = "🔄 INICIAR NUEVA RONDA (Resetear Participantes)";
+                    btn.onclick = iniciarNuevaRonda;
+                }
+                return;
+            }
+
+            if (faseShow === "FIN") {
+                if (ejerciciosNumeradosRestantes.length === 0) {
+                    btn.disabled = true;
+                    btn.textContent = "✅ ¡FIN DEL SHOW! No quedan más ejercicios.";
+                    btn.onclick = null;
+                } else {
+                    btn.disabled = false;
+                    btn.textContent = "🔄 INICIAR NUEVA RONDA (Resetear Participantes)";
+                    btn.onclick = iniciarNuevaRonda;
+                }
+                return;
+            }
+
+            const etiquetaTramo = faseShow === "MITAD_1" ? "1.ª Mitad" : "2.ª Mitad";
+            btn.disabled = false;
+            btn.textContent = `SORTEAR ESCENA [${etiquetaTramo}] (Quedan ${presentesRestantes} personas)`;
+            btn.onclick = iniciarSorteo;
+        }
+
+        function ejecutarAperturaShow() {
+            if (ruletaIntervalId) return;
+            const btn = document.getElementById('sortear-btn');
+            btn.disabled = true;
+
+            const improApertura = ejerciciosDisponibles.find(e => e.nombre === JUEGO_APERTURA);
+            if (!improApertura) {
+                faseShow = "MITAD_1";
+                return mostrarEstadoSetup();
+            }
+
+            improApertura.usado = true;
+            faseShow = "MITAD_1";
+
+            const participantesPresentesTotales = obtenerTotalPresentes();
+            const resultadoTemporal = { impro: { nombre: '... ROTANDO ...', actores: participantesPresentesTotales }, grupo: [''] };
+            const nuevoResultadoElement = mostrarResultado(resultadoTemporal.impro, resultadoTemporal.grupo, "Apertura del Show");
+            const elementoZoom = abrirZoomResultado(nuevoResultadoElement);
+
+            iniciarRuleta(elementoZoom, {
+                impro: improApertura,
+                grupo: ["Todos"],
+                actores: participantesPresentesTotales
+            });
+        }
+
+        function ejecutarIntermedioShow() {
+            if (ruletaIntervalId) return;
+            const btn = document.getElementById('sortear-btn');
+            btn.disabled = true;
+
+            const intermediosDisponibles = obtenerEjerciciosActivos()
+                .filter(e => e.actores[0] === 0 && e.nombre !== JUEGO_APERTURA && e.nombre !== JUEGO_CIERRE && !e.usado && !ejerciciosExcluidos.has(e.nombre));
+
+            if (intermediosDisponibles.length === 0) {
+                faseShow = "MITAD_2";
+                return mostrarEstadoSetup();
+            }
+
+            const improElegida = intermediosDisponibles[Math.floor(Math.random() * intermediosDisponibles.length)];
+            improElegida.usado = true;
+            faseShow = "MITAD_2";
+
+            const participantesPresentesTotales = obtenerTotalPresentes();
+            const resultadoTemporal = { impro: { nombre: '... ROTANDO ...', actores: participantesPresentesTotales }, grupo: [''] };
+            const nuevoResultadoElement = mostrarResultado(resultadoTemporal.impro, resultadoTemporal.grupo, "Medio Show · Todos");
+            const elementoZoom = abrirZoomResultado(nuevoResultadoElement);
+
+            iniciarRuleta(elementoZoom, {
+                impro: improElegida,
+                grupo: ["Todos"],
+                actores: participantesPresentesTotales
+            });
+        }
+
+        function ejecutarCierreShow() {
+            if (ruletaIntervalId) return;
+            const btn = document.getElementById('sortear-btn');
+            btn.disabled = true;
+
+            const improCierre = ejerciciosDisponibles.find(e => e.nombre === JUEGO_CIERRE);
+            if (!improCierre) {
+                faseShow = "FIN";
+                return mostrarEstadoSetup();
+            }
+
+            improCierre.usado = true;
+            faseShow = "FIN";
+
+            const participantesPresentesTotales = obtenerTotalPresentes();
+            const resultadoTemporal = { impro: { nombre: '... ROTANDO ...', actores: participantesPresentesTotales }, grupo: [''] };
+            const nuevoResultadoElement = mostrarResultado(resultadoTemporal.impro, resultadoTemporal.grupo, "Cierre del Show");
+            const elementoZoom = abrirZoomResultado(nuevoResultadoElement);
+
+            iniciarRuleta(elementoZoom, {
+                impro: improCierre,
+                grupo: ["Todos"],
+                actores: participantesPresentesTotales
+            });
+        }
+
+        function iniciarNuevaRonda() {
+            participantesSorteados = new Set();
+            reinicializarParticipantesDisponibles();
+            faseShow = "MITAD_1";
+
+            document.getElementById('resultados-sorteo').insertAdjacentHTML('afterbegin', `
+                <div class="resultado-grupo nuevo" style="background-color: #fce4ec; border-color: #e91e63;">
+                    <strong class="titulo-juego">¡NUEVA RONDA INICIADA!</strong>
+                    <span class="juego-explicacion">Participantes reseteados. Sorteando con ejercicios restantes.</span>
+                    <strong class="actores-juego">Participantes reseteados.</strong>
+                </div>
+            `);
+
+            mostrarEstadoSetup();
+        }
+
+        function abrirZoomResultado(resultadoElement) {
+            const zoomExistente = document.querySelector('.resultado-zoom');
+            if (zoomExistente) zoomExistente.remove();
+
+            const zoomContainer = document.createElement('div');
+            zoomContainer.classList.add('resultado-zoom');
+
+            resultadoElement.remove();
+            zoomContainer.appendChild(resultadoElement);
+            document.body.appendChild(zoomContainer);
+
+            return resultadoElement;
+        }
+
+        function cerrarZoomSiExiste() {
+            const zoomContainer = document.querySelector('.resultado-zoom');
+            if (!zoomContainer) return;
+            const resultadosDiv = document.getElementById('resultados-sorteo');
+            const grupoZoomed = zoomContainer.querySelector('.resultado-grupo');
+            if (grupoZoomed) resultadosDiv.insertAdjacentElement('afterbegin', grupoZoomed);
+            zoomContainer.remove();
+            mostrarEstadoSetup();
+        }
+
+        function generarHtmlGuiaCircunstancias(nombreJuego) {
+            const c = CIRCUNSTANCIAS_JUEGOS[nombreJuego];
+            if (!c) return "";
+            return `
+                <div class="guia-circunstancias" onclick="event.stopPropagation()">
+                    <p><strong>¿Preguntar quiénes son / dónde están?:</strong> ${c.preguntar}</p>
+                    <p><strong>Qué pedir al público:</strong> ${c.pedir}</p>
+                    <p><strong>Ojo (logística en escena):</strong> ${c.ojo}</p>
+                </div>
+            `;
+        }
+
+        function escaparHtml(texto) {
+            return String(texto || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function formatearRespuestaIA(textoCrudo) {
+            const lineas = String(textoCrudo || "")
+                .split(/\r?\n/)
+                .map(l => l.trim())
+                .filter(Boolean);
+
+            if (!lineas.length) {
+                return `<p class="ia-error">No se recibieron propuestas del público.</p>`;
+            }
+
+            return lineas.map(linea => {
+                const limpia = linea.replace(/^[-*•]\s*/, "").replace(/\*\*/g, "");
+                const match = /^([^:]{2,60}):\s*(.+)$/.exec(limpia);
+                if (match) {
+                    return `<p class="ia-linea"><strong>${escaparHtml(match[1].trim())}:</strong> ${escaparHtml(match[2].trim())}</p>`;
+                }
+                return `<p class="ia-linea">${escaparHtml(limpia)}</p>`;
+            }).join("");
+        }
+
+        function construirPromptPublico({ nombreJuego, explicacion, guia, reglaReparto }) {
+            const copiaLetras = [...LETRAS_DISPARADOR];
+            shuffleArray(copiaLetras);
+            const letraA = copiaLetras[0];
+            const letraB = copiaLetras[1];
+            const semilla = Math.floor(Math.random() * 90000) + 10000;
+
+            return [
+                "Eres una persona del público de un espectáculo de improvisación en España, una noche cualquiera, con una caña en la mano. No eres una IA ni un guionista: gritas lo primero que se te ocurre desde lo que conoces de la vida, sin intentar quedar ingenioso.",
+                "",
+                "QUÉ TIPO DE PROPUESTAS BUSCAMOS:",
+                "- Ideas concretas, visuales y entendibles al oírlas una sola vez. Un actor tiene que poder empezar a jugar con ellas ya.",
+                "- Mejor una imagen precisa que una idea genérica: 'Cola del carnicero con el número 87' tiene más vida que 'Un mercado mágico'.",
+                "- Frases CORTAS, de 2 a 6 palabras. Solo alárgalas si el detalle lo necesita para entenderse.",
+                "- Las 3 opciones de cada bloque deben ser MUY distintas: otro ambiente, otra energía, otra estructura de frase. Nunca tres variantes de lo mismo ni la misma fórmula con distintos sustantivos.",
+                "- Puede haber humor, ternura, incomodidad o tontería. No todo tiene que ser un chiste.",
+                "",
+                "IMAGINACIÓN AL SERVICIO DEL JUEGO:",
+                "- Ajusta el realismo o la fantasía a lo que pide ESTE ejercicio. Si pide situaciones cotidianas, que sean de la vida real. Si pide absurdo, estilos, personajes imposibles o muertes disparatadas, entra en ese terreno con decisión.",
+                "- Incluso lo absurdo debe tener un detalle humano que se pueda interpretar: una necesidad, una vergüenza, una rivalidad, algo en juego.",
+                "- Una ocurrencia sencilla, concreta y un poco inesperada funciona mejor que una extravagancia sin recorrido.",
+                "",
+                "PARA NO CAER EN LO OBVIO:",
+                "- Descarta mentalmente las primeras ideas que te vengan: son las que tiene todo el mundo. Quédate con la tercera o la cuarta.",
+                `- Como pista indirecta, piensa en palabras que empiecen por ${letraA} o ${letraB} y deja que inspiren una o dos opciones del total, sin que se note.`,
+                `- Número de variación: ${semilla}. Que dos peticiones seguidas no se parezcan en nada.`,
+                "- PROHIBIDO (tópicos que siempre salen), salvo que el propio ejercicio los pida: monjas, curas, exnovios/exnovias, boybands, Zara, IKEA, churros, brujas, vampiros, zombis, piratas, alienígenas, magos, genios de la lámpara, superhéroes, viajes en el tiempo, 'abuela hacker', 'robot que...', 'el fin del mundo'.",
+                "",
+                "REGLAS DEL EJERCICIO (PRIORIDAD MÁXIMA):",
+                reglaReparto,
+                `Ejercicio sorteado: "${nombreJuego}".`,
+                explicacion ? `Dinámica del ejercicio: ${explicacion}` : "",
+                `Qué toca pedir al público: ${guia.pedir}`,
+                `Estructura exacta que debes devolver: ${guia.formatoIA}`,
+                "Respeta exactamente el número de opciones, personajes, parejas o bloques que exige el ejercicio. Si pide tríos enlazados, cada trío debe estar completo y sus elementos deben tener relación entre sí (pregunta-respuesta, víctima-causa-asesino...). Si hay una regla específica del juego, manda esa regla sobre cualquier consejo general de arriba.",
+                "",
+                "FORMATO: una línea por bloque con 'Etiqueta: opción 1, opción 2, opción 3', usando solo las etiquetas indicadas. Sin saludos, explicaciones, numeración, comillas ni Markdown."
+            ].filter(v => v !== undefined && v !== null).join("\n");
+        }
+
+        function construirPromptOriginal({ nombreJuego, explicacion, guia, reglaReparto }) {
+            const universoAleatorio = UNIVERSOS_ROTACION[Math.floor(Math.random() * UNIVERSOS_ROTACION.length)];
+            const semillaAleatoria = Math.floor(Math.random() * 9000) + 1000;
+
+            return [
+                `Semilla de variación #${semillaAleatoria}. Enfoca las ideas hacia el mundo de "${universoAleatorio}".`,
+                "Actúa como el público real de un taller o bolo de improvisación teatral en España.",
+                "REGLA DE ESTILO: Frases CORTAS, DIRECTAS y ACTUABLES (2 a 6 palabras por idea). Sin adornos literarios ni absurdos imposibles.",
+                "PROHIBIDO REPETIR CLICHÉS: No uses monjas, exnovios, boybands, curas, Zara, IKEA ni churros. Inventa combinaciones frescas y variadas (no siempre todos iguales).",
+                reglaReparto,
+                `Ejercicio sorteado: "${nombreJuego}".`,
+                explicacion ? `Dinámica: ${explicacion}` : "",
+                `Qué toca pedir al público: ${guia.pedir}`,
+                `Estructura exacta que debes devolver: ${guia.formatoIA}`,
+                "Si el juego pide tríos o bloques de 3, entrega 3 TRÍOS COMPLETOS enlazados de tres en tres (9 elementos en total).",
+                "Usa una línea por bloque o categoría con formato 'Etiqueta: opción 1, opción 2, opción 3'. Sin saludos ni texto extra."
+            ].filter(Boolean).join("\n");
+        }
+
+        async function pedirTextoIA(prompt, generationConfig) {
+            const cuerpo = { contents: [{ parts: [{ text: prompt }] }] };
+            if (generationConfig) cuerpo.generationConfig = generationConfig;
+
+            const response = await fetch(WORKER_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(cuerpo)
+            });
+
+            if (!response.ok) {
+                throw new Error(`Servidor caído (Status: ${response.status})`);
+            }
+
+            const data = await response.json();
+            let textoIA = "";
+            if (data?.candidates && data.candidates[0]?.content?.parts?.[0]?.text) {
+                textoIA = data.candidates[0].content.parts.map(p => p.text || "").join("\n").trim();
+            } else if (data?.text) {
+                textoIA = String(data.text).trim();
+            }
+
+            if (!textoIA) {
+                throw new Error("La IA respondió vacío.");
+            }
+            return textoIA;
+        }
+
+        function htmlBloqueIA(titulo, cuerpoHtml) {
+            return `<div class="ia-bloque"><p class="ia-titulo">${escaparHtml(titulo)}</p>${cuerpoHtml}</div>`;
+        }
+
+        async function consultarCircunstanciasIA(event, btn) {
+            event.stopPropagation();
+            const card = btn.closest('.resultado-grupo');
+            if (!card) return;
+
+            const nombreJuego = card.dataset.juego || "";
+            if (JUEGOS_SIN_IA.has(nombreJuego)) return;
+
+            const actoresTexto = card.dataset.actores || "";
+            const panelIA = card.querySelector('.panel-ia-publico');
+            if (!panelIA) return;
+
+            const guia = CIRCUNSTANCIAS_JUEGOS[nombreJuego] || {
+                preguntar: "Sí",
+                pedir: "Quiénes son, dónde están y un conflicto inicial.",
+                ojo: "",
+                formatoIA: "Quiénes son (3 opciones), Dónde están (3 opciones)."
+            };
+            const explicacion = EXPLICACIONES_JUEGOS[nombreJuego] || "";
+
+            const listaActrices = actoresTexto === "Todos"
+                ? []
+                : actoresTexto.split(",").map(s => s.trim()).filter(Boolean);
+            const numActrices = listaActrices.length;
+
+            let reglaReparto = "";
+            if (actoresTexto === "Todos") {
+                reglaReparto = "REPARTO EN ESCENA: TODOS (grupo grande de 8-11 personas). Cada opción de 'Quiénes son' DEBE ser un grupo multitudinario (ej: vecinos de una comunidad, pasajeros de un autobús, una excursión), NUNCA 2 ni 3 personas.";
+            } else if (numActrices > 0) {
+                reglaReparto = `REPARTO EN ESCENA: EXACTAMENTE ${numActrices} PERSONAS (${actoresTexto}). OBLIGATORIO: Cada una de las 3 opciones de 'Quiénes son' DEBE incluir exactamente ${numActrices} personajes/roles (si son ${numActrices}, NUNCA pongas solo 2 ni 3).`;
+            }
+
+            btn.disabled = true;
+            btn.textContent = "Público pensando...";
+            panelIA.classList.add('visible');
+
+            const cargando = `<p class="ia-linea">🎭 Pensando...</p>`;
+            let htmlOriginal = htmlBloqueIA("PROMPT ORIGINAL", cargando);
+            let htmlNuevo = htmlBloqueIA("NUEVO PROMPT", cargando);
+            const pintar = () => { panelIA.innerHTML = htmlOriginal + htmlNuevo; };
+            pintar();
+
+            const datosPrompt = { nombreJuego, explicacion, guia, reglaReparto };
+            const promptOriginal = construirPromptOriginal(datosPrompt);
+            const promptNuevo = construirPromptPublico(datosPrompt);
+
+            const tareaOriginal = pedirTextoIA(promptOriginal, null)
+                .then(texto => { htmlOriginal = htmlBloqueIA("PROMPT ORIGINAL", formatearRespuestaIA(texto)); })
+                .catch(err => { htmlOriginal = htmlBloqueIA("PROMPT ORIGINAL", `<p class="ia-error">Error: ${escaparHtml(err.message)}</p>`); })
+                .finally(pintar);
+
+            const tareaNueva = pedirTextoIA(promptNuevo, { temperature: 1.3, topP: 0.95 })
+                .then(texto => { htmlNuevo = htmlBloqueIA("NUEVO PROMPT", formatearRespuestaIA(texto)); })
+                .catch(err => { htmlNuevo = htmlBloqueIA("NUEVO PROMPT", `<p class="ia-error">Error: ${escaparHtml(err.message)}</p>`); })
+                .finally(pintar);
+
+            await Promise.all([tareaOriginal, tareaNueva]);
+
+            btn.textContent = "Otras circunstancias (IA)";
+            btn.disabled = false;
+        }
+
+        function iniciarRuleta(elementoResultado, resultadoFinal) {
+            const TAMANO_FIJO_RULETA = 6;
+            const DURACION_TOTAL = 2500;
+            const INTERVALO_INICIAL = 75;
+
+            const actoresDisponiblesRuleta = participantesIniciales.filter(nombre => !participantesAusentes.has(nombre));
+            const ejerciciosDisponiblesRuleta = obtenerEjerciciosActivos().map(e => e.nombre);
+
+            const nombreElemento = elementoResultado.querySelector('.titulo-juego');
+            const explicacionElemento = elementoResultado.querySelector('.juego-explicacion');
+            const guiaElemento = elementoResultado.querySelector('.guia-circunstancias');
+            const improvisanElemento = elementoResultado.querySelector('.actores-juego');
+            const btnCirc = elementoResultado.querySelector('.btn-circunstancias');
+            const panelIA = elementoResultado.querySelector('.panel-ia-publico');
+            const ruletaAudio = document.getElementById('ruleta-audio');
+            const bingAudio = document.getElementById('bing-audio');
+
+            let tiempoTranscurrido = 0;
+            elementoResultado.style.cursor = 'wait';
+            if (btnCirc) btnCirc.style.display = 'none';
+            if (guiaElemento) guiaElemento.style.display = 'none';
+
+            ruletaAudio.play().catch(e => console.log('Audio no iniciado.'));
+
+            const rotar = () => {
+                const improFalsa = ejerciciosDisponiblesRuleta[Math.floor(Math.random() * ejerciciosDisponiblesRuleta.length)];
+                shuffleArray(actoresDisponiblesRuleta);
+                const grupoFalso = actoresDisponiblesRuleta.slice(0, TAMANO_FIJO_RULETA).join(', ');
+
+                nombreElemento.textContent = improFalsa;
+                if (explicacionElemento) explicacionElemento.textContent = "Girando ruleta...";
+                improvisanElemento.textContent = grupoFalso;
+            };
+
+            const loopRuleta = () => {
+                const porcentaje = Math.min(tiempoTranscurrido / DURACION_TOTAL, 1);
+                const factorDesaceleracion = porcentaje * porcentaje;
+                const maxIntervalo = 500;
+                const nuevoIntervalo = INTERVALO_INICIAL + (maxIntervalo - INTERVALO_INICIAL) * factorDesaceleracion;
+
+                rotar();
+                tiempoTranscurrido += nuevoIntervalo;
+
+                if (tiempoTranscurrido < DURACION_TOTAL) {
+                    ruletaIntervalId = setTimeout(loopRuleta, nuevoIntervalo);
+                } else {
+                    clearTimeout(ruletaIntervalId);
+                    ruletaIntervalId = null;
+
+                    ruletaAudio.pause();
+                    ruletaAudio.currentTime = 0;
+                    bingAudio.play().catch(e => console.log('Audio BING no iniciado.'));
+
+                    const nombreFinal = resultadoFinal.impro.nombre;
+                    const grupoFinalTexto = resultadoFinal.grupo.join(', ');
+                    const textoExplicacion = EXPLICACIONES_JUEGOS[nombreFinal] || "Ejercicio libre de improvisación.";
+                    const guiaFinal = CIRCUNSTANCIAS_JUEGOS[nombreFinal];
+                    const ocultarBotonIA = JUEGOS_SIN_IA.has(nombreFinal);
+
+                    elementoResultado.dataset.juego = nombreFinal;
+                    elementoResultado.dataset.actores = grupoFinalTexto;
+
+                    nombreElemento.innerHTML = escaparHtml(nombreFinal) + (NOMBRES_PRO_SET.has(nombreFinal) ? ' <span class="badge-pro">PRO</span>' : '');
+                    if (explicacionElemento) explicacionElemento.textContent = textoExplicacion;
+                    if (guiaElemento && guiaFinal) {
+                        guiaElemento.innerHTML = `
+                            <p><strong>¿Preguntar quiénes son / dónde están?:</strong> ${guiaFinal.preguntar}</p>
+                            <p><strong>Qué pedir al público:</strong> ${guiaFinal.pedir}</p>
+                            <p><strong>Ojo (logística en escena):</strong> ${guiaFinal.ojo}</p>
+                        `;
+                        guiaElemento.style.display = 'block';
+                    }
+                    improvisanElemento.textContent = grupoFinalTexto;
+
+                    if (panelIA) {
+                        panelIA.innerHTML = "";
+                        panelIA.classList.remove('visible');
+                    }
+                    if (btnCirc) {
+                        if (ocultarBotonIA) btnCirc.style.display = 'none';
+                        else {
+                            btnCirc.textContent = "Circunstancias";
+                            btnCirc.style.display = 'inline-block';
+                        }
+                    }
+
+                    elementoResultado.style.cursor = 'pointer';
+                }
+            };
+
+            loopRuleta();
+        }
+
+        function iniciarSorteo() {
+            if (ruletaIntervalId) return;
+
+            const btn = document.getElementById('sortear-btn');
+            btn.disabled = true;
+
+            const N = participantesDisponibles.length;
+
+            let ejerciciosPosibles = obtenerEjerciciosActivos()
+                .filter(e => e.actores[0] > 0 && !e.usado && !ejerciciosExcluidos.has(e.nombre));
+
+            let improElegida = null;
+            let actoresReales = 0;
+
+            let ejerciciosAjustados = ejerciciosPosibles.filter(e =>
+                e.actores[e.actores.length - 1] <= N
+            );
+
+            let ejerciciosFiltrados = ejerciciosAjustados.filter(e => {
+                const opcionesQueCaben = e.actores.filter(a => a <= N);
+                const cumpleAntiUno = opcionesQueCaben.some(a => (N - a) !== 1);
+                if (!cumpleAntiUno) return false;
+
+                if (N === 5 && e.actores.includes(4)) {
+                    if (!e.actores.includes(3) && !e.actores.includes(2)) return false;
+                }
+                return true;
+            });
+
+            if (ejerciciosFiltrados.length > 0) ejerciciosAjustados = ejerciciosFiltrados;
+            if (ejerciciosAjustados.length === 0) {
+                faseShow = "CIERRE";
+                return mostrarEstadoSetup();
+            }
+
+            const indiceImpro = Math.floor(Math.random() * ejerciciosAjustados.length);
+            improElegida = ejerciciosAjustados[indiceImpro];
+
+            for (const numActores of improElegida.actores) {
+                if (numActores <= N) { actoresReales = numActores; break; }
+            }
+
+            if (N === 5) {
+                if (improElegida.actores.includes(3)) actoresReales = 3;
+                else if (improElegida.actores.includes(2)) actoresReales = 2;
+            } else if (N === 3 && improElegida.actores.includes(3)) {
+                actoresReales = 3;
+            } else if (N === 2 && improElegida.actores.includes(2)) {
+                actoresReales = 2;
+            }
+
+            improElegida.usado = true;
+
+            const grupoElegido = [];
+            const disponiblesParaSorteo = [...participantesDisponibles];
+
+            for (let i = 0; i < actoresReales; i++) {
+                const indicePersona = Math.floor(Math.random() * disponiblesParaSorteo.length);
+                grupoElegido.push(disponiblesParaSorteo.splice(indicePersona, 1)[0]);
+            }
+
+            grupoElegido.forEach(nombre => participantesSorteados.add(nombre));
+            reinicializarParticipantesDisponibles();
+
+            const etiquetaBloque = faseShow === "MITAD_1" ? "1.ª Mitad del Show" : "2.ª Mitad del Show";
+            const resultadoTemporal = { impro: { nombre: '... ROTANDO ...', actores: actoresReales }, grupo: [''] };
+            const nuevoResultadoElement = mostrarResultado(resultadoTemporal.impro, resultadoTemporal.grupo, etiquetaBloque);
+            const elementoZoom = abrirZoomResultado(nuevoResultadoElement);
+
+            iniciarRuleta(elementoZoom, { impro: improElegida, grupo: grupoElegido, actores: actoresReales });
+        }
+
+        function mostrarResultado(impro, grupo, etiquetaBloque = "") {
+            const resultadosDiv = document.getElementById('resultados-sorteo');
+
+            const resultadoAnterior = resultadosDiv.querySelector('.resultado-grupo.nuevo');
+            if (resultadoAnterior) {
+                resultadoAnterior.classList.remove('nuevo');
+                resultadoAnterior.classList.add('antiguo');
+            }
+
+            const grupoTexto = grupo.join(', ');
+            const textoExplicacion = EXPLICACIONES_JUEGOS[impro.nombre] || "";
+            const htmlGuia = generarHtmlGuiaCircunstancias(impro.nombre);
+            const ocultarBotonIA = JUEGOS_SIN_IA.has(impro.nombre);
+            const htmlEtiqueta = etiquetaBloque ? `<span class="etiqueta-bloque-show">${escaparHtml(etiquetaBloque)}</span>` : "";
+            const badgePro = NOMBRES_PRO_SET.has(impro.nombre) ? ' <span class="badge-pro">PRO</span>' : '';
+
+            const nuevoResultadoHTML = `
+                <div class="resultado-grupo nuevo" data-juego="${escaparHtml(impro.nombre)}" data-actores="${escaparHtml(grupoTexto)}">
+                    ${htmlEtiqueta}
+                    <strong class="titulo-juego">${escaparHtml(impro.nombre)}${badgePro}</strong>
+                    <span class="juego-explicacion">${escaparHtml(textoExplicacion)}</span>
+                    ${htmlGuia}
+                    <strong class="actores-juego">${escaparHtml(grupoTexto)}</strong>
+                    <button type="button" class="btn-circunstancias" style="${ocultarBotonIA ? 'display:none;' : ''}" onclick="consultarCircunstanciasIA(event, this)">Circunstancias</button>
+                    <div class="panel-ia-publico" onclick="event.stopPropagation()"></div>
+                </div>
+            `;
+
+            resultadosDiv.insertAdjacentHTML('afterbegin', nuevoResultadoHTML);
+            return resultadosDiv.querySelector('.resultado-grupo.nuevo');
+        }
+
+        function manejarZoomResultado(event) {
+            if (ruletaIntervalId) return;
+            if (event.target.closest('.btn-circunstancias') || event.target.closest('.panel-ia-publico') || event.target.closest('.guia-circunstancias')) {
+                return;
+            }
+
+            let resultadoGrupo = event.target.closest('.resultado-grupo');
+            const resultadosDiv = document.getElementById('resultados-sorteo');
+            const btn = document.getElementById('sortear-btn');
+
+            if ((resultadoGrupo && resultadoGrupo.parentNode.classList.contains('resultado-zoom')) || event.target.classList.contains('resultado-zoom')) {
+                const zoomContainer = event.target.classList.contains('resultado-zoom') ? event.target : resultadoGrupo.parentNode;
+                const grupoZoomed = zoomContainer.querySelector('.resultado-grupo');
+
+                if (grupoZoomed) resultadosDiv.insertAdjacentElement('afterbegin', grupoZoomed);
+                zoomContainer.remove();
+
+                if (btn.disabled) mostrarEstadoSetup();
+                return;
+            }
+
+            if (resultadoGrupo && !resultadoGrupo.parentNode.classList.contains('resultado-zoom')) {
+                abrirZoomResultado(resultadoGrupo);
+            }
+        }
+
+        window.onload = inicializarDatos;
+    </script>
+
+    <hr class="noprint" style="margin-top: 40px; border-color: #ccc;">
+    <div class="noprint" style="text-align: center; margin-top: 20px; padding-bottom: 20px;">
+        <a href="https://raulgri7.github.io/impro/index.html" style="
+            text-decoration: none;
+            color: #5f6368;
+            font-weight: bold;
+            padding: 10px 20px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        ">
+            ← Volver al Menú Principal
+        </a>
+    </div>
+
+</body>
+</html>
