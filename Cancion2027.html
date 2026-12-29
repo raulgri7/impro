@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Canción para empezar 2027 🎉</title>
+<link href="https://fonts.googleapis.com/css2?family=Bungee+Shade&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--noche:#1a0736;--fucsia:#ff2e93;--oro:#ffd166;--cian:#2ee6d6;--crema:#fff6e9}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Outfit,system-ui,sans-serif;color:var(--crema);min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px 16px;overflow-x:hidden;
+background:radial-gradient(circle at 15% 10%,#6a1b9a 0,transparent 45%),radial-gradient(circle at 90% 85%,#b0135f 0,transparent 45%),var(--noche)}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+main{width:100%;max-width:980px;display:grid;gap:32px;align-items:center;text-align:center}
+h1{font-size:clamp(1.3rem,5vw,2.1rem);line-height:1.2}
+h1 span{display:block;font:400 clamp(4.2rem,21vw,8.5rem)/1.1 'Bungee Shade',Impact,sans-serif;color:var(--oro);text-shadow:0 0 30px #ff2e9399}
+.cuenta{margin:8px 0 22px;font-weight:600;color:var(--cian);font-variant-numeric:tabular-nums;min-height:1.4em}
+.disco{width:min(62vw,280px);aspect-ratio:1;margin:auto;border-radius:50%;display:grid;place-items:center;animation:girar 6s linear infinite;
+background:radial-gradient(circle,var(--noche) 0 3%,transparent 3.5%),radial-gradient(circle,var(--fucsia) 0 17%,var(--oro) 17.5% 19%,transparent 19.5%),conic-gradient(transparent 0 12%,#fff3 17%,transparent 23% 62%,#fff3 67%,transparent 73%),repeating-radial-gradient(circle,#0b0612 0 3px,#24182f 4px 5px);
+box-shadow:0 0 60px #ff2e9366}
+.disco.fiesta{animation-duration:.8s}
+@keyframes girar{to{transform:rotate(1turn)}}
+.eq{display:flex;justify-content:center;align-items:end;gap:5px;height:44px;margin-top:22px}
+.eq i{width:8px;height:100%;border-radius:4px;background:linear-gradient(var(--cian),var(--fucsia));transform-origin:bottom;animation:eq .9s ease-in-out infinite alternate}
+@keyframes eq{from{transform:scaleY(.15)}}
+form{display:grid;gap:16px;text-align:left;padding:clamp(20px,5vw,32px);border-radius:28px;background:#ffffff14;border:1px solid #ffffff33;backdrop-filter:blur(14px)}
+form p{line-height:1.5}
+label{display:grid;gap:6px;font-weight:600}
+input{width:100%;font:inherit;font-size:1rem;padding:15px 16px;border-radius:14px;border:2px solid transparent;background:var(--crema);color:var(--noche)}
+input:focus-visible{outline:none;border-color:var(--cian);box-shadow:0 0 0 4px #2ee6d655}
+button{font:800 1.1rem Outfit,system-ui,sans-serif;padding:17px;border:0;border-radius:99px;cursor:pointer;color:var(--noche);background:linear-gradient(90deg,var(--oro),#ff8a5c,var(--fucsia));box-shadow:0 8px 24px #ff2e9366;transition:transform .15s}
+button:hover:not(:disabled){transform:translateY(-2px)}
+button:focus-visible{outline:3px solid var(--cian);outline-offset:3px}
+button:disabled{opacity:.6;cursor:wait}
+#status{text-align:center;line-height:1.5;overflow-wrap:anywhere}
+#status:empty{display:none}
+#status a{color:var(--cian);font-weight:600}
+.nota{font-size:.82rem;text-align:center;opacity:.75}
+@media(min-width:800px){main{grid-template-columns:1fr 1fr;gap:56px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="confeti" aria-hidden="true"></canvas>
+<main>
+  <header>
+    <h1>Canción para empezar <span>2027</span></h1>
+    <div class="cuenta" id="cuenta"></div>
+    <div class="disco" id="disco" aria-hidden="true"></div>
+    <div class="eq" id="eq" aria-hidden="true"></div>
+  </header>
+  <form id="song-form">
+    <p>Escribe tu nombre y la canción con la que quieres estrenar el año.<br><strong>Regla de oro:</strong> una sola canción por persona 😉</p>
+    <label>Tu nombre
+      <input type="text" id="nombre" placeholder="Ej: Raúl" required autocomplete="name">
+    </label>
+    <label>Canción y artista
+      <input type="text" id="cancion" placeholder="Ej: I will survive" required>
+    </label>
+    <button type="submit" id="btn-enviar">Guardar mi canción 🎶</button>
+    <div id="status" role="status"></div>
+    <p class="nota">Se guardará con el enlace de búsqueda en la lista familiar.</p>
+  </form>
+</main>
+<script>
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzVBkUJfpPFhJ6lOEeaTwIo1O81KuGGVsTvv9GhORCu76A-KG47aXWOqcmFCXB3mvE/exec";
+const $ = id => document.getElementById(id);
+const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+for (let i = 0; i < 18; i++) {
+  const b = document.createElement("i");
+  b.style.animationDelay = -Math.random() * 2 + "s";
+  b.style.animationDuration = .5 + Math.random() * .7 + "s";
+  $("eq").append(b);
+}
+
+function cuenta() {
+  let s = Math.floor((new Date(2027, 0, 1) - new Date()) / 1000);
+  if (s <= 0) { $("cuenta").textContent = "¡Feliz 2027! 🥂"; return; }
+  const d = Math.floor(s / 86400), h = Math.floor(s / 3600) % 24, m = Math.floor(s / 60) % 60;
+  $("cuenta").textContent = `Faltan ${d} d ${h} h ${m} min ${s % 60} s`;
+}
+cuenta(); setInterval(cuenta, 1000);
+
+const lienzo = $("confeti"), ctx = lienzo.getContext("2d");
+let trozos = [], activo = false;
+function confeti(n) {
+  if (quieto) return;
+  lienzo.width = innerWidth; lienzo.height = innerHeight;
+  const colores = ["#ff2e93", "#ffd166", "#2ee6d6", "#fff6e9"];
+  for (let i = 0; i < n; i++) trozos.push({
+    x: Math.random() * innerWidth, y: -Math.random() * innerHeight * .6,
+    v: 2 + Math.random() * 4, a: Math.random() * 6, c: colores[i % 4]
+  });
+  if (!activo) { activo = true; pintar(); }
+}
+function pintar() {
+  ctx.clearRect(0, 0, lienzo.width, lienzo.height);
+  trozos = trozos.filter(p => p.y < lienzo.height);
+  for (const p of trozos) {
+    p.y += p.v; p.a += .1; p.x += Math.sin(p.a);
+    ctx.fillStyle = p.c;
+    ctx.fillRect(p.x, p.y, 8, 12 * Math.abs(Math.cos(p.a)) + 2);
+  }
+  if (trozos.length) requestAnimationFrame(pintar); else activo = false;
+}
+confeti(80);
+
+function construirEnlaceBusqueda(cancion) {
+  const query = encodeURIComponent(cancion.trim().toLowerCase() + " youtube").replace(/%20/g, "+");
+  return `https://www.google.com/search?q=${query}`;
+}
+
+$("song-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const form = e.target, btn = $("btn-enviar"), statusEl = $("status");
+  const nombre = $("nombre").value.trim();
+  const cancion = $("cancion").value.trim();
+  if (!nombre || !cancion) return;
+  const youtubeUrl = construirEnlaceBusqueda(cancion);
+
+  btn.disabled = true;
+  btn.textContent = "Guardando...";
+  statusEl.textContent = "";
+
+  try {
+    await fetch(SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ nombre, cancion, youtubeUrl })
+    });
+    const link = document.createElement("a");
+    link.href = youtubeUrl; link.target = "_blank"; link.rel = "noopener noreferrer";
+    link.textContent = "Buscar en Google (YouTube)";
+    statusEl.replaceChildren(`✅ ¡Apuntada! "${cancion}" de ${nombre}.`, document.createElement("br"), link);
+    form.reset();
+    confeti(220);
+    $("disco").classList.add("fiesta");
+    setTimeout(() => $("disco").classList.remove("fiesta"), 4000);
+  } catch (err) {
+    statusEl.textContent = "No se ha podido enviar. Revisa la conexión y vuelve a intentarlo.";
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Guardar mi canción 🎶";
+  }
+});
+</script>
+</body>
+</html>
