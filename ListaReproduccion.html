@@ -13,19 +13,24 @@ main{max-width:720px;margin:auto;display:grid;gap:14px}
 h1{color:#ffd166;text-align:center;margin:0}
 textarea{width:100%;font:inherit;padding:12px;border-radius:12px;border:0;background:#fff6e9;color:#1a0736}
 button{font:800 1.05rem system-ui,sans-serif;padding:14px;border:0;border-radius:99px;background:#ff2e93;color:#1a0736;cursor:pointer}
-.video{aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}
-.video>*{width:100%;height:100%;border:0}
+.video{position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}
+.video iframe{width:100%;height:100%;border:0}
+.video:fullscreen{aspect-ratio:auto;border-radius:0}
+#quien{position:absolute;left:0;right:0;top:6%;text-align:center;pointer-events:none;font-weight:800;font-size:clamp(1.1rem,4vw,3.5rem);color:#ffd166;text-shadow:0 2px 8px #000,0 0 20px #000}
 #estado{text-align:center;color:#2ee6d6;font-weight:600}
 </style>
 </head>
 <body>
 <main>
   <h1>🎶 Medley 2027</h1>
-  <label for="lista">Una canción por línea: enlace de YouTube y, si quieres, el segundo de inicio (si no, empieza en el 45).</label>
-  <textarea id="lista" rows="6" placeholder="https://www.youtube.com/watch?v=XXXXXXXXXXX 60"></textarea>
+  <label for="lista">Una canción por línea: enlace, segundo de inicio y nombre de quien la ha elegido.</label>
+  <textarea id="lista" rows="6" >https://www.youtube.com/watch?v=dQw4w9WgXcQ 43 Ana
+https://youtu.be/kJQP7kiw5Fk 80 Raúl
+https://www.youtube.com/watch?v=fJ9rUzIMcZQ 45 Lucía</textarea>
   <button id="play" disabled>Cargando…</button>
   <button id="next">Siguiente</button>
-  <div class="video"><div id="player"></div></div>
+  <button id="full">⛶ Pantalla completa</button>
+  <div class="video" id="marco"><div id="player"></div><div id="quien"></div></div>
   <div id="estado" role="status"></div>
 </main>
 <script>
@@ -35,7 +40,7 @@ let player, temas = [], n = -1, inicio = 0, reloj;
 
 function onYouTubeIframeAPIReady() {
   player = new YT.Player("player", {
-    playerVars: { playsinline: 1 },
+    playerVars: { playsinline: 1, fs: 0 },
     events: {
       onReady: () => { $("play").disabled = false; $("play").textContent = "▶ Empezar medley"; },
       onStateChange: e => { if (e.data === YT.PlayerState.ENDED) siguiente(); },
@@ -46,17 +51,19 @@ function onYouTubeIframeAPIReady() {
 
 function leer() {
   return $("lista").value.split("\n").map(linea => {
-    const [url, seg] = linea.trim().split(/\s+/);
+    const [url, ...resto] = linea.trim().split(/\s+/);
+    const seg = /^\d+$/.test(resto[0]) ? resto.shift() : null;
     const m = (url || "").match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);
-    return m && { id: m[1], inicio: seg ? Number(seg) || 0 : INICIO };
+    return m && { id: m[1], inicio: seg ? Number(seg) : INICIO, quien: resto.join(" ") };
   }).filter(Boolean);
 }
 
 function siguiente() {
   clearInterval(reloj);
   n++;
-  if (n >= temas.length) { player.stopVideo(); $("estado").textContent = "¡Fin del medley! 🥂"; return; }
+  if (n >= temas.length) { player.stopVideo(); $("estado").textContent = "¡Fin del medley! 🥂"; $("quien").textContent = "¡Feliz 2027! 🥂"; return; }
   inicio = temas[n].inicio;
+  $("quien").textContent = temas[n].quien ? `🎤 La elige ${temas[n].quien}` : "";
   player.setVolume(0);
   player.loadVideoById({ videoId: temas[n].id, startSeconds: inicio });
   $("estado").textContent = `Canción ${n + 1} de ${temas.length}`;
@@ -75,6 +82,7 @@ $("play").onclick = () => {
   n = -1;
   siguiente();
 };
+$("full").onclick = () => $("marco").requestFullscreen();
 $("next").onclick = () => { if (n >= 0 && n < temas.length) siguiente(); };
 </script>
 <script src="https://www.youtube.com/iframe_api"></script>
