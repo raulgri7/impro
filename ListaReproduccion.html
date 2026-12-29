@@ -28,6 +28,7 @@ button{font:800 1.05rem system-ui,sans-serif;padding:14px;border:0;border-radius
 @keyframes pop{from{transform:scale(0) rotate(-12deg)}}
 #corti i{position:absolute;top:-5%;width:10px;height:18px;animation:cae 2.5s linear forwards}
 @keyframes cae{to{top:110%;transform:rotate(720deg)}}
+.deck[style*="opacity: 0"]{pointer-events:none}
 </style>
 </head>
 <body>
@@ -55,7 +56,7 @@ let temas = [], n = 0, a = 0, listo = false, mezcla = false, reloj, audio, listo
 
 function onYouTubeIframeAPIReady() {
   [0, 1].forEach(i => decks[i] = new YT.Player("p" + i, {
-    playerVars: { playsinline: 1, fs: 0, controls: 0 },
+    playerVars: { playsinline: 1, fs: 0, controls: 1 },
     events: {
       onReady: () => { if (++listos === 2) { $("play").disabled = false; $("play").textContent = "▶ Empezar medley"; } },
       onError: () => {
@@ -120,6 +121,7 @@ function cambiar() {
   a = 1 - a;
   if (!listo) { decks[a].loadVideoById({ videoId: temas[n].id, startSeconds: temas[n].inicio }); cortinilla(temas[n].quien); }
   else if (!mezcla) cortinilla(temas[n].quien);
+  decks[a].unMute();
   decks[a].setVolume(100);
   caja[a].style.opacity = 1; caja[1 - a].style.opacity = 0;
   listo = mezcla = false;
@@ -133,6 +135,7 @@ function paso() {
   const falta = tema.fin - p.getCurrentTime();
   if (sig && !listo && falta <= FUNDIDO + PREVIO) {
     listo = true;
+    otro.unMute();
     otro.setVolume(0);
     otro.loadVideoById({ videoId: sig.id, startSeconds: Math.max(0, sig.inicio - PREVIO) });
   }
@@ -157,12 +160,15 @@ $("play").onclick = () => {
   $("marco").requestFullscreen?.();
   n = a = 0; listo = mezcla = false;
   caja[0].style.opacity = 1; caja[1].style.opacity = 0;
+  decks[0].unMute();
   decks[0].setVolume(0);
   decks[0].loadVideoById({ videoId: temas[0].id, startSeconds: temas[0].inicio });
   cortinilla(temas[0].quien);
   setTimeout(() => {
     decks[0].seekTo(temas[0].inicio, true);
+    decks[0].unMute();
     decks[0].setVolume(100);
+    decks[0].playVideo();
     reloj = setInterval(paso, 100);
   }, 3500);
 };
