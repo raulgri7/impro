@@ -33,7 +33,7 @@ button{font:800 1.05rem system-ui,sans-serif;padding:14px;border:0;border-radius
 </head>
 <body>
 <main>
-  <h1>🎶 Medley 2027</h1>
+  <h1>🎶 Medley 2027 · v5</h1>
   <label for="lista">Una canción por línea: enlace, segundo de inicio, segundo final y nombre.</label>
   <textarea id="lista" rows="6" >https://www.youtube.com/watch?v=DgFemuNxBrk 0 30 Lucía
 https://www.youtube.com/watch?v=NwR5wpRErzo 50 75 Guiu
@@ -45,27 +45,23 @@ https://www.youtube.com/watch?v=2mVZvFZSCy4 55 80 Cristina
 https://www.youtube.com/watch?v=zM-Kx943u8o 40 65 Pau
 https://www.youtube.com/watch?v=LVrlbGIIgbw 45 80 Rosamari</textarea>
   <button id="play" disabled>Cargando…</button>
-  <div class="video" id="marco"><div class="deck" style="opacity:1"><div id="p0"></div></div><div class="deck"><div id="p1"></div></div><div id="corti"><small></small><b></b></div></div>
+  <div class="video" id="marco"><div id="player"></div><div id="quien"></div><div id="corti"><small></small><b></b></div></div>
   <div id="estado" role="status"></div>
 </main>
 <script>
-const FUNDIDO = 4, PREVIO = 3;
+const FUNDIDO = 1.5;
 const $ = id => document.getElementById(id);
-const decks = [], caja = document.querySelectorAll(".deck");
-let temas = [], n = 0, a = 0, listo = false, mezcla = false, solo = false, reloj, audio, listos = 0;
+let player, temas = [], n = -1, reloj, audio;
 
 function onYouTubeIframeAPIReady() {
-  [0, 1].forEach(i => decks[i] = new YT.Player("p" + i, {
-    playerVars: { playsinline: 1, fs: 0, controls: 1 },
+  player = new YT.Player("player", {
+    playerVars: { playsinline: 1, fs: 0 },
     events: {
-      onReady: () => { if (++listos === 2) { $("play").disabled = false; $("play").textContent = "▶ Empezar medley"; } },
-      onError: () => {
-        $("estado").textContent = "Un vídeo no se deja reproducir aquí y se ha saltado.";
-        if (i === a) { temas.splice(n, 1); n--; cambiar(); }
-        else { temas.splice(n + 1, 1); listo = mezcla = false; }
-      }
+      onReady: () => { $("play").disabled = false; $("play").textContent = "▶ Empezar medley"; },
+      onStateChange: e => { if (e.data === YT.PlayerState.ENDED) siguiente(); },
+      onError: () => { $("estado").textContent = "Un vídeo no se deja reproducir aquí y se ha saltado."; siguiente(); }
     }
-  }));
+  });
 }
 
 function leer() {
@@ -107,81 +103,42 @@ function cortinilla(quien) {
   }, 3500);
 }
 
-function cambiar() {
-  if (listo) decks[a].stopVideo();
+function siguiente() {
+  clearInterval(reloj);
   n++;
   if (n >= temas.length) {
-    clearInterval(reloj);
+    player.stopVideo();
     $("corti").querySelector("small").textContent = "Y ahora, todos juntos";
     $("corti").querySelector("b").textContent = "¡Feliz 2027!";
     $("corti").classList.add("ver");
     $("quien").textContent = "";
     return;
   }
-  if (listo) a = 1 - a;
-  if (!listo) { decks[a].loadVideoById({ videoId: temas[n].id, startSeconds: temas[n].inicio }); cortinilla(temas[n].quien); }
-  else if (!mezcla) cortinilla(temas[n].quien);
-  decks[a].unMute();
-  decks[a].setVolume(100);
-  decks[a].playVideo();
-  caja[a].style.opacity = 1; caja[1 - a].style.opacity = 0;
-  listo = mezcla = false;
-}
-
-function sinSolape() {
-  solo = true; listo = mezcla = false;
-  decks[1 - a].stopVideo();
-  caja[a].style.opacity = 1; caja[1 - a].style.opacity = 0;
-  $("estado").textContent = "Sin solapado: este navegador no ha dejado sonar dos vídeos a la vez.";
-}
-
-function paso() {
-  const p = decks[a], estado = p.getPlayerState();
-  if (estado === YT.PlayerState.ENDED) return cambiar();
-  if (listo && estado === YT.PlayerState.PAUSED) { sinSolape(); p.playVideo(); return; }
-  if (estado !== YT.PlayerState.PLAYING) return;
-  const tema = temas[n], sig = temas[n + 1], otro = decks[1 - a];
-  const falta = tema.fin - p.getCurrentTime();
-  if (sig && !solo && !listo && falta <= FUNDIDO + PREVIO) {
-    listo = true;
-    otro.unMute();
-    otro.setVolume(0);
-    otro.loadVideoById({ videoId: sig.id, startSeconds: Math.max(0, sig.inicio - PREVIO) });
-  }
-  if (falta > FUNDIDO) return;
-  const suena = [YT.PlayerState.PLAYING, YT.PlayerState.BUFFERING];
-  if (listo && !mezcla && !suena.includes(otro.getPlayerState())) sinSolape();
-  if (listo && !mezcla) {
-    mezcla = true;
-    cortinilla(sig.quien);
-    caja[1 - a].style.opacity = 1; caja[a].style.opacity = 0;
-  }
-  const k = Math.min(1, Math.max(0, 1 - falta / FUNDIDO));
-  p.setVolume(Math.round(100 * Math.cos(k * Math.PI / 2)));
-  if (listo) otro.setVolume(Math.round(100 * Math.sin(k * Math.PI / 2)));
-  if (falta <= 0) cambiar();
+  const tema = temas[n];
+  player.loadVideoById({ videoId: tema.id, startSeconds: tema.inicio });
+  player.unMute();
+  player.setVolume(100);
+  cortinilla(tema.quien);
+  let empezado = false;
+  reloj = setInterval(() => {
+    const t = player.getCurrentTime() - tema.inicio;
+    if (player.getPlayerState() !== YT.PlayerState.PLAYING) return;
+    if (t >= 0 && t < 3) empezado = true;
+    if (!empezado && t < tema.fin - tema.inicio - 3) empezado = true;
+    if (!empezado) return;
+    const resta = tema.fin - tema.inicio - t;
+    if (resta <= 0) return siguiente();
+    player.setVolume(Math.round(100 * Math.min(1, resta / FUNDIDO)));
+  }, 100);
 }
 
 $("play").onclick = () => {
   temas = leer();
   if (!temas.length) { $("estado").textContent = "Pega al menos un enlace de YouTube."; return; }
-  clearInterval(reloj);
-  decks.forEach(d => d.stopVideo());
   audio = audio || new AudioContext();
   $("marco").requestFullscreen?.();
-  n = a = 0; listo = mezcla = solo = false;
-  caja[0].style.opacity = 1; caja[1].style.opacity = 0;
-  decks[0].unMute();
-  decks[0].setVolume(0);
-  decks[0].loadVideoById({ videoId: temas[0].id, startSeconds: temas[0].inicio });
-  cortinilla(temas[0].quien);
-  setTimeout(() => {
-    decks[0].seekTo(temas[0].inicio, true);
-    decks[0].unMute();
-    decks[0].setVolume(100);
-    decks[0].playVideo();
-    reloj = setInterval(paso, 100);
-  }, 3500);
+  n = -1;
+  siguiente();
 };
 </script>
 <script src="https://www.youtube.com/iframe_api"></script>
