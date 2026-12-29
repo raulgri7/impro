@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<title>Medley 2027 🎶</title>
+<title>Medley 2027</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎶%3C/text%3E%3C/svg%3E">
 <style>
 :root{color-scheme:dark}
 *{box-sizing:border-box}
@@ -23,18 +24,22 @@ button{font:800 1.05rem system-ui,sans-serif;padding:14px;border:0;border-radius
 <body>
 <main>
   <h1>🎶 Medley 2027</h1>
-  <label for="lista">Una canción por línea: enlace, segundo de inicio y nombre de quien la ha elegido.</label>
-  <textarea id="lista" rows="6" >https://www.youtube.com/watch?v=dQw4w9WgXcQ 43 Ana
-https://youtu.be/kJQP7kiw5Fk 80 Raúl
-https://www.youtube.com/watch?v=fJ9rUzIMcZQ 45 Lucía</textarea>
+  <label for="lista">Una canción por línea: enlace, segundo de inicio, segundo final y nombre.</label>
+  <textarea id="lista" rows="6" >https://www.youtube.com/watch?v=DgFemuNxBrk 0 30 Lucía
+https://www.youtube.com/watch?v=NwR5wpRErzo 50 75 Guiu
+https://www.youtube.com/watch?v=-fhtvGzBvPw 40 62 Andrea
+https://www.youtube.com/watch?v=BXmEJL1mnuU 0 22 Marina
+https://www.youtube.com/watch?v=is4HA0drFiA 55 80 Begoña
+https://www.youtube.com/watch?v=JA7jXkgS4yc 50 75 ClàuGi
+https://www.youtube.com/watch?v=2mVZvFZSCy4 55 80 Cristina
+https://www.youtube.com/watch?v=zM-Kx943u8o 40 65 Pau
+https://www.youtube.com/watch?v=LVrlbGIIgbw 45 80 Rosamari</textarea>
   <button id="play" disabled>Cargando…</button>
-  <button id="next">Siguiente</button>
-  <button id="full">⛶ Pantalla completa</button>
   <div class="video" id="marco"><div id="player"></div><div id="quien"></div></div>
   <div id="estado" role="status"></div>
 </main>
 <script>
-const DURACION = 20, FUNDIDO = 3, INICIO = 45;
+const FUNDIDO = 3;
 const $ = id => document.getElementById(id);
 let player, temas = [], n = -1, inicio = 0, reloj;
 
@@ -52,9 +57,9 @@ function onYouTubeIframeAPIReady() {
 function leer() {
   return $("lista").value.split("\n").map(linea => {
     const [url, ...resto] = linea.trim().split(/\s+/);
-    const seg = /^\d+$/.test(resto[0]) ? resto.shift() : null;
+    const [ini, fin, ...nombre] = resto;
     const m = (url || "").match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);
-    return m && { id: m[1], inicio: seg ? Number(seg) : INICIO, quien: resto.join(" ") };
+    return m && { id: m[1], inicio: Number(ini) || 0, fin: Number(fin) || (Number(ini) || 0) + 20, quien: nombre.join(" ") };
   }).filter(Boolean);
 }
 
@@ -63,15 +68,16 @@ function siguiente() {
   n++;
   if (n >= temas.length) { player.stopVideo(); $("estado").textContent = "¡Fin del medley! 🥂"; $("quien").textContent = "¡Feliz 2027! 🥂"; return; }
   inicio = temas[n].inicio;
-  $("quien").textContent = temas[n].quien ? `🎤 La elige ${temas[n].quien}` : "";
+  const dura = temas[n].fin - inicio;
+  $("quien").textContent = temas[n].quien ? `Esta es la canción de 2027 de ${temas[n].quien}` : "";
   player.setVolume(0);
   player.loadVideoById({ videoId: temas[n].id, startSeconds: inicio });
   $("estado").textContent = `Canción ${n + 1} de ${temas.length}`;
   reloj = setInterval(() => {
     if (player.getPlayerState() !== YT.PlayerState.PLAYING) return;
     const t = player.getCurrentTime() - inicio;
-    if (t >= DURACION) return siguiente();
-    const v = Math.min(1, t / FUNDIDO, (DURACION - t) / FUNDIDO);
+    if (t >= dura) return siguiente();
+    const v = Math.min(1, t / FUNDIDO, (dura - t) / FUNDIDO);
     player.setVolume(Math.round(Math.max(0, v) * 100));
   }, 100);
 }
@@ -80,10 +86,9 @@ $("play").onclick = () => {
   temas = leer();
   if (!temas.length) { $("estado").textContent = "Pega al menos un enlace de YouTube."; return; }
   n = -1;
+  $("marco").requestFullscreen?.();
   siguiente();
 };
-$("full").onclick = () => $("marco").requestFullscreen();
-$("next").onclick = () => { if (n >= 0 && n < temas.length) siguiente(); };
 </script>
 <script src="https://www.youtube.com/iframe_api"></script>
 </body>
