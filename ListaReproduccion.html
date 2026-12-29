@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Medley 2027 🎶</title>
+<style>
+:root{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;padding:20px;font-family:system-ui,sans-serif;color:#fff6e9;background:#1a0736;min-height:100vh}
+main{max-width:720px;margin:auto;display:grid;gap:14px}
+h1{color:#ffd166;text-align:center;margin:0}
+textarea{width:100%;font:inherit;padding:12px;border-radius:12px;border:0;background:#fff6e9;color:#1a0736}
+button{font:800 1.05rem system-ui,sans-serif;padding:14px;border:0;border-radius:99px;background:#ff2e93;color:#1a0736;cursor:pointer}
+.video{aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}
+.video>*{width:100%;height:100%;border:0}
+#estado{text-align:center;color:#2ee6d6;font-weight:600}
+</style>
+</head>
+<body>
+<main>
+  <h1>🎶 Medley 2027</h1>
+  <label for="lista">Una canción por línea: enlace de YouTube y, si quieres, el segundo de inicio (si no, empieza en el 45).</label>
+  <textarea id="lista" rows="6" placeholder="https://www.youtube.com/watch?v=XXXXXXXXXXX 60"></textarea>
+  <button id="play" disabled>Cargando…</button>
+  <button id="next">Siguiente</button>
+  <div class="video"><div id="player"></div></div>
+  <div id="estado" role="status"></div>
+</main>
+<script>
+const DURACION = 20, FUNDIDO = 3, INICIO = 45;
+const $ = id => document.getElementById(id);
+let player, temas = [], n = -1, inicio = 0, reloj;
+
+function onYouTubeIframeAPIReady() {
+  player = new YT.Player("player", {
+    playerVars: { playsinline: 1 },
+    events: {
+      onReady: () => { $("play").disabled = false; $("play").textContent = "▶ Empezar medley"; },
+      onStateChange: e => { if (e.data === YT.PlayerState.ENDED) siguiente(); },
+      onError: () => { $("estado").textContent = "Ese vídeo no se deja reproducir aquí, salto al siguiente."; setTimeout(siguiente, 1500); }
+    }
+  });
+}
+
+function leer() {
+  return $("lista").value.split("\n").map(linea => {
+    const [url, seg] = linea.trim().split(/\s+/);
+    const m = (url || "").match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/);
+    return m && { id: m[1], inicio: seg ? Number(seg) || 0 : INICIO };
+  }).filter(Boolean);
+}
+
+function siguiente() {
+  clearInterval(reloj);
+  n++;
+  if (n >= temas.length) { player.stopVideo(); $("estado").textContent = "¡Fin del medley! 🥂"; return; }
+  inicio = temas[n].inicio;
+  player.setVolume(0);
+  player.loadVideoById({ videoId: temas[n].id, startSeconds: inicio });
+  $("estado").textContent = `Canción ${n + 1} de ${temas.length}`;
+  reloj = setInterval(() => {
+    if (player.getPlayerState() !== YT.PlayerState.PLAYING) return;
+    const t = player.getCurrentTime() - inicio;
+    if (t >= DURACION) return siguiente();
+    const v = Math.min(1, t / FUNDIDO, (DURACION - t) / FUNDIDO);
+    player.setVolume(Math.round(Math.max(0, v) * 100));
+  }, 100);
+}
+
+$("play").onclick = () => {
+  temas = leer();
+  if (!temas.length) { $("estado").textContent = "Pega al menos un enlace de YouTube."; return; }
+  n = -1;
+  siguiente();
+};
+$("next").onclick = () => { if (n >= 0 && n < temas.length) siguiente(); };
+</script>
+<script src="https://www.youtube.com/iframe_api"></script>
+</body>
+</html>
