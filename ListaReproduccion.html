@@ -29,13 +29,14 @@ button{font:800 1.05rem system-ui,sans-serif;padding:14px;border:0;border-radius
 #corti i{position:absolute;top:-5%;width:10px;height:18px;animation:cae 2.5s linear forwards}
 @keyframes cae{to{top:110%;transform:rotate(720deg)}}
 .deck[style*="opacity: 0"]{pointer-events:none}
+#lista{cursor:pointer;white-space:pre}
 </style>
 </head>
 <body>
 <main>
-  <h1>🎶 Medley 2027 · v6</h1>
-  <label for="lista">Una canción por línea: enlace, segundo de inicio, segundo final y nombre.</label>
-  <textarea autocomplete="off" id="lista" rows="6" >https://www.youtube.com/watch?v=v2AC41dglnM 0 22 Anjeliko
+  <h1>🎶 Medley 2027 · v7</h1>
+  <label for="lista">Una canción por línea: enlace, segundo de inicio, segundo final y nombre. Haz clic en una línea para saltar a esa canción.</label>
+  <textarea autocomplete="off" id="lista" rows="10" >https://www.youtube.com/watch?v=v2AC41dglnM 0 22 Anjeliko
 https://www.youtube.com/watch?v=DgFemuNxBrk 0 20 Lucía
 https://www.youtube.com/watch?v=fRIhCiUVaKs 45 65 Paula
 https://www.youtube.com/watch?v=zM-Kx943u8o 35 53 Pau
@@ -103,7 +104,8 @@ function cortinilla(quien) {
   }
   c.classList.add("ver");
   redoble();
-  setTimeout(() => {
+  clearTimeout(c.ocultar);
+  c.ocultar = setTimeout(() => {
     c.classList.remove("ver");
     $("quien").textContent = quien ? `Esta es la canción de 2027 de ${quien}` : "";
   }, 3500);
@@ -144,6 +146,18 @@ $("play").onclick = () => {
   audio = audio || new AudioContext();
   $("marco").requestFullscreen?.();
   n = -1;
+  siguiente();
+};
+
+$("lista").onclick = () => {
+  if ($("play").disabled) return;
+  const caja = $("lista"), lineas = caja.value.split("\n");
+  const fila = caja.value.slice(0, caja.selectionStart).split("\n").length - 1;
+  const vale = l => /(?:v=|youtu\.be\/|shorts\/|embed\/)[\w-]{11}/.test(l);
+  if (!vale(lineas[fila])) return;
+  temas = leer();
+  audio = audio || new AudioContext();
+  n = lineas.slice(0, fila).filter(vale).length - 1;
   siguiente();
 };
 </script>
